@@ -76,8 +76,8 @@ Passing the validator means the answer is well-formed and cites existing evidenc
 The repo already contains everything the tools need (`artifacts/`), so no dataset download is required to run the agent.
 
 ```
-# one investigation (trace, assessment and incident report go to traces/dev/)
-.venv\Scripts\python.exe agent\harness.py --record 17361 --model qwen2.5:3b
+# one investigation (trace, assessment and incident report go to traces/demo/)
+.venv\Scripts\python.exe agent\harness.py --record 17361 --model qwen2.5:3b --trace-subdir demo
 
 # rerun a selected investigation with the settings stored in its trace
 .venv\Scripts\python.exe agent\harness.py --rerun traces\eval\<investigation_id>.jsonl

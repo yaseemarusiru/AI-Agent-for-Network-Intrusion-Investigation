@@ -22,8 +22,8 @@ until you get the "right" answer.
 - Close other programs. Make the terminal and notebook font large.
 - Start Ollama, then warm the model up once so the first call in the video is not slow:
   `ollama run qwen2.5:3b "hi"` (exit with `/bye`).
-- Open three windows: a terminal in the project folder, VS Code (or Explorer) with the `traces/dev/` folder,
-  and `notebooks/04_agent_results.ipynb`.
+- Open three windows: a terminal in the project folder, VS Code (or Explorer) with the `traces/demo/` folder,
+  and `notebooks/04_agent_results.ipynb`. Demo runs go to `traces/demo/` (not uploaded), so they never mix with the development or test traces.
 - The investigation takes about 5 minutes. Record it all, then **speed up the waiting parts** in the editor and put
   "sped up" on screen. Do not cut out the tool calls.
 
@@ -55,12 +55,12 @@ never used for training or tuning. I'll investigate case 16721."
 
 Run:
 ```
-.venv\Scripts\python.exe -I agent\harness.py --record 16721 --model qwen2.5:3b
+.venv\Scripts\python.exe -I agent\harness.py --record 16721 --model qwen2.5:3b --trace-subdir demo
 ```
 
 ## Scene 4: The tools running (1:15-2:30, sped up)
 
-Show: the new `.jsonl` file appearing in `traces/dev/` and growing. Open it once a few tool calls are in.
+Show: the new `.jsonl` file appearing in `traces/demo/` and growing. Open it once a few tool calls are in.
 
 Say: "While it runs, every step goes into this trace file. Here the model calls `inspect_traffic`, `run_detector`
 and `explain_prediction`: each call has a call ID, C1, C2, C3, and every item a tool returns gets an evidence ID,
@@ -70,7 +70,7 @@ When it finishes, the terminal prints the assessment, the validation and the tot
 
 ## Scene 5: The answer (2:30-3:45)
 
-Show: the new `.report.md` file in `traces/dev/` (open it with Markdown preview).
+Show: the new `.report.md` file in `traces/demo/` (open it with Markdown preview).
 
 Point at each part and say:
 - Table at the top: "The detector says DoS with a high score, and it is not uncertain."
