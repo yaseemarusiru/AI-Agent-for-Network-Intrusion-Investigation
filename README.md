@@ -41,7 +41,8 @@ Passing the validator means the answer is well-formed and cites existing evidenc
 | `agent/results.py` | Turns batch CSVs into the result tables (`artifacts/results_tables.md`) |
 | `agent/dev/smoke_test_tools.py` | Early single-step tool-calling test used to compare models (development only) |
 | `docs/tuning_log.md` | Every change made while developing on validation cases, and why |
-| `docs/manual_audit.md` | Manual audit of three investigations |
+| `docs/manual_audit.md` | Manual audit of four investigations (benign, attack, two difficult) |
+| `docs/manual_audit_worksheet.md` | Every audited claim beside the evidence it cites, with its mark |
 | `knowledge/passages.jsonl` | The knowledge base (verbatim excerpts, with sources) |
 | `artifacts/dev/` | Development batches on validation records: smoke test, model choice, harness tuning, setup comparison |
 | `artifacts/` | Trained detector, its config, benign reference statistics, investigation records (no labels), predictions, labels for evaluation |
