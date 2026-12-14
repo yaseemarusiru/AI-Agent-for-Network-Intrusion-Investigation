@@ -117,15 +117,16 @@ time and energy varied by a few percent.
 
 ## Models
 
-| Model | Source | Licence | Size (Q4) |
+| Model | Download | Licence (checked 2026-12-14) | Size (Q4) |
 |---|---|---|---|
-| Qwen2.5 3B Instruct | Ollama `qwen2.5:3b` | Qwen Research Licence | 1.9 GB |
-| Qwen2.5 1.5B Instruct | Ollama `qwen2.5:1.5b` | Apache 2.0 | 1.0 GB |
-| Qwen2.5 0.5B Instruct | Ollama `qwen2.5:0.5b` | Apache 2.0 | 0.4 GB |
-| Llama 3.2 3B Instruct | Ollama `llama3.2:3b` | Llama 3.2 Community Licence | 2.0 GB |
+| Qwen2.5 3B Instruct | [Ollama `qwen2.5:3b`](https://ollama.com/library/qwen2.5) | [Qwen Research License Agreement](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE): research and evaluation (non-commercial) use only | 1.9 GB |
+| Qwen2.5 1.5B Instruct | [Ollama `qwen2.5:1.5b`](https://ollama.com/library/qwen2.5) | [Apache 2.0](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE) | 1.0 GB |
+| Qwen2.5 0.5B Instruct | [Ollama `qwen2.5:0.5b`](https://ollama.com/library/qwen2.5) | [Apache 2.0](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE) | 0.4 GB |
+| Llama 3.2 3B Instruct | [Ollama `llama3.2:3b`](https://ollama.com/library/llama3.2) | [Llama 3.2 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE) and its [Acceptable Use Policy](https://www.llama.com/llama3_2/use-policy) | 2.0 GB |
 
 Generation settings: temperature 0, seed 42, context 8192 tokens, max 1024 output tokens per call.
-TODO: check each licence on the model page.
+The model weights are not in this repo: Ollama downloads them, and none of the models were fine-tuned.
+This is a university project, which fits the Qwen research licence's non-commercial use.
 
 ## Data and knowledge sources
 
