@@ -53,12 +53,10 @@ In words:
 | `agent/tools.py` | The 4 tools | `artifacts/` detector files, `knowledge/passages.jsonl` | nothing |
 | `agent/harness.py` | The agent: one investigation | uses `tools.py`, `report_md.py`, Ollama | `traces/<folder>/<id>.jsonl`, `.assessment.json`, `.report.md` |
 | `agent/report_md.py` | Turns an assessment into a readable incident report | (called by harness) | (returns text) |
-| `agent/run_batch.py` | Runs many investigations, measures energy | `harness.py`, CodeCarbon, `labels_eval.csv` (to score each run after it finishes) | a results CSV in `artifacts/` |
+| `agent/run_batch.py` | Runs many investigations, measures energy and idle power, keeps Windows awake | `harness.py`, CodeCarbon, `labels_eval.csv` (to score each run after it finishes) | a results CSV in `artifacts/`; idle readings in `artifacts/idle_after_*.csv` |
 | `agent/results.py` | Result tables | results CSVs, `eval_cases.csv`, `predictions_val_test.csv` | `artifacts/results_tables.md` |
 | `agent/select_cases.py` | Picked the 27 test cases (run once) | `labels_eval.csv`, `predictions_val_test.csv` | `artifacts/eval_cases.csv` |
-| `agent/keep_awake.py` | Stops Windows sleeping during a long batch | - | - |
-| `agent/measure_idle.py` | Measures idle power (energy baseline) | CodeCarbon | `artifacts/idle_after_*.csv` |
-| `agent/smoke_test_tools.py` | Early test: can each model call tools at all? (development only) | Ollama | `artifacts/smoke_test_tools*.json` |
+| `agent/dev/smoke_test_tools.py` | Early test: can each model call tools at all? (development only) | Ollama | `artifacts/dev/smoke_test_tools*.json` |
 | `tests/test_validator.py` | Tests two validator helpers | `harness.py` | prints OK/FAIL |
 
 **Labels never reach the agent.** `investigation_records.csv` has no label columns. Labels are in

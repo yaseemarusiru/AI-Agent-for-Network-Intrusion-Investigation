@@ -36,15 +36,14 @@ Passing the validator means the answer is well-formed and cites existing evidenc
 | `agent/tools.py` | The four tools |
 | `agent/harness.py` | Agent loop, budgets, JSONL trace, evidence IDs, final assessment, validator, rerun |
 | `agent/report_md.py` | Readable incident report from an assessment |
-| `agent/run_batch.py` | Runs many investigations, with energy measurement (CodeCarbon) |
+| `agent/run_batch.py` | Runs many investigations, with energy measurement (CodeCarbon) and idle-power baselines; keeps Windows awake while it runs |
 | `agent/select_cases.py` | Picks the fixed set of held-out evaluation cases |
-| `agent/smoke_test_tools.py` | Quick tool-calling test used to compare models |
 | `agent/results.py` | Turns batch CSVs into the result tables (`artifacts/results_tables.md`) |
-| `agent/measure_idle.py` | Measures idle CPU power, used as the energy baseline |
-| `agent/keep_awake.py` | Keeps Windows awake while a long batch runs |
+| `agent/dev/smoke_test_tools.py` | Early single-step tool-calling test used to compare models (development only) |
 | `docs/tuning_log.md` | Every change made while developing on validation cases, and why |
 | `docs/manual_audit.md` | Manual audit of three investigations |
 | `knowledge/passages.jsonl` | The knowledge base (verbatim excerpts, with sources) |
+| `artifacts/dev/` | Development batches on validation records: smoke test, model choice, harness tuning, setup comparison |
 | `artifacts/` | Trained detector, its config, benign reference statistics, investigation records (no labels), predictions, labels for evaluation |
 | `traces/eval/` | Traces, assessments and incident reports of the evaluation runs |
 | `traces/diagnostic/` | Tool-failure diagnostic runs (one tool made unavailable) |
@@ -93,17 +92,15 @@ one record: `agent\run_batch.py --records 17361 --models qwen2.5:3b --variants e
 ### Reproducing the evaluation
 
 ```
-# the test batch: 27 cases, both setups interleaved, one warm-up run on a validation record (not counted)
-.venv\Scripts\python.exe -I agent\keep_awake.py agent\run_batch.py --records 46064 57461 38306 73498 83068 12394 14620 11811 484 7849 6073 16721 11058 30182 11644 30684 9786 10759 10447 9738 8965 42863 5625 36621 9668 10487 9127 --models qwen2.5:3b --variants normal efficient --trace-subdir eval --out artifacts\eval_test_v1.csv --idle-seconds 60 --warmup-record 34
-
-# idle power after the batch (model unloaded), used as the energy baseline
-.venv\Scripts\python.exe -I agent\keep_awake.py agent\measure_idle.py --seconds 120 --repeats 3 --out artifacts\idle_after_eval_test_v1.csv
+# the test batch: 27 cases, both setups interleaved, one warm-up run on a validation record (not counted),
+# then idle power with the model unloaded (the energy baseline)
+.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 57461 38306 73498 83068 12394 14620 11811 484 7849 6073 16721 11058 30182 11644 30684 9786 10759 10447 9738 8965 42863 5625 36621 9668 10487 9127 --models qwen2.5:3b --variants normal efficient --trace-subdir eval --out artifacts\eval_test_v1.csv --idle-seconds 60 --warmup-record 34 --idle-after-out artifacts\idle_after_eval_test_v1.csv
 
 # tool-failure diagnostic: the named tool(s) fail as "unavailable" (also run with retrieve_knowledge, and with run_detector explain_prediction)
 .venv\Scripts\python.exe -I agent\run_batch.py --records 46064 7849 16721 8965 --models qwen2.5:3b --variants normal --disable-tools run_detector --trace-subdir diagnostic --out artifacts\diag_tool_failure_v1.csv --warmup-record 34
 
 # repeats: 3 cases x 3 runs x both setups
-.venv\Scripts\python.exe -I agent\keep_awake.py agent\run_batch.py --records 46064 16721 8965 --models qwen2.5:3b --variants normal efficient --repeats 3 --trace-subdir eval --out artifacts\eval_repeats_v1.csv --idle-seconds 60 --warmup-record 34
+.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 16721 8965 --models qwen2.5:3b --variants normal efficient --repeats 3 --trace-subdir eval --out artifacts\eval_repeats_v1.csv --idle-seconds 60 --warmup-record 34 --idle-after-out artifacts\idle_after_eval_repeats_v1.csv
 
 # result tables
 .venv\Scripts\python.exe -I agent\results.py --runs artifacts\eval_test_v1.csv --idle artifacts\idle_after_eval_test_v1.csv --reruns artifacts\eval_test_v1_reruns.csv --diag artifacts\diag_tool_failure_v1.csv --repeats artifacts\eval_repeats_v1.csv

@@ -3,7 +3,7 @@
 Gives each model the agent's 4 tools (dummy versions) and 8 short requests.
 A call counts as correct if the model asks for the expected tool with the
 expected argument.
-Usage: python agent/smoke_test_tools.py qwen2.5:3b qwen2.5:1.5b llama3.2:3b
+Usage: python agent/dev/smoke_test_tools.py qwen2.5:3b qwen2.5:1.5b llama3.2:3b
 """
 import json
 import sys
@@ -89,5 +89,5 @@ for model in sys.argv[1:]:
     print(f"{model:14} correct {sum(r['correct'] for r in rows)}/{len(rows)}, "
           f"mean {sum(r['seconds'] for r in rows) / len(rows):.1f}s per call")
 
-with open("artifacts/smoke_test_tools.json", "w") as f:
+with open("artifacts/dev/smoke_test_tools.json", "w") as f:
     json.dump({"options": OPTIONS, "results": results}, f, indent=2)
