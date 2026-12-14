@@ -14,6 +14,7 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
+from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
@@ -58,7 +59,13 @@ def md(df):
 runs = load(a.runs)
 cases = pd.read_csv(ROOT / a.cases)
 hard = set(cases[cases.reason.str.startswith("difficult")].row_id)
-runs["case_group"] = runs.record_id.map(lambda r: "difficult (detector wrong)" if r in hard else "random")
+
+
+def case_group(record_id):
+    return "difficult (detector wrong)" if record_id in hard else "random"
+
+
+runs["case_group"] = runs.record_id.map(case_group)
 idle = pd.read_csv(ROOT / a.idle).idle_cpu_W
 idle_w = idle.mean()
 runs["cpu_above_idle_after_Wh"] = runs.cpu_energy_Wh - idle_w * runs.energy_duration_s / 3600
@@ -79,7 +86,7 @@ out.append(md(pd.crosstab([runs.variant, runs.verdict], runs.valid.map({True: "p
 preds = pd.read_csv(ROOT / "artifacts/predictions_val_test.csv").set_index("row_id").predicted
 cases["detector"] = cases.row_id.map(preds)
 cases["true_class"] = cases.row_id.map(runs.drop_duplicates("record_id").set_index("record_id").true_class)
-cases["case_group"] = cases.row_id.map(lambda r: "difficult (detector wrong)" if r in hard else "random")
+cases["case_group"] = cases.row_id.map(case_group)
 out.append("## Detector alone vs agent (per case, correct answers)\n")
 det = cases.groupby("case_group").apply(lambda g: pd.Series(
     {"cases": len(g), "detector_correct": int((g.detector == g.true_class).sum()),
@@ -116,7 +123,6 @@ if {"normal", "efficient"} <= set(eff.columns):
         f"{k} {100 * (eff.loc[k, 'efficient'] / eff.loc[k, 'normal'] - 1):+.0f}%"
         for k in ("time_s", "tool_calls", "prompt_tokens_summed", "cpu_energy_total_Wh")) + "\n")
     # per-case ratio efficient/normal, and a paired test (same cases in both setups)
-    from scipy.stats import wilcoxon
     for col in ("wall_time_s", "cpu_energy_Wh"):
         pair = comp.pivot_table(index="record_id", columns="variant", values=col)
         ratio = pair["efficient"] / pair["normal"]
