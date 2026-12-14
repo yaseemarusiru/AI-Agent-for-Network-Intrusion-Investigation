@@ -1,0 +1,91 @@
+{
+  "investigation_id": "rec83068-qwen2-5-3b-20261213-201029",
+  "case_id": 83068,
+  "record_id": 83068,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9995,
+      "bruteforce": 0.0,
+      "dos": 0.0002,
+      "probe": 0.0003
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "Connection record 83068 is classified as benign with a confidence score of 0.9995. The connection state 'SF' indicates a normal establishment and termination, which supports the benign classification. The high value of 'dst_bytes' (E6) and the 'SF' connection state (E22, E23) pushed the model towards the benign class. The Zeek documentation confirms that 'SF' is a normal connection state. The traffic shows typical benign behavior with no unusual patterns. The connection is established and terminated without any anomalies. The model's uncertainty is low, and there is no need for further investigation.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state 'SF' (E22, E23) indicates a normal establishment and termination, which supports the benign classification.",
+      "evidence_ids": [
+        "E22",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The high value of 'dst_bytes' (E6) is within the typical benign range, supporting the benign classification.",
+      "evidence_ids": [
+        "E6"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'SF' connection state (E22, E23) supports the benign classification.",
+      "evidence_ids": [
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The high value of 'dst_bytes' (E6) supports the benign classification.",
+      "evidence_ids": [
+        "E6"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' (E22, E23) is a normal connection state, supporting the benign classification.",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "claim": "The high value of 'dst_bytes' (E6) is within the typical benign range, supporting the benign classification.",
+      "evidence_ids": [
+        "E6",
+        "E24"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "No additional context is needed as the connection record is classified as benign with high confidence based on the provided evidence."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended as the connection record is classified as benign."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192
+  },
+  "results": [
+    {
+      "model": "llama3.2:3b",
+      "request": "Run the detector on connection record 1042. Is it an attack?",
+      "expected_tool": "run_detector",
+      "correct": true,
+      "got": "run_detector({'record_id': 1042})",
+      "seconds": 3.33,
+      "prompt_tokens": 380,
+      "output_tokens": 15
+    },
+    {
+      "model": "llama3.2:3b",
+      "request": "What does the detector predict for record 77?",
+      "expected_tool": "run_detector",
+      "correct": true,
+      "got": "run_detector({'record_id': 77})",
+      "seconds": 3.14,
+      "prompt_tokens": 375,
+      "output_tokens": 14
+    },
+    {
+      "model": "llama3.2:3b",
+      "request": "Show me the raw traffic fields of record 503218.",
+      "expected_tool": "inspect_traffic",
+      "correct": true,
+      "got": "inspect_traffic({'record_id': 503218})",
+      "seconds": 3.19,
+      "prompt_tokens": 377,
+      "output_tokens": 15
+    },
+    {
+      "model": "llama3.2:3b",
+      "request": "Which features made the detector flag record 9? Explain the prediction.",
+      "expected_tool": "explain_prediction",
+      "correct": true,
+      "got": "explain_prediction({'record_id': 9})",
+      "seconds": 3.17,
+      "prompt_tokens": 379,
+      "output_tokens": 14
+    },
+    {
+      "model": "llama3.2:3b",
+      "request": "What does MITRE ATT&CK say about port scans?",
+      "expected_tool": "retrieve_knowledge",
+      "correct": true,
+      "got": "retrieve_knowledge({'query': 'port scans'})",
+      "seconds": 3.28,
+      "prompt_tokens": 377,
+      "output_tokens": 15
+    },
+    {
+      "model": "llama3.2:3b",
+      "request": "Look up background knowledge on SSH brute force attacks.",
+      "expected_tool": "retrieve_knowledge",
+      "correct": true,
+      "got": "retrieve_knowledge({'query': 'SSH brute force attacks'})",
+      "seconds": 3.42,
+      "prompt_tokens": 375,
+      "output_tokens": 17
+    },
+    {
+      "model": "llama3.2:3b",
+      "request": "Record 31337 had an alert. Use the detector to classify it.",
+      "expected_tool": "run_detector",
+      "correct": true,
+      "got": "run_detector({'record_id': 31337})",
+      "seconds": 3.21,
+      "prompt_tokens": 380,
+      "output_tokens": 15
+    },
+    {
+      "model": "llama3.2:3b",
+      "request": "Compare connection 2024 with normal benign traffic.",
+      "expected_tool": "inspect_traffic",
+      "correct": true,
+      "got": "inspect_traffic({'record_id': 2024})",
+      "seconds": 3.17,
+      "prompt_tokens": 375,
+      "output_tokens": 15
+    }
+  ]
+}

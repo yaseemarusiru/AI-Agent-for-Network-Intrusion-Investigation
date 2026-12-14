@@ -1,0 +1,74 @@
+{
+  "investigation_id": "rec46064-qwen2-5-3b-20261214-071550",
+  "case_id": 46064,
+  "record_id": 46064,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9997,
+      "bruteforce": 0.0,
+      "dos": 0.0001,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 46064 is classified as benign based on the evidence provided. The connection state 'SF' indicates a normal SSL traffic connection establishment and termination. The detector's prediction was 0.9997 in favor of the benign class, with no uncertainty flagged. The traffic features, particularly the destination port (443), destination IP bytes, and connection state (SF), contributed significantly to this prediction. The connection state 'SF' is a common state in SSL traffic, indicating a normal establishment and termination of the connection without any aborted or rejected attempts. The model evidence shows that the features 'dst_port' (value: 443), 'dst_ip_bytes', and 'conn_state' (value: SF) supported the benign classification. The security interpretation is that the connection is a typical SSL traffic connection, which is benign. There is no need for further investigation as the evidence is conclusive.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state 'SF' (S1: Connection established, not terminated) is a common state in SSL traffic, indicating a normal establishment and termination of the connection without any aborted or rejected attempts.",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E7",
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The features 'dst_port' (value: 443), 'dst_ip_bytes', and 'conn_state' (value: SF) supported the benign classification.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection is a typical SSL traffic connection, which is benign.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No further action is recommended as the connection is classified as benign based on the provided evidence."
+  ]
+}

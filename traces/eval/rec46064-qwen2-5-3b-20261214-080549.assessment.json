@@ -1,0 +1,82 @@
+{
+  "investigation_id": "rec46064-qwen2-5-3b-20261214-080549",
+  "case_id": 46064,
+  "record_id": 46064,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9997,
+      "bruteforce": 0.0,
+      "dos": 0.0001,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 46064 is classified as benign. The traffic shows a normal establishment and termination (SF state), with significant contributions from the destination port (443), destination IP bytes, and connection state (SF). The Zeek documentation and knowledge base confirm that these features align with typical benign traffic. No alternative explanations or conflicting evidence were found. The connection record does not exhibit any characteristics indicative of an attack mechanism.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state (SF) indicates a normal establishment and termination, as per the Zeek documentation.",
+      "evidence_ids": [
+        "E23"
+      ]
+    },
+    {
+      "claim": "The destination port (443) and destination IP bytes are above the typical benign range.",
+      "evidence_ids": [
+        "E6",
+        "E13"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state (SF) supports the benign classification.",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The destination port (443) and destination IP bytes contribute to the benign classification.",
+      "evidence_ids": [
+        "E6",
+        "E13"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state (SF) and the traffic features (destination port, destination IP bytes) align with typical benign traffic.",
+      "evidence_ids": [
+        "E23",
+        "E6",
+        "E13"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No further action is recommended as the connection record is classified as benign."
+  ]
+}

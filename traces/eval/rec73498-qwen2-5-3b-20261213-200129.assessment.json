@@ -1,0 +1,78 @@
+{
+  "investigation_id": "rec73498-qwen2-5-3b-20261213-200129",
+  "case_id": 73498,
+  "record_id": 73498,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 1.0,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "probe": 0.0
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 73498 shows typical benign traffic characteristics, supported by the detector's prediction and the SHAP explanation. The connection state 'SF' is common in benign traffic, and the detector's prediction was confirmed by the SHAP explanation, which highlighted the importance of 'dst_bytes' and 'dst_ip_bytes' in pushing the prediction towards the benign class. The connection state 'SF' is a normal establishment and termination, which is consistent with benign traffic. The traffic does not show any signs of attack mechanisms as described in the Zeek conn.log and the Fard, Komarov, Wunder paper. The traffic is within the typical benign range for all observed features.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state 'SF' is observed, which is common in benign traffic.",
+      "evidence_ids": [
+        "E4",
+        "E7",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The 'dst_bytes' and 'dst_ip_bytes' features are above the typical benign range, which is consistent with benign traffic.",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E21",
+        "E22"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'dst_bytes' and 'dst_ip_bytes' features push the detector towards the benign class.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' is a normal establishment and termination, which is consistent with benign traffic.",
+      "evidence_ids": [
+        "E24"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection record 73498 is classified as benign based on the evidence collected."
+  ]
+}

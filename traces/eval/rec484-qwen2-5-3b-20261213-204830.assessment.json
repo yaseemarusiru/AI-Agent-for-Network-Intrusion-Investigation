@@ -1,0 +1,91 @@
+{
+  "investigation_id": "rec484-qwen2-5-3b-20261213-204830",
+  "case_id": 484,
+  "record_id": 484,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9982,
+      "dos": 0.0,
+      "probe": 0.0001
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "bruteforce",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 484 shows typical behavior for a Bruteforce attack, supported by the SHAP explanations and knowledge from the MITRE ATT&CK and Zeek documentation.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection duration (E4) is within the typical benign range, but the connection state (E7) is SF, which is typical for FTP connections.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The connection has typical src_bytes (E5) and dst_bytes (E6) values, but the dst_port (E1) is 21, which is typical for FTP.",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E1"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The SHAP explanations show that the dst_port (E1) and history (E22) features are towards the Bruteforce class, while the src_bytes (E5) and dst_bytes (E6) features are within the typical benign range.",
+      "evidence_ids": [
+        "E1",
+        "E22",
+        "E5",
+        "E6"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state SF and the dst_port 21 are consistent with a Bruteforce attack, as FTP typically uses the SF state for normal data transfers and port 21 is used for FTP.",
+      "evidence_ids": [
+        "E7",
+        "E1"
+      ]
+    },
+    {
+      "claim": "The knowledge from the MITRE ATT&CK and Zeek documentation supports the classification of the connection as a Bruteforce attack, as the connection state SF and the service FTP are typical for this type of attack.",
+      "evidence_ids": [
+        "K-T1110-2",
+        "K-ZEEK-STATE-2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign FTP connection, but the SHAP explanations and knowledge from the MITRE ATT&CK and Zeek documentation support the classification as a Bruteforce attack."
+  ],
+  "conflicting_evidence": [
+    "The connection duration (E4) is within the typical benign range, which could indicate a benign connection."
+  ],
+  "missing_context": [
+    "The lack of detailed traffic inspection or additional context about the connection could affect the classification."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection."
+  ]
+}

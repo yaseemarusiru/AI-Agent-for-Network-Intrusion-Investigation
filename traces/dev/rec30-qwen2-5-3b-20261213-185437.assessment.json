@@ -1,0 +1,93 @@
+{
+  "investigation_id": "rec30-qwen2-5-3b-20261213-185437",
+  "case_id": 30,
+  "record_id": 30,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9981,
+      "dos": 0.0,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "bruteforce",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 30 shows unusual values for dst_port (21), history (ShAdDafFTr), and dst_bytes, which pushed the model towards the Bruteforce class. The connection state ",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_port value of 21 is typical for FTP service, which is a common target for brute-force attacks.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The history value of 'ShAdDafFTr' is not typical for benign connections.",
+      "evidence_ids": [
+        "E22"
+      ]
+    },
+    {
+      "claim": "The dst_bytes value of 188 is typical for FTP service traffic.",
+      "evidence_ids": [
+        "E6"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' (value 21) supports the Bruteforce class, while the feature 'history' (value 'ShAdDafFTr') opposes the Bruteforce class.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'history' (value 'ShAdDafFTr') opposes the Bruteforce class.",
+      "evidence_ids": [
+        "E25"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' (state established and normal termination) is consistent with a brute-force attack where the connection is often established and then closed without any data transfer.",
+      "evidence_ids": [
+        "E27"
+      ]
+    },
+    {
+      "claim": "FTP service is a common target for brute-force attacks, as mentioned in the MITRE ATT&CK T1110.001 technique.",
+      "evidence_ids": [
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The exact nature of the 'ShAdDafFTr' value in the history field is not clear from the provided data. Further investigation may be needed to understand its context."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the 'ShAdDafFTr' value in the history field and to ensure that the connection is not a false positive."
+  ]
+}

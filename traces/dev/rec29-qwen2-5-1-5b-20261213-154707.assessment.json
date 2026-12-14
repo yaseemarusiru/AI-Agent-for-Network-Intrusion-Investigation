@@ -1,0 +1,93 @@
+{
+  "investigation_id": "rec29-qwen2-5-1-5b-20261213-154707",
+  "case_id": 29,
+  "record_id": 29,
+  "model": "qwen2.5:1.5b",
+  "code_version": "f485fe613799",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9995,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "probe": 0.0004
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 29 is a benign traffic. The traffic is typical of benign connections, with no suspicious features detected by the Random Forest detector. The SHAP explanation shows that the model predicted this class based on the features 'dst_port' and 'dst_bytes', with a contribution towards the predicted class. The connection record is not an attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic is typical of benign connections, with no suspicious features detected by the Random Forest detector.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model predicted this class based on the features 'dst_port' and 'dst_bytes', with a contribution towards the predicted class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record is not an attack.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic is typical of benign connections, with no suspicious features detected by the Random Forest detector."
+  ],
+  "conflicting_evidence": [
+    "The traffic is typical of benign connections, with no suspicious features detected by the Random Forest detector."
+  ],
+  "missing_context": [
+    "The traffic is typical of benign connections, with no suspicious features detected by the Random Forest detector."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection record 29 is a benign traffic. The traffic is typical of benign connections, with no suspicious features detected by the Random Forest detector. The SHAP explanation shows that the model predicted this class based on the features 'dst_port' and 'dst_bytes', with a contribution towards the predicted class. The connection record is not an attack."
+  ]
+}

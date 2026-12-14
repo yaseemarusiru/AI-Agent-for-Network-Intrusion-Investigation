@@ -1,0 +1,83 @@
+{
+  "investigation_id": "rec10850-qwen2-5-3b-20261213-182552",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "qwen2.5:3b",
+  "code_version": "8f46b99ac018",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "low",
+  "summary": "The connection shows unusual patterns but lacks sufficient evidence to conclusively classify it as an attack. The dst_port value of 8080 and conn_state of RSTR are significant, but the feature contributions from explain_prediction do not clearly support or oppose the DOS classification. The traffic shows typical benign patterns but with some deviations. More investigation is needed to confirm the nature of the connection.",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_port value of 8080 is above the typical benign range.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The conn_state value of RSTR is above the typical benign range.",
+      "evidence_ids": [
+        "E22"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature contributions from explain_prediction do not clearly support or oppose the DOS classification.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state RSTR could be part of a larger pattern indicating a potential attack.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be a benign anomaly or part of a legitimate service.",
+    "More investigation is needed to confirm the nature of the connection."
+  ],
+  "conflicting_evidence": [
+    "The traffic shows typical benign patterns but with some deviations.",
+    "The detector's prediction is not certain, and the traffic evidence contradicts the prediction."
+  ],
+  "missing_context": [
+    "More information about the service and the connection state is needed to fully understand the context."
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection."
+  ]
+}

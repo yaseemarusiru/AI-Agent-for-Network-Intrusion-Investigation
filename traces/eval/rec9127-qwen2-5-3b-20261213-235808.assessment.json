@@ -1,0 +1,90 @@
+{
+  "investigation_id": "rec9127-qwen2-5-3b-20261213-235808",
+  "case_id": 9127,
+  "record_id": 9127,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0178,
+      "bruteforce": 0.0002,
+      "dos": 0.605,
+      "probe": 0.3771
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 9127 shows typical DOS attack behavior with features like the destination port (8080) and the connection state (RSTR). The model evidence supports the DOS class, with features like the destination port and connection state pushing the model towards the DOS class. The security interpretation relates the observed behavior to typical DOS attack mechanisms, such as a denial of service attack using stateless protocols like UDP or ICMP. The connection record is likely a DOS attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The destination port (8080) is atypical for benign traffic, as it is not a common HTTP port.",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection state (RSTR) is atypical for benign traffic, as it is a reset connection state.",
+      "evidence_ids": [
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The destination port (8080) pushes the model towards the DOS class, as it is not a common HTTP port.",
+      "evidence_ids": [
+        "E20",
+        "E21"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The connection state (RSTR) pushes the model towards the DOS class, as it is a reset connection state.",
+      "evidence_ids": [
+        "E20",
+        "E22"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior aligns with typical DOS attack mechanisms, such as a denial of service attack using stateless protocols like UDP or ICMP.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign anomaly that is not yet understood.",
+    "The model may have an error or the traffic data may be incomplete."
+  ],
+  "conflicting_evidence": [
+    "The traffic does not contradict the prediction, and the model is not uncertain.",
+    "The model's prediction score is not high enough to conclusively determine if this is an attack."
+  ],
+  "missing_context": [
+    "More investigation is needed to understand the context and potential benign explanations for these features."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Implement network security measures to mitigate DOS attacks, such as rate limiting and anomaly detection.",
+    "Further investigation is needed to understand the context and potential benign explanations for these features."
+  ]
+}

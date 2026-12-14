@@ -1,0 +1,79 @@
+{
+  "investigation_id": "rec5625-qwen2-5-3b-20261213-231424",
+  "case_id": 5625,
+  "record_id": 5625,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.4169,
+      "bruteforce": 0.3945,
+      "dos": 0.0604,
+      "probe": 0.1282
+    },
+    "uncertain": true
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 5625 is classified as benign. The connection state 'SF' in SSH traffic is typical and does not indicate malicious activity. The model evidence from explain_prediction supports the benign classification, with the dst_bytes feature contributing negatively and the conn_state feature contributing towards the benign class. The security interpretation from retrieve_knowledge confirms that 'SF' in SSH traffic represents a normal connection establishment and termination. No serious alternative explanations or conflicting evidence were found, and the context is sufficient to make a confident decision.",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_bytes feature value of 136.0 is within the typical benign range (E6).",
+      "evidence_ids": [
+        "E6"
+      ]
+    },
+    {
+      "claim": "The conn_state feature value of 'SF' supports a benign classification (E7).",
+      "evidence_ids": [
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The dst_bytes feature contributes negatively towards the benign class (E8).",
+      "evidence_ids": [
+        "E8"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The conn_state feature contributes towards the benign class (E7).",
+      "evidence_ids": [
+        "E7"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The 'SF' connection state in SSH traffic represents a normal connection establishment and termination (K-ZEEK-STATE-2, K-ZEEK-STATE-1).",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection record 5625 is classified as benign based on the evidence collected."
+  ]
+}

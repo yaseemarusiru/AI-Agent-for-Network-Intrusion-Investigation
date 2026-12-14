@@ -1,0 +1,219 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------- packages ----------
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,skip=3pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+
+% Box for parts that are not written yet. Delete each box once the part is done.
+\newcommand{\todo}[1]{\par\noindent\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{TODO:} #1}}\par}
+
+\title{Energy-Efficient AI Agent for Evidence-Based Network Intrusion Investigation}
+\author{Your Name}   % TODO: your name / student ID
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Introduction}
+When an intrusion detector raises an alert, an analyst must decide whether it is real, and a bare ``attack/benign'' answer does not say \emph{why}. I built a small AI agent that investigates one network connection at a time with a local open language model. It calls tools (inspect the traffic, run my detector, explain the prediction, look up security knowledge) and writes an assessment in which every claim points to evidence a tool really returned. I first trained a lightweight detector on NetsLab-5GORAN-IDD, where fixing data problems changed the results a lot (Sections~\ref{sec:data}--\ref{sec:detector}), then built and evaluated the agent, including a cheaper ``efficient'' setup (Sections~\ref{sec:agent}--\ref{sec:results}).
+
+% =====================================================================
+\section{Background}
+\textbf{Attacks.} DoS floods one machine with connection attempts (SYN, ACK, UDP, ICMP, Slowloris; MITRE T1498/T1499~\cite{mitre-t1498,mitre-t1499}). Probe scans ports or machines to find open services (T1046~\cite{mitre-t1046}). Brute force guesses passwords on a login service, here SSH and FTP (T1110~\cite{mitre-t1110}).
+\textbf{Detector.} A Random Forest~\cite{breiman2001} is a group of decision trees that vote; it suits table data, trains fast on a CPU and has an exact SHAP explainer.
+\textbf{Explanations.} SHAP~\cite{lundberg2017} gives each feature a contribution to one prediction. It describes the \emph{model's} reasoning, not the real-world cause.
+\textbf{Agents.} ReAct~\cite{yao2023} lets a language model alternate between reasoning and tool calls. A justification is \emph{faithful} if it reflects what the system really did~\cite{jacovi2020}; I check this by requiring every claim to cite an evidence ID from a real tool call.
+\textbf{Energy.} CodeCarbon~\cite{codecarbon} reads the CPU's energy counters and models RAM energy. It measures the whole machine, so idle power and other programs are included unless subtracted.
+
+% =====================================================================
+\section{Data preparation}\label{sec:data}
+I use \texttt{Network\_Dataset.csv} (Kaggle version 4, CC BY 4.0~\cite{dataset,zadeh2025}): 1,723,817 Zeek connection records from a 5G Open RAN testbed, 26 columns. I kept \textbf{Benign, DoS, Probe and BruteForce}: DDoS contains the same five floods as DoS, and 88\% of ``Web'' is an HTTP flood. With six classes 21\% of rows have identical features but different labels; with four, 4\%.
+
+\textbf{Cleaning.} 82,819 exact copies (all benign) were deleted. Many attack-labelled rows looked like normal background traffic (e.g.\ DNS in an ``SSH brute force'' recording), so I relabelled them as benign with a rule per class: brute force must use a login port (21, 22, 6969); DoS must go to the flooded server (\texttt{192.168.0.10}, which receives 88\% of attack rows and 43 benign rows; an inference); Probe must go to that server or to a destination tried on 20+ ports. The thresholds sit in wide gaps, so nearby values give the same result. 112,317 rows were relabelled.
+
+\textbf{Split without leakage.} Floods and scans repeat one connection thousands of times, and there are no session IDs or timestamps. I gave each row a \emph{pattern} ID (its features, duration rounded to 2 decimals, \emph{without} \texttt{dst\_port}, so a scan over many ports is one pattern), kept one row per pattern and label (89,430 patterns), and split the patterns with \texttt{StratifiedGroupKFold} into 5 train, 1 validation and 1 test part (63,879 / 12,775 / 12,776).
+
+% =====================================================================
+\section{The detector}\label{sec:detector}
+An ordinal encoder for the four text columns and a Random Forest (100 trees) use 19 inputs; IDs, IP addresses and labels are never inputs, and everything learned is fitted on training data only. I compared 8 settings with grouped 5-fold cross-validation and a rule fixed in advance (smallest model within 0.01 of the best macro F1). Using \texttt{dst\_port} helped most (depth 10: 0.980 with the port, 0.929 without). The chosen model (depth 10, no class weights) is 3.9\,MB and takes 14.7\,ms per prediction; below a top score of 0.5 it reports ``uncertain''.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Test set (12,776 patterns) & Precision & Recall & F1 & \\
+\midrule
+Benign & 0.996 & 1.000 & 0.998 & \\
+BruteForce & 1.000 & 0.993 & 0.997 & \\
+DoS & 0.998 & 0.993 & 0.996 & \\
+Probe & 1.000 & \textbf{0.851} & \textbf{0.920} & 22 of 161 scans called benign \\
+\midrule
+\multicolumn{5}{l}{Macro F1 0.978 (cross-validation 0.980); false alarms 1 of 10,348 benign; per connection macro F1 0.995.} \\
+\bottomrule
+\end{tabular}
+\caption{Detector test results. The test set was not used for any choice.}
+\label{tab:test}
+\end{table}
+
+\textbf{How I got here.} My first detector scored 0.997, but cross-validation gave 0.58--0.999: one flood pattern was 44\% of the test set, and a depth-20 forest scored 0.70 on the same data. After keeping one row per pattern but \emph{with} the port, 98.7\% of Probe test rows had a training twin differing only in port. Removing the port from the pattern gave the honest numbers above. The lesson: \textbf{one connection often cannot show whether it belongs to a flood or a scan}, which is where an agent could gather more evidence.
+
+% =====================================================================
+\section{The agent}\label{sec:agent}
+The agent is a Python harness around a local model served by Ollama (Figure~\ref{fig:arch}). No proprietary model is used.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=4mm and 7mm,
+  box/.style={draw,rounded corners,align=center,font=\footnotesize,minimum height=7mm,fill=blue!5},
+  tool/.style={draw,rounded corners,align=center,font=\footnotesize,minimum height=5mm,fill=green!8},
+  arr/.style={-{Stealth},thick}]
+\node[box] (req) {Case ID};
+\node[box, right=of req] (agent) {Harness + local LLM\\(phase 1: tools)};
+\node[tool, right=12mm of agent, yshift=9mm] (t1) {inspect\_traffic};
+\node[tool, below=1mm of t1] (t2) {run\_detector};
+\node[tool, below=1mm of t2] (t3) {explain\_prediction};
+\node[tool, below=1mm of t3] (t4) {retrieve\_knowledge};
+\node[box, right=12mm of t2, yshift=-3mm] (final) {Phase 2: JSON\\assessment};
+\node[box, right=of final] (val) {Validator};
+\node[box, right=of val] (out) {Incident report\\+ JSONL trace};
+\draw[arr] (req) -- (agent);
+\foreach \t in {t1,t2,t3,t4} \draw[arr,<->] (agent.east) -- (\t.west);
+\draw[arr] (agent.south) |- ++(0,-12mm) -| (final.south);
+\draw[arr] (final) -- (val);
+\draw[arr] (val) -- (out);
+\end{tikzpicture}
+\caption{Architecture. Every tool result item gets an evidence ID (E1, E2, \dots) that the assessment must cite.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Model.} Qwen2.5 3B Instruct (\texttt{qwen2.5:3b}, 4-bit, 1.9\,GB file, 2.4\,GB in memory), temperature 0, seed 42, context 8,192 tokens, at most 1,024 output tokens per call. On validation cases it was the only one of four models with correct and valid answers (Table~\ref{tab:models}); the prompts were tuned on it, which disadvantages the others.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model (3 validation cases, means) & Correct & Valid & Time (s) & LLM calls & CPU energy above idle (Wh) \\
+\midrule
+\textbf{Qwen2.5 3B} & \textbf{3/3} & \textbf{3/3} & 322 & 5 & 0.47 \\
+Llama 3.2 3B & 0/3 & 1/3 & 360 & 9 & 0.73 \\
+Qwen2.5 1.5B & 0/3 & 1/3 & 241 & 3--4 & 0.34 \\
+Qwen2.5 0.5B & 0/3 & 0/3 & 98 & 7--8 & 0.16 \\
+\bottomrule
+\end{tabular}
+\caption{Model choice. Few cases and different idle baselines, so this only rules models out.}
+\label{tab:models}
+\end{table}
+
+\textbf{Tools.} \texttt{inspect\_traffic} returns the record and says whether each number is below, within or above typical benign training traffic. \texttt{run\_detector} returns class scores and the uncertain flag. \texttt{explain\_prediction} returns the top SHAP features for a class. \texttt{retrieve\_knowledge} searches 13 verbatim passages (MITRE ATT\&CK, Zeek documentation, one paper~\cite{fard2026}) with BM25 and returns two.
+
+\textbf{Loop and budgets.} In phase 1 the model chooses tool calls. If it stops before all four tools succeeded, the harness reminds it (at most twice without progress); otherwise the case is incomplete. Budgets: 10 tool calls, 12 LLM calls, 60,000 tokens, 600\,s, 2 explanations, 2 searches; refused calls are logged as \texttt{budget\_refused}, tool errors are shown to the model. In phase 2 an output schema forces JSON: decision (attack, benign, insufficient evidence), class, severity, confidence, claims with evidence IDs in three sections (observed behaviour, model evidence, security interpretation), alternatives, conflicting evidence, missing context and a response. The harness inserts the detector output itself.
+
+\textbf{Trace, validator, rerun.} A JSONL trace records the configuration, code version, rerun command, every LLM call (tokens, time) and tool call (arguments, result, evidence IDs, status), reminders, assessment and validation. The validator checks: all tools succeeded, every cited ID exists, every claim is supported, no claim contradicts \texttt{inspect\_traffic}, each section cites the right tool, severity fits the decision, decision and class agree. \texttt{harness.py --rerun} repeats a case from its trace. I made 16 changes on validation cases, each because a trace showed a problem (\texttt{docs/tuning\_log.md}), then froze the code before running the test cases.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+I fixed 27 test cases in advance: 21 random (8 benign, 3 brute force, 5 DoS, 5 probe) and 6 where the detector is wrong. Each was run once per setup, in turns, after a warm-up run. \emph{Correct} means benign for benign traffic, or attack with the right class; ``insufficient evidence'' and unfinished runs are counted separately.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Setup & Correct & Wrong & Insufficient & Incomplete & Passed validator & Correct \& passed \\
+\midrule
+Normal & 17 & 9 & 0 & 1 & 18 & 14 \\
+Efficient & 14 & 8 & 4 & 1 & 18 & 12 \\
+\midrule
+\multicolumn{7}{l}{Random cases: normal 17/21, efficient 14/21, detector alone 21/21. Difficult cases: 0/6 for both setups.} \\
+\multicolumn{7}{l}{Macro F1 (abstaining counted as wrong): normal 0.67, efficient 0.52. False alarms on 9 benign cases: 1 and 0.} \\
+\bottomrule
+\end{tabular}
+\caption{Agent results on the 27 test cases. Wrong answers that passed the validator: normal 4, efficient 3.}
+\label{tab:agent}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Less accurate than the detector alone.} The agent called 4 probe cases and 1 DoS case ``benign'', even when the detector was confident (probe 0.82), with weak reasons such as ``a refused connection supports benign''. On difficult cases it followed the detector or abstained; it never fixed a detector error.
+  \item \textbf{It often explained the wrong class.} In 53 of 54 runs it asked for the explanation in the same step as the detector, before knowing the prediction, always ``benign'' first. Of the 15 cases where the detector said attack, the predicted class was never explained in 12 (normal) and 15 (efficient). All wrong answers on random cases came from such runs, but so did several correct ones: a likely contributing factor, not a proven cause, found after the freeze.
+  \item \textbf{Evidence references were real.} Cited IDs existed in 53 of 54 runs; 1 of 252 claims lacked support. All four tools were used in 52 of 54 runs, but every normal run and 20 of 27 efficient runs needed a reminder, usually to search the knowledge base.
+  \item \textbf{Valid is not correct.} The validator flagged the random-case ``benign'' answers only because an attack class was left next to ``benign''; 7 wrong answers passed. Correct answers failed mostly by citing the wrong tool in a section.
+  \item \textbf{Two runs stopped with an Ollama error} (``token repeat limit reached''): the model looped. Both repeated on rerun; the agent marked them incomplete instead of answering.
+\end{itemize}
+
+\textbf{Manual audit.} \todo{Your audit of cases 7849 (correct, valid), 36621 (wrong, valid), 10447 (wrong, invalid); see docs/manual\_audit.md. Note: 10447 cited ``K-ZEEK-STATE-2:E28'', an ID that does not exist.}
+
+\textbf{Tool failure (diagnostic runs, labelled separately).} On 4 cases (one per class, all answered correctly in the test) I made tools fail as ``unavailable''. Because a required tool failed, the harness turned every answer into ``insufficient evidence'' and the validator marked all 12 runs invalid, so no wrong conclusion got through. The model's own decision, before that rule, shows how it coped:
+\begin{itemize}
+  \item \emph{Detector unavailable:} it chose insufficient evidence in 3 of 4 cases, but in 3 of 4 it \textbf{invented a detector result} (e.g.\ ``the detector consistently predicted it as benign'' for a brute-force case it then called benign). It could still call \texttt{explain\_prediction}, which runs the detector and returns class scores, so the detector's view leaked through.
+  \item \emph{Detector and explanation unavailable:} insufficient evidence in 4 of 4, and each answer said the detector was not available; no invented result.
+  \item \emph{Knowledge search unavailable:} its own decision was right in 3 of 4 (the fourth abstained), but only 2 of 4 said the search had failed, and 2 cited evidence IDs that do not exist.
+\end{itemize}
+So the safe outcome came from the harness rule, not from the model reliably avoiding unavailable evidence.
+
+\textbf{Efficiency.} The efficient setup uses the same model and context (changing the context forces a reload and 6,144 tokens would save only ${\sim}75$\,MB) but allows one explanation and one search, and says so in the prompt. Idle power was 6.1\,W at the start of the batch (I was still using the laptop) and 2.7--3.4\,W afterwards, so total CPU energy is the main figure.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Per run, mean over the 25 cases both setups completed & Normal & Efficient & Change \\
+\midrule
+Time (s) & 338 & 285 & $-16\%$ \\
+LLM calls / tool calls & 5.2 / 7.2 & 4.8 / 4.3 & $-7\%$ / $-40\%$ \\
+Prompt tokens summed over calls / output tokens & 12,940 / 1,422 & 10,240 / 1,301 & $-21\%$ / $-9\%$ \\
+CPU energy total / above 2.9\,W idle (Wh) & 0.96 / 0.68 & 0.81 / 0.58 & $-16\%$ / $-15\%$ \\
+RAM energy, modelled (Wh) & 1.89 & 1.59 & \\
+Model memory (Ollama) / harness process & 2.4\,GB / 210\,MB & 2.4\,GB / 210\,MB & \\
+\bottomrule
+\end{tabular}
+\caption{Normal vs efficient setup on the test cases.}
+\label{tab:eff}
+\end{table}
+
+The efficient setup saved about 16\% of time and energy but gave 3 fewer correct answers, mostly by abstaining. \textbf{Repeats.} Three test cases (benign, DoS, probe) were run 3 more times with each setup. The decision was the same in all 18 runs, but 2 normal runs that had passed the validator failed it on the third try. Time varied by 17--28\% and energy by 12--27\% (coefficient of variation), and the first round was always slowest; one case used exactly the same tokens each time yet took 221--298\,s, so the spread comes from the laptop's speed, not from different work. Single runs can therefore differ by more than the setups do, but over the 25 paired test cases the efficient setup was cheaper in 20, with a median time ratio of 0.85 (Wilcoxon signed-rank $p<0.001$; energy the same). Ollama's prompt prefix cache was on (default) in both setups, so summed prompt tokens overstate the tokens computed; I did not cache tool results or answers. Ollama's process memory grew during a batch (up to 11\,GB), so I report the model size Ollama gives.
+
+% =====================================================================
+\section{Discussion and limitations}
+\begin{itemize}
+  \item \textbf{The agent adds explanations, not accuracy.} The detector is already accurate, and a 3B model reasoning in text sometimes talks itself out of a correct prediction. A safer design lets the agent only add doubt (human review), explains the predicted class first, and never overrules a confident detector alone.
+  \item \textbf{Validation checks form.} It proves claims point to real evidence, not that the conclusion follows; a manual audit is still needed.
+  \item \textbf{Small, tuned sample.} The harness was tuned on Qwen 3B and six validation cases; 27 test cases is few.
+  \item \textbf{Data.} One row cannot separate flood from scan (no timestamps for per-destination counts); my labels are partly inferred (56\% of benign is relabelled background); grouping by pattern limits but cannot remove leakage; Probe has few examples. The agent can see the destination address, which my labelling rule used.
+  \item \textbf{Energy is machine-wide}: background programs, the idle baseline and battery vs mains change the numbers, and RAM energy is modelled.
+  \item \textbf{Fixed order.} Within each case the normal run always came just before the efficient one; the order was not alternated, so warm-up, background load or Ollama's prompt cache from the previous run could favour one setup. It is unlikely to explain a gap seen in 20 of 25 cases, but alternating the order would remove the doubt.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+A Random Forest of 3.9\,MB separates benign traffic from DoS, Probe and BruteForce with a test macro F1 of 0.978, after removing duplicates, relabelling background traffic and splitting by pattern. The agent, a 3B open model on a laptop CPU, uses all four tools and writes assessments whose evidence can be checked, in about 5 minutes and under 1\,Wh of CPU energy per case. It was less accurate than the detector alone, and the validator showed that well-formed is not correct. Doing less work cut time and energy by about 16\% but cost three correct answers.
+
+% =====================================================================
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{zadeh2025} F.~A.~Zadeh, A.~Civciss, V.~Ravihansa, C.~Sandeepa, M.~Liyanage. Descriptor: 5G Open Radio Access Network multi-modal intrusion detection dataset (NetsLab-5GORAN-IDD). \emph{IEEE Data Descriptions}, 2025. (TODO: check title/authors/DOI on the IEEE page.)
+\bibitem{dataset} NetsLab. Netslab-5G-ORAN-IDD (Kaggle, version 4, 2025-08-13), CC BY 4.0. DOI 10.34740/kaggle/ds/7416931 (TODO: confirm). \url{https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd}
+\bibitem{breiman2001} L.~Breiman. Random Forests. \emph{Machine Learning}, 45(1):5--32, 2001.
+\bibitem{lundberg2017} S.~M.~Lundberg, S.-I.~Lee. A Unified Approach to Interpreting Model Predictions. \emph{NeurIPS}, 2017.
+\bibitem{yao2023} S.~Yao et al. ReAct: Synergizing Reasoning and Acting in Language Models. \emph{ICLR}, 2023.
+\bibitem{jacovi2020} A.~Jacovi, Y.~Goldberg. Towards Faithfully Interpretable NLP Systems. \emph{ACL}, 2020.
+\bibitem{mitre-t1046} MITRE ATT\&CK. T1046 Network Service Discovery. \url{https://attack.mitre.org/techniques/T1046/}
+\bibitem{mitre-t1498} MITRE ATT\&CK. T1498 Network Denial of Service. \url{https://attack.mitre.org/techniques/T1498/}
+\bibitem{mitre-t1499} MITRE ATT\&CK. T1499 Endpoint Denial of Service. \url{https://attack.mitre.org/techniques/T1499/}
+\bibitem{mitre-t1110} MITRE ATT\&CK. T1110 Brute Force. \url{https://attack.mitre.org/techniques/T1110/}
+\bibitem{fard2026} H.~Fard, I.~Komarov, G.~Wunder. Cross-Layer Intrusion Detection in 5G O-RAN: Gains and Limits of Fusing Radio Telemetry with Network Flow Records. \emph{IEEE CSR}, 2026. arXiv:2606.22450.
+\bibitem{codecarbon} CodeCarbon. Methodology. \url{https://mlco2.github.io/codecarbon/methodology.html}
+\end{thebibliography}
+
+\end{document}

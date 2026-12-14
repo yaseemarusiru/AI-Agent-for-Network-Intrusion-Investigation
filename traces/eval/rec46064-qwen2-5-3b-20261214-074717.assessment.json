@@ -1,0 +1,104 @@
+{
+  "investigation_id": "rec46064-qwen2-5-3b-20261214-074717",
+  "case_id": 46064,
+  "record_id": 46064,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9997,
+      "bruteforce": 0.0,
+      "dos": 0.0001,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 46064 is classified as benign based on the detector's prediction and the provided evidence. The connection state 'SF' in SSL traffic indicates a normal establishment and termination, which is consistent with typical benign SSL traffic. The model evidence supports the benign classification, with features such as 'dst_port' (443), 'dst_ip_bytes', and 'conn_state' (SF) contributing significantly to this prediction. The security interpretation is that the observed behavior aligns with a normal SSL connection, which is not indicative of an attack. There is no conflicting evidence or missing context that would suggest an attack. The connection record does not show any behavior that deviates from typical benign SSL traffic.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state 'SF' in SSL traffic indicates a normal establishment and termination of the connection.",
+      "evidence_ids": [
+        "E4",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The features 'dst_port' (443), 'dst_ip_bytes', and 'conn_state' (SF) contribute significantly to the benign classification.",
+      "evidence_ids": [
+        "E2",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' (443) supports the benign classification.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E24",
+        "E25",
+        "E23",
+        "E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'dst_ip_bytes' supports the benign classification.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E24",
+        "E25",
+        "E23",
+        "E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'conn_state' (SF) supports the benign classification.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E24",
+        "E25",
+        "E23",
+        "E22"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior aligns with a normal SSL connection, which is not indicative of an attack.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No further action is recommended as the connection record 46064 is classified as benign based on the provided evidence and analysis."
+  ]
+}

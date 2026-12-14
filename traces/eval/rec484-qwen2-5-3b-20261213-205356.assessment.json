@@ -1,0 +1,95 @@
+{
+  "investigation_id": "rec484-qwen2-5-3b-20261213-205356",
+  "case_id": 484,
+  "record_id": 484,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9982,
+      "dos": 0.0,
+      "probe": 0.0001
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 484 shows unusual behavior, but the evidence is not conclusive. The detector predicted it as a probe attack, but the contributions from 'src_bytes' and 'src_ip_bytes' support this prediction. However, the knowledge base does not provide a clear link between the 'dst_port' value of 21 and probe attacks. More evidence is needed to make a final decision.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection has a 'dst_port' value of 21, which is associated with common services such as HTTP and FTP.",
+      "evidence_ids": [
+        "E1",
+        "E24",
+        "E25"
+      ]
+    },
+    {
+      "claim": "The connection has a high 'dst_port' value and positive contributions from 'src_bytes' and 'src_ip_bytes', which support the probe attack prediction.",
+      "evidence_ids": [
+        "E1",
+        "E20",
+        "E21",
+        "E22"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'dst_port' feature contributes towards the probe attack prediction, while the 'dst_ip_bytes' feature contributes away from it.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection could be part of a simple HTTP flood attack, where an adversary sends a large number of HTTP requests to overwhelm a web server.",
+      "evidence_ids": [
+        "E24"
+      ]
+    },
+    {
+      "claim": "The connection could also be a probe attack targeting the 'dst_port' value of 21, which is associated with common services such as HTTP and FTP.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign traffic with unusual behavior.",
+    "The connection could be part of a legitimate service exhaustion flood attack.",
+    "The connection could be a false positive from the detector."
+  ],
+  "conflicting_evidence": [
+    "The detector's prediction is based on a single feature's value and the contributions from other features, which might not be sufficient to conclusively determine the nature of the connection.",
+    "The knowledge base does not provide a clear link between the 'dst_port' value of 21 and probe attacks."
+  ],
+  "missing_context": [
+    "More information about the specific context of the connection, such as the source and destination IP addresses, is needed to make a final decision."
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended to gather more evidence and context about the connection.",
+    "Consider re-running the detector with additional features or a different model to see if the classification changes."
+  ]
+}

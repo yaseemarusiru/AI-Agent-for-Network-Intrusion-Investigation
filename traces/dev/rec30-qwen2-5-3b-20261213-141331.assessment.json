@@ -1,0 +1,47 @@
+{
+  "investigation_id": "rec30-qwen2-5-3b-20261213-141331",
+  "record_id": 30,
+  "model": "qwen2.5:3b",
+  "status": "complete",
+  "stop_reason": null,
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "confidence": "medium",
+  "summary": "The connection record 30 shows a single rejected SYN connection (tcp, REJ, history Sr) with a typical FTP (21/TCP) service, which could indicate a SYN flood or port scan. The Random Forest intrusion detector classified it as a Bruteforce attack, but the single rejected SYN connection could be part of a SYN flood or port scan. The connection exhibits typical benign traffic patterns, but further investigation is needed to confirm the classification.",
+  "findings": [
+    {
+      "claim": "The connection is a Bruteforce attack.",
+      "evidence_ids": [
+        "E20"
+      ]
+    },
+    {
+      "claim": "The connection could be part of a SYN flood or port scan.",
+      "evidence_ids": [
+        "E1",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a legitimate FTP connection with a single rejected SYN connection, which is not uncommon.",
+    "The detector's classification could be incorrect due to the single rejected SYN connection, which could indicate a SYN flood or port scan.",
+    "Further investigation is needed to confirm the classification and to determine if the connection is part of a SYN flood or port scan."
+  ],
+  "limitations": [
+    "The detector's classification is based on feature contributions, which may not fully capture the complexity of SYN flood and port scan attacks.",
+    "The connection exhibits typical benign traffic patterns, but a single rejected SYN connection could still indicate malicious activity."
+  ],
+  "recommended_response": [
+    "Continue monitoring the connection for further suspicious activity.",
+    "Consider additional detection methods or configurations to better handle SYN flood and port scan attacks.",
+    "Review the connection's history and behavior to confirm the classification and to identify any patterns that may indicate malicious activity."
+  ]
+}

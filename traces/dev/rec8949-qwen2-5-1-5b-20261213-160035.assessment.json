@@ -1,0 +1,110 @@
+{
+  "investigation_id": "rec8949-qwen2-5-1-5b-20261213-160035",
+  "case_id": 8949,
+  "record_id": 8949,
+  "model": "qwen2.5:1.5b",
+  "code_version": "f485fe613799",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.7998,
+      "bruteforce": 0.0137,
+      "dos": 0.0348,
+      "probe": 0.1517
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 8949 is a benign traffic. The traffic pattern is within the typical benign range for all features except duration, which is below the typical benign range. The Random Forest model predicts it as benign with a high score. The SHAP explanation shows that the model pushed it towards the benign class.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic pattern is within the typical benign range for all features except duration, which is below the typical benign range.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model pushed it towards the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The traffic pattern is within the typical benign range for all features except duration, which is below the typical benign range.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic pattern is within the typical benign range for all features except duration, which is below the typical benign range."
+  ],
+  "conflicting_evidence": [
+    "The traffic pattern is within the typical benign range for all features except duration, which is below the typical benign range."
+  ],
+  "missing_context": [
+    "The traffic pattern is within the typical benign range for all features except duration, which is below the typical benign range."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection record 8949 is a benign traffic. The traffic pattern is within the typical benign range for all features except duration, which is below the typical benign range. The Random Forest model predicts it as benign with a high score. The SHAP explanation shows that the model pushed it towards the benign class."
+  ]
+}

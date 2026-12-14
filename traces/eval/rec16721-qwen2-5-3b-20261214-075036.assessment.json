@@ -1,0 +1,84 @@
+{
+  "investigation_id": "rec16721-qwen2-5-3b-20261214-075036",
+  "case_id": 16721,
+  "record_id": 16721,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0429,
+      "bruteforce": 0.0003,
+      "dos": 0.951,
+      "probe": 0.0058
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 16721 shows a single refused SYN connection (tcp, REJ, history Sr), which is consistent with a DOS attack. The connection state 'REJ' indicates a connection attempt that was rejected, aligning with the Zeek documentation. The detector's prediction was not uncertain, and the traffic evidence supports this classification. The connection is below the typical range for benign connections in several aspects, such as the connection state, duration, and destination port. The connection state 'REJ' is described in the Zeek documentation as a connection attempt that was rejected, which matches the observed behavior. The connection state 'REJ' pushes the model towards the DOS class, as indicated by the feature contributions. The connection is classified as a DOS attack based on the observed behavior and security interpretation.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'REJ', which indicates a connection attempt that was rejected.",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "claim": "The connection is below the typical range for benign connections in several aspects, such as the connection state, duration, and destination port.",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state 'REJ' pushes the model towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'REJ' is described in the Zeek documentation as a connection attempt that was rejected, which matches the observed behavior.",
+      "evidence_ids": [
+        "E28",
+        "E29"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The connection record does not provide information about the service or the specific port used, which could be important for a more detailed analysis."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection and to understand the context of the port used."
+  ]
+}

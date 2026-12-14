@@ -1,0 +1,78 @@
+{
+  "investigation_id": "rec8949-qwen2-5-3b-20261213-171246",
+  "case_id": 8949,
+  "record_id": 8949,
+  "model": "qwen2.5:3b",
+  "code_version": "f485fe613799",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.7998,
+      "bruteforce": 0.0137,
+      "dos": 0.0348,
+      "probe": 0.1517
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 8949 shows typical benign traffic patterns. The connection state S0 indicates a connection attempt where the originator sent a SYN packet but did not receive a SYN-ACK from the responder. The service field being '-' supports this classification as benign. The Random Forest intrusion detector predicted it to be benign with a score of 0.7998, which is significantly higher than the scores for the other potential attack types (bruteforce: 0.0137, dos: 0.0348, probe: 0.1517). The SHAP explanations provided further support this conclusion, showing that the only feature contributing to the prediction is the destination port (dst_port) which is not unusual for benign traffic. The Zeek documentation indicates that S0 represents a benign connection attempt where the originator sent a SYN packet but did not receive a SYN-ACK from the responder. The connection state S0 and the service '-' are consistent with benign traffic patterns.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is S0, indicating a benign connection attempt.",
+      "evidence_ids": [
+        "E1",
+        "E21",
+        "E22",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The service field is '-', which is typical for benign HTTP or HTTPS connections.",
+      "evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The SHAP explanations support the benign prediction.",
+      "evidence_ids": [
+        "E20",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E28"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state S0 and the service '-' are consistent with benign traffic patterns.",
+      "evidence_ids": [
+        "E27",
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": []
+}

@@ -1,0 +1,111 @@
+{
+  "investigation_id": "rec37574-qwen2-5-3b-20261213-150235",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "qwen2.5:3b",
+  "code_version": "ec9b635c4917",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 37574 shows typical benign traffic with a connection state (SF) and DNS service, which are consistent with the benign classification. The SHAP explanations and knowledge base confirm this. The connection is within typical benign ranges for features such as duration, src_bytes, dst_bytes, and conn_state. The traffic does not show any significant deviations from benign patterns.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state (SF) is typical for a normal connection establishment and termination.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The service (DNS) is typical for DNS-related traffic.",
+      "evidence_ids": [
+        "E3"
+      ]
+    },
+    {
+      "claim": "The duration is within the typical benign range.",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The src_bytes and dst_bytes are within typical benign ranges.",
+      "evidence_ids": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "claim": "The connection state (SF) is typical for a normal connection.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The conn_state (SF) supports the benign classification.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The service (DNS) supports the benign classification.",
+      "evidence_ids": [
+        "E2"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The history (Dd) opposes the benign classification.",
+      "evidence_ids": [
+        "E9"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state (SF) and service (DNS) are typical for a normal DNS-related traffic.",
+      "evidence_ids": [
+        "K-ZEEK-STATE-2",
+        "K-ZEEK-STATE-1"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The connection is within typical benign ranges for features such as duration, src_bytes, dst_bytes, and conn_state. The traffic does not show any significant deviations from benign patterns."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No further action is recommended as the connection is classified as benign."
+  ]
+}

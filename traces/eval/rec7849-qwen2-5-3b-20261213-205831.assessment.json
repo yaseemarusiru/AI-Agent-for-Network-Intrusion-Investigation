@@ -1,0 +1,80 @@
+{
+  "investigation_id": "rec7849-qwen2-5-3b-20261213-205831",
+  "case_id": 7849,
+  "record_id": 7849,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9982,
+      "dos": 0.0,
+      "probe": 0.0001
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "bruteforce",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 7849 shows a connection state of 'SF' and uses the expected FTP service (port 21), which supports the detector's prediction of a Bruteforce attack. The connection state 'SF' indicates a normal establishment and termination, as per the Zeek documentation. The model evidence shows that the connection state 'SF' supports the Bruteforce class, while the observed behavior of the connection state 'SF' in FTP traffic supports the Bruteforce attack mechanism. The connection record 7849 is classified as an attack due to the observed behavior and model evidence.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'SF', which supports the Bruteforce attack mechanism as per the Zeek documentation.",
+      "evidence_ids": [
+        "E4",
+        "E24"
+      ]
+    },
+    {
+      "claim": "The connection uses the expected FTP service (port 21), which supports the Bruteforce attack mechanism.",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state 'SF' supports the Bruteforce class, which opposes the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E24"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' in FTP traffic supports the Bruteforce attack mechanism as per the Zeek documentation.",
+      "evidence_ids": [
+        "E27"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The connection record does not provide information about the history feature, which could have provided additional context for the connection state 'SF'."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation into the history feature and potential anomalies in the connection state 'SF' may be warranted."
+  ]
+}

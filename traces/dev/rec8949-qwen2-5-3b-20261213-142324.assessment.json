@@ -1,0 +1,42 @@
+{
+  "investigation_id": "rec8949-qwen2-5-3b-20261213-142324",
+  "record_id": 8949,
+  "model": "qwen2.5:3b",
+  "status": "complete",
+  "stop_reason": null,
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "confidence": "medium",
+  "summary": "The connection record 8949 shows a benign prediction with a score of 0.7998, but the single refused SYN connection (tcp, REJ, history S) could be part of a SYN flood or port scan. The detector did not indicate uncertainty, but the explanation does not point to a clear anomaly. Further investigation is needed to confirm the benign nature of this connection.",
+  "findings": [
+    {
+      "claim": "The connection is part of a SYN flood or port scan.",
+      "evidence_ids": [
+        "E9",
+        "E25"
+      ]
+    },
+    {
+      "claim": "The connection record is not definitively benign.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a benign pattern with a minor deviation from typical traffic.",
+    "Further investigation is needed to confirm the benign nature of this connection."
+  ],
+  "limitations": [
+    "The detector's prediction is based on a single refused SYN connection, which can belong to a SYN flood or port scan.",
+    "The detector separates SYN flood and port scan mainly by destination port, so treat such predictions with care."
+  ],
+  "recommended_response": [
+    "Continue monitoring the connection for any further suspicious activity.",
+    "Consider enabling SYN Cookies to mitigate SYN flood attacks."
+  ]
+}

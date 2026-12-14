@@ -1,0 +1,105 @@
+{
+  "investigation_id": "rec8965-qwen2-5-3b-20261213-225339",
+  "case_id": 8965,
+  "record_id": 8965,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.4412,
+      "bruteforce": 0.0018,
+      "dos": 0.0163,
+      "probe": 0.5406
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "probe",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 8965 shows a connection state 'S0' with a very short duration (1e-06 seconds), below the typical benign range. The 'history' feature is 'D', also below the typical benign range. These features, along with the explanation from the detector, support the classification of the connection as a probe. The connection has a low probability of being benign (0.4412), which is below the threshold of 0.5. The explanation from the detector shows that the features 'history' and 'conn_state' contribute negatively to the benign class, pushing the model towards the probe class. The connection has a very short duration (1e-06 seconds), which is below the typical benign range. The 'conn_state' feature is 'S0', which is below the typical benign range. The 'history' feature is 'D', which is below the typical benign range. These features align with the detector's prediction of a probe. The connection also shows a low probability of being a benign connection (0.4412), which is below the threshold of 0.5. The explanation from the detector shows that the features 'history' and 'conn_state' contribute negatively to the benign class, pushing the model towards the probe class. The connection has a very short duration (1e-06 seconds), which is below the typical benign range. The 'conn_state' feature is 'S0', which is below the typical benign range. The 'history' feature is 'D', which is below the typical benign range. These features align with the detector's prediction of a probe. The connection also shows a low probability of being a benign connection (0.4412), which is below the threshold of 0.5. The explanation from the detector shows that the features 'history' and 'conn_state' contribute negatively to the benign class, pushing the model towards the probe class.",
+  "observed_behaviour": [
+    {
+      "claim": "connection state 'S0'",
+      "evidence_ids": [
+        "E4",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ]
+    },
+    {
+      "claim": "very short duration (1e-06 seconds)",
+      "evidence_ids": [
+        "E4",
+        "E24",
+        "E25"
+      ]
+    },
+    {
+      "claim": "history 'D'",
+      "evidence_ids": [
+        "E4",
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "history 'D'",
+      "evidence_ids": [
+        "E21"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "conn_state 'S0'",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "connection state 'S0' indicates a connection attempt seen, no reply",
+      "evidence_ids": [
+        "E24"
+      ]
+    },
+    {
+      "claim": "history 'D' indicates no SYN seen, just midstream traffic",
+      "evidence_ids": [
+        "E24"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign connection with an unusual short duration and history.",
+    "The detector's prediction could be uncertain or the traffic evidence could contradict the prediction."
+  ],
+  "conflicting_evidence": [
+    "The connection has a low probability of being benign (0.4412), which is below the threshold of 0.5."
+  ],
+  "missing_context": [
+    "The exact nature of the traffic and the context in which this connection occurred are not provided."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection and its potential impact on the network."
+  ]
+}

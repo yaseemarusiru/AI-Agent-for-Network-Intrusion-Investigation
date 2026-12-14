@@ -1,0 +1,28 @@
+row_id,reason
+46064,random benign
+57461,random benign
+38306,random benign
+73498,random benign
+83068,random benign
+12394,random background
+14620,random background
+11811,random background
+484,random ftp
+7849,random ftp
+6073,random ssh
+16721,random syn
+11058,random syn
+30182,random tcp_ack
+11644,random udp
+30684,random slowloris
+9786,random os_fingerprinting
+10759,random os_fingerprinting
+10447,random portscan_tcp
+9738,random portscan_tcp
+8965,random portscan_udp
+42863,difficult: detector wrong
+5625,difficult: detector wrong
+36621,difficult: detector wrong
+9668,difficult: detector wrong
+10487,difficult: detector wrong
+9127,difficult: detector wrong

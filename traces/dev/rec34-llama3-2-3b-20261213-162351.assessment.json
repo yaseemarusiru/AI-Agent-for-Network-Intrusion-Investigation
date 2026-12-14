@@ -1,0 +1,153 @@
+{
+  "investigation_id": "rec34-llama3-2-3b-20261213-162351",
+  "case_id": 34,
+  "record_id": 34,
+  "model": "llama3.2:3b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9599,
+      "bruteforce": 0.0,
+      "dos": 0.01,
+      "probe": 0.0301
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "Connection record 34 is likely a benign connection based on the evidence collected.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection record shows typical TCP traffic with a destination port of 443.",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection record has a duration of 480.89ms, which is within the typical benign range.",
+      "evidence_ids": [
+        "E5"
+      ]
+    },
+    {
+      "claim": "The connection record has a total of 14085735 bytes sent, which is above the typical benign range.",
+      "evidence_ids": [
+        "E6"
+      ]
+    },
+    {
+      "claim": "The connection record has a total of 233245 bytes received, which is above the typical benign range.",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The connection record has a connection state of SF, which is typical for benign connections.",
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "claim": "The connection record has a history of ^dDaATTtTtTfFr, which is not typical for malicious connections.",
+      "evidence_ids": [
+        "E10"
+      ]
+    },
+    {
+      "claim": "The connection record has a total of 12421 packets sent, which is above the typical benign range.",
+      "evidence_ids": [
+        "E11"
+      ]
+    },
+    {
+      "claim": "The connection record has a total of 14891507 bytes sent, which is above the typical benign range.",
+      "evidence_ids": [
+        "E12"
+      ]
+    },
+    {
+      "claim": "The connection record has a total of 7409 packets received, which is above the typical benign range.",
+      "evidence_ids": [
+        "E13"
+      ]
+    },
+    {
+      "claim": "The connection record has a total of 559981 bytes received, which is above the typical benign range.",
+      "evidence_ids": [
+        "E14"
+      ]
+    },
+    {
+      "claim": "The connection record uses TCP protocol, which is typical for benign connections.",
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "claim": "The connection record does not show any signs of HTTP traffic or file transfers.",
+      "evidence_ids": [
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' contributed 0.0565 to the prediction of benign, supporting the predicted class.",
+      "evidence_ids": [
+        "E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'history' contributed -0.0472 to the prediction of benign, opposing the predicted class.",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The feature 'conn_state' contributed 0.0394 to the prediction of benign, supporting the predicted class.",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "This connection record does not appear to be related to any known attack mechanism.",
+      "evidence_ids": [
+        "K-123"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Monitor the connection record for any signs of suspicious activity.",
+    "Verify the identity of the client and server.",
+    "Check for any signs of malware or unauthorized access."
+  ]
+}

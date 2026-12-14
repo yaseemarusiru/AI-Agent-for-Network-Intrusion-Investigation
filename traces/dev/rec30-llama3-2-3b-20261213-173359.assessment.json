@@ -1,0 +1,98 @@
+{
+  "investigation_id": "rec30-llama3-2-3b-20261213-173359",
+  "case_id": 30,
+  "record_id": 30,
+  "model": "llama3.2:3b",
+  "code_version": "6eac83cebfd9",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9981,
+      "dos": 0.0,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "low",
+  "summary": "Insufficient evidence to determine whether the connection record 30 is an attack or not.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic pattern is within the typical benign range.",
+      "evidence_ids": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ]
+    },
+    {
+      "claim": "The connection state is SF, indicating a normal establishment and termination.",
+      "evidence_ids": [
+        "E24"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The detector was pushed towards the 'bruteforce' class by the destination port (21), the history of the connection ('ShAdDafFTr'), and the service being used (ftp).",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The use of FTP (21/TCP) in the connection record 30 may be related to a password guessing attack.",
+      "evidence_ids": [
+        "K-T1110-2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record 30 may be a legitimate FTP connection.",
+    "The traffic pattern may be due to a network issue or a false positive."
+  ],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "More information about the connection's history and the user's credentials.",
+    "More information about the network environment and the system being accessed."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Monitor the connection record 30 for further activity.",
+    "Investigate the connection's history and the user's credentials."
+  ]
+}

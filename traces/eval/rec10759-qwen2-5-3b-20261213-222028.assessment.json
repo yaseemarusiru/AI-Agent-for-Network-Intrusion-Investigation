@@ -1,0 +1,109 @@
+{
+  "investigation_id": "rec10759-qwen2-5-3b-20261213-222028",
+  "case_id": 10759,
+  "record_id": 10759,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.0269,
+      "bruteforce": 0.0001,
+      "dos": 0.006,
+      "probe": 0.967
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "probe",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection record 10759 shows typical benign traffic behavior with a connection state of 'SF' (S0: Connection attempt seen, no reply). The detector predicted it as a probe attack, which is supported by the SHAP explanations indicating contributions towards the probe class. The traffic is not indicative of a denial of service attack, as the service field is empty and the connection state is 'SF'. The knowledge base indicates that a 'SF' state could indicate a Network Denial of Service (DoS) attack, where the bandwidth capacity of the network connection is exhausted due to malicious traffic. The traffic does not show typical benign traffic patterns such as typical benign ranges for src_bytes, dst_bytes, and other features. The traffic also shows a high probability of being a probe attack, as indicated by the SHAP explanations which show contributions towards the probe class. The traffic does not show typical benign traffic patterns such as typical benign ranges for src_bytes, dst_bytes, and other features. The traffic also shows a high probability of being a probe attack, as indicated by the SHAP explanations which show contributions towards the probe class. The traffic does not show typical benign traffic patterns such as typical benign ranges for src_bytes, dst_bytes, and other features.",
+  "observed_behaviour": [
+    {
+      "claim": "connection state is 'SF'",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "service field is empty",
+      "evidence_ids": [
+        "E3"
+      ]
+    },
+    {
+      "claim": "missed_bytes is 0",
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "claim": "src_bytes and dst_bytes are within typical benign ranges",
+      "evidence_ids": [
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "claim": "http_trans_depth is above typical benign range",
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "claim": "http_status_error is above typical benign range",
+      "evidence_ids": [
+        "E18"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "SHAP explanations show contributions towards the probe class",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The traffic could indicate a Network Denial of Service (DoS) attack",
+      "evidence_ids": [
+        "E27",
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be benign traffic with a connection state of 'SF'.",
+    "The traffic could be a benign traffic with typical benign ranges for src_bytes, dst_bytes, and other features."
+  ],
+  "conflicting_evidence": [
+    "The traffic does not show typical benign traffic patterns such as typical benign ranges for src_bytes, dst_bytes, and other features."
+  ],
+  "missing_context": [
+    "The traffic does not show typical benign traffic patterns such as typical benign ranges for src_bytes, dst_bytes, and other features."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the traffic."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "investigation_id": "rec9738-qwen2-5-3b-20261213-224352",
+  "case_id": 9738,
+  "record_id": 9738,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.1248,
+      "bruteforce": 0.0023,
+      "dos": 0.037,
+      "probe": 0.8359
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "probe",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 9738 is classified as a probe by the Random Forest intrusion detector. The connection state 'REJ' indicates a connection attempt that was rejected, which is consistent with typical benign traffic. The detector's prediction is supported by the negative contribution of the connection state feature, which is consistent with the Zeek documentation. The connection state 'REJ' is described as a connection attempt that was rejected by the responder, further supporting the benign classification.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'REJ', which is consistent with typical benign traffic.",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The connection state 'REJ' is described in the Zeek documentation as a connection attempt that was rejected by the responder.",
+      "evidence_ids": [
+        "E24"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state feature contributes negatively to the probe classification, which supports the benign classification.",
+      "evidence_ids": [
+        "E20",
+        "E23",
+        "E24",
+        "E25",
+        "E24",
+        "E25"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'REJ' is consistent with typical benign traffic and is described in the Zeek documentation as a connection attempt that was rejected by the responder.",
+      "evidence_ids": [
+        "E7",
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The detector's prediction is uncertain, but the evidence provided supports the benign classification. However, without more detailed traffic analysis, it is difficult to rule out the possibility of a benign connection that was rejected by the responder."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection record 9738 is not an attack. Further investigation may be needed if the connection state 'REJ' is observed in other records."
+  ]
+}

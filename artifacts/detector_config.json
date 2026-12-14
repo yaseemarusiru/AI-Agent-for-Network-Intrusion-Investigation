@@ -1,0 +1,36 @@
+{
+  "model_id": "rf-n100-depth10-cwNone-port-v2",
+  "features": [
+    "dst_port",
+    "proto",
+    "service",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "conn_state",
+    "missed_bytes",
+    "history",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "ip_proto",
+    "http_trans_depth",
+    "files_total_bytes",
+    "is_GET_mthd",
+    "http_status_error",
+    "is_file_transfered"
+  ],
+  "classes": [
+    "benign",
+    "bruteforce",
+    "dos",
+    "probe"
+  ],
+  "uncertain_threshold": 0.5,
+  "config": {
+    "max_depth": 10,
+    "class_weight": null,
+    "dst_port": true
+  }
+}

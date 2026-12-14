@@ -1,0 +1,6 @@
+model,repeat,record_id,true_class,true_type,decision,predicted_class,status,stop_reason,correct_class,correct_binary,valid,n_findings,unsupported_claims,contradicted_claims,llm_calls,tool_calls,failed_tool_calls,budget_refused_calls,prompt_tokens,output_tokens,wall_time_s,peak_ollama_memory_mb,harness_memory_mb,trace
+qwen2.5:3b,1,37574,benign,benign,insufficient_evidence,unknown,incomplete,LLM error: output cut off at num_predict,False,,False,0,0,0,3,3,0,0,4793,1187,214.5,2594,199,traces/dev/rec37574-qwen2-5-3b-20261213-140303.jsonl
+qwen2.5:3b,1,29,benign,background,insufficient_evidence,unknown,complete,,False,,True,2,0,0,6,10,1,2,17085,1454,413.44,2864,200,traces/dev/rec29-qwen2-5-3b-20261213-140637.jsonl
+qwen2.5:3b,1,30,bruteforce,ftp,insufficient_evidence,unknown,complete,,False,,True,2,0,0,5,5,0,0,11791,1410,390.29,3155,200,traces/dev/rec30-qwen2-5-3b-20261213-141331.jsonl
+qwen2.5:3b,1,10850,dos,slowloris,insufficient_evidence,unknown,incomplete,,False,,False,4,0,0,5,3,0,0,7538,704,203.27,3384,200,traces/dev/rec10850-qwen2-5-3b-20261213-142001.jsonl
+qwen2.5:3b,1,8949,probe,portscan_tcp,insufficient_evidence,unknown,complete,,False,,True,2,0,0,5,6,0,1,11778,1100,315.49,3616,200,traces/dev/rec8949-qwen2-5-3b-20261213-142324.jsonl

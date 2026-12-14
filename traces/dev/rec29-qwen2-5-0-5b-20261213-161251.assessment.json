@@ -1,0 +1,77 @@
+{
+  "investigation_id": "rec29-qwen2-5-0-5b-20261213-161251",
+  "case_id": 29,
+  "record_id": 29,
+  "model": "qwen2.5:0.5b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9995,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "probe": 0.0004
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 29 is a benign traffic pattern. The traffic evidence supports the prediction that it is an attack. The connection has a high share of benign connections with the value 'tcp' (proto). The connection has a duration of 19.027481 seconds, which is within the typical benign range. The connection has a src_bytes of 375.0, which is within the typical benign range. The connection has a dst_bytes of 3891.0, which is within the typical benign range. The connection has a conn_state of ",
+  "observed_behaviour": [
+    {
+      "claim": "is_GET_mthd",
+      "evidence_ids": [
+        "E17"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "proto",
+      "evidence_ids": [
+        "E1"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "is_file_transfered",
+      "evidence_ids": [
+        "E19"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "bruteforce",
+    "dos",
+    "probe"
+  ],
+  "conflicting_evidence": [
+    "is_GET_mthd",
+    "is_file_transfered"
+  ],
+  "missing_context": [
+    "is_file_transfered",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "The connection record 29 is a benign traffic pattern. The traffic evidence supports the prediction that it is an attack. The connection has a high share of benign connections with the value 'tcp' (proto). The connection has a duration of 19.027481 seconds, which is within the typical benign range. The connection has a src_bytes of 375.0, which is within the typical benign range. The connection has a dst_bytes of 3891.0, which is within the typical benign range. The connection has a conn_state of ",
+    "observed_behaviour: [{",
+    "evidence_ids"
+  ]
+}

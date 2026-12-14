@@ -1,0 +1,112 @@
+{
+  "investigation_id": "rec8949-qwen2-5-3b-20261213-145344",
+  "case_id": 8949,
+  "record_id": 8949,
+  "model": "qwen2.5:3b",
+  "code_version": "b0bb44e7ab2e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.7998,
+      "bruteforce": 0.0137,
+      "dos": 0.0348,
+      "probe": 0.1517
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 8949 shows typical benign traffic patterns, but the detector's prediction is uncertain. There is not enough evidence to confidently classify the connection as an attack or benign. The traffic does not significantly deviate from typical benign behavior, and the detector's prediction is not clear-cut. More investigation is needed to determine if this connection is benign or if it represents an attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection uses a common port (dst_port: 781) and has typical benign features such as src_bytes, dst_bytes, and conn_state.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection is classified as benign due to the dst_port feature (E21) and the conn_state feature (E22) pushing the model towards the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection uses a common port (dst_port: 781) and has typical benign features such as src_bytes, dst_bytes, and conn_state.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign service using a common port.",
+    "The detector's prediction is uncertain, and more investigation is needed."
+  ],
+  "conflicting_evidence": [
+    "The connection uses a common port (dst_port: 781) and has typical benign features such as src_bytes, dst_bytes, and conn_state.",
+    "The detector's prediction is uncertain, and more investigation is needed."
+  ],
+  "missing_context": [
+    "The detector's prediction is uncertain, and more investigation is needed.",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Continue monitoring the connection and gather more data to determine if it is benign or if it represents an attack."
+  ]
+}

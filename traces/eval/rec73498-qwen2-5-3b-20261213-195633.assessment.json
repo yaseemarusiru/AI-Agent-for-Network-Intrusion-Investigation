@@ -1,0 +1,90 @@
+{
+  "investigation_id": "rec73498-qwen2-5-3b-20261213-195633",
+  "case_id": 73498,
+  "record_id": 73498,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 1.0,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "probe": 0.0
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 73498 shows typical benign traffic behavior, with high values in 'dst_bytes' and 'dst_ip_bytes', and a connection state of 'SF'. The detector's prediction was confirmed by the SHAP explanations, which showed that the connection had a high probability of being benign. The features contributing most to this prediction were high values in 'dst_bytes' and 'dst_ip_bytes', and the connection state 'SF'. The Zeek documentation and the MITRE ATT&CK technique T1499.002 do not provide evidence that this connection is malicious. The connection state 'SF' indicates a normal establishment and termination of a connection, which is consistent with benign traffic.",
+  "observed_behaviour": [
+    {
+      "claim": "High values in 'dst_bytes' and 'dst_ip_bytes'",
+      "evidence_ids": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "claim": "Connection state 'SF'",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "High values in 'dst_bytes' and 'dst_ip_bytes'",
+      "evidence_ids": [
+        "E5",
+        "E6"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "Connection state 'SF'",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "Connection state 'SF' indicates a normal establishment and termination of a connection, which is consistent with benign traffic.",
+      "evidence_ids": [
+        "E27"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a legitimate service exhaustion flood attack, but the evidence does not support this.",
+    "The connection could be part of a legitimate service exhaustion flood attack, but the evidence does not support this."
+  ],
+  "conflicting_evidence": [
+    "The connection state 'SF' indicates a normal establishment and termination of a connection, which is consistent with benign traffic.",
+    "The connection state 'SF' indicates a normal establishment and termination of a connection, which is consistent with benign traffic."
+  ],
+  "missing_context": [
+    "The connection could be part of a legitimate service exhaustion flood attack, but the evidence does not support this."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection record 73498 is classified as benign based on the available evidence."
+  ]
+}

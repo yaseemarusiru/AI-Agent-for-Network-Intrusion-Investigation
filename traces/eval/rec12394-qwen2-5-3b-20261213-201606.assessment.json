@@ -1,0 +1,104 @@
+{
+  "investigation_id": "rec12394-qwen2-5-3b-20261213-201606",
+  "case_id": 12394,
+  "record_id": 12394,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.992,
+      "bruteforce": 0.0008,
+      "dos": 0.0039,
+      "probe": 0.0033
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection is classified as benign based on the evidence. The traffic shows typical HTTP/HTTPS behavior, with a standard TCP connection state and an empty service field. The model evidence supports the benign classification, with features like the destination port (443) and the connection state (S1) pointing towards the benign class. The security interpretation indicates that the connection does not align with known attack techniques, such as password guessing. The connection is consistent with typical benign network activity.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection shows typical HTTP/HTTPS traffic with a standard TCP connection state (S1).",
+      "evidence_ids": [
+        "E4",
+        "E7",
+        "E9",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    },
+    {
+      "claim": "The service field is empty, which is common for HTTP/HTTPS traffic.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The connection state (S1) is consistent with benign traffic.",
+      "evidence_ids": [
+        "E4",
+        "E7",
+        "E9",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model evidence supports the benign classification, with features like the destination port (443) and the connection state (S1) pointing towards the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection does not align with known attack techniques, such as password guessing.",
+      "evidence_ids": [
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign service like a web server or application server.",
+    "The connection could be part of a legitimate network operation, such as a web application or service.",
+    "The connection could be a benign traffic pattern that the model has not seen before."
+  ],
+  "conflicting_evidence": [
+    "The connection shows typical HTTP/HTTPS traffic with a standard TCP connection state (S1).",
+    "The service field is empty, which is common for HTTP/HTTPS traffic.",
+    "The connection state (S1) is consistent with benign traffic."
+  ],
+  "missing_context": [
+    "The connection could be part of a legitimate network operation, such as a web application or service.",
+    "The connection could be a benign service like a web server or application server.",
+    "The connection could be part of a legitimate network operation, such as a web application or service."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection is classified as benign based on the evidence."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "investigation_id": "rec8965-qwen2-5-3b-20261214-055415",
+  "case_id": 8965,
+  "record_id": 8965,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "diagnostic",
+  "disabled_tools": [
+    "run_detector"
+  ],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": null,
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 8965 shows typical benign traffic behavior, but the detector's prediction is uncertain. The SHAP explanations indicate that the features such as 'history', 'conn_state', and 'duration' push the prediction away from the 'bruteforce' class. The connection does not show any clear signs of an attack mechanism. The detector's prediction is based on a limited set of features and may be influenced by anomalies or noise in the data.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection shows typical benign traffic behavior, with features such as 'proto' (UDP), 'service' (-), 'duration' (1e-06), 'src_bytes' (80.0), 'dst_bytes' (0.0), 'conn_state' (S0), 'missed_bytes' (0.0), 'history' (D), 'src_pkts' (2.0), 'src_ip_bytes' (136.0), 'dst_pkts' (0.0), 'dst_ip_bytes' (0.0), 'ip_proto' (17.0), 'http_trans_depth' (0.0), 'files_total_bytes' (0.0), 'is_GET_mthd' (0.0), 'http_status_error' (0.0), and 'is_file_transfered' (0.0) within typical benign ranges.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The SHAP explanations indicate that the features such as 'history' (D), 'conn_state' (S0), and 'duration' (1e-06) push the prediction away from the 'bruteforce' class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection does not show any clear signs of an attack mechanism, such as unusual traffic patterns or anomalies.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign traffic anomaly or a false positive from the detector.",
+    "The detector's prediction may be influenced by noise or anomalies in the data.",
+    "The connection could be part of a larger benign traffic pattern that the detector is not capturing."
+  ],
+  "conflicting_evidence": [
+    "The connection shows typical benign traffic behavior, with features such as 'proto' (UDP), 'service' (-), 'duration' (1e-06), 'src_bytes' (80.0), 'dst_bytes' (0.0), 'conn_state' (S0), 'missed_bytes' (0.0), 'history' (D), 'src_pkts' (2.0), 'src_ip_bytes' (136.0), 'dst_pkts' (0.0), 'dst_ip_bytes' (0.0), 'ip_proto' (17.0), 'http_trans_depth' (0.0), 'files_total_bytes' (0.0), 'is_GET_mthd' (0.0), 'http_status_error' (0.0), and 'is_file_transfered' (0.0) within typical benign ranges.",
+    "The SHAP explanations indicate that the features such as 'history' (D), 'conn_state' (S0), and 'duration' (1e-06) push the prediction away from the 'bruteforce' class."
+  ],
+  "missing_context": [
+    "The detector's prediction is based on a limited set of features and may be influenced by anomalies or noise in the data.",
+    "The connection could be part of a larger benign traffic pattern that the detector is not capturing.",
+    "required tools not completed: ['run_detector', 'retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Continue monitoring the connection for any unusual behavior.",
+    "Consider increasing the detection threshold or using additional detection methods to verify the connection."
+  ]
+}

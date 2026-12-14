@@ -1,0 +1,82 @@
+{
+  "investigation_id": "rec11811-qwen2-5-3b-20261213-204353",
+  "case_id": 11811,
+  "record_id": 11811,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9801,
+      "bruteforce": 0.0005,
+      "dos": 0.013,
+      "probe": 0.0064
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 11811 shows typical benign traffic with a 'conn_state' value of 'OTH', indicating a connection established and in an ongoing state without any specific attack pattern. The detector's prediction is supported by the traffic features, such as the 'proto' (TCP) and 'service' (HTTP) values, which are consistent with benign connections. The SHAP explanation shows that the benign features have a significant positive contribution, while the 'src_bytes' feature has a negative contribution, which is within expected benign ranges. The traffic does not show any signs of attack mechanisms, such as SYN packets or midstream traffic without SYN packets, which are typical for connection attempts or attacks. The connection is in an established state without any specific attack pattern.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection has a 'conn_state' value of 'OTH', indicating a connection established and in an ongoing state without any specific attack pattern.",
+      "evidence_ids": [
+        "E1",
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'proto' feature is consistent with benign connections (TCP), and the 'service' feature is consistent with benign HTTP traffic.",
+      "evidence_ids": [
+        "E1",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection is in an established state without any specific attack pattern, such as SYN packets or midstream traffic without SYN packets, which are typical for connection attempts or attacks.",
+      "evidence_ids": [
+        "E1",
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a legitimate session or a benign service.",
+    "The detector's prediction might be uncertain or the traffic evidence might contradict the prediction, but the SHAP explanation and the traffic pattern are consistent with benign activity."
+  ],
+  "conflicting_evidence": [
+    "The connection has a 'conn_state' value of 'OTH', indicating a connection established and in an ongoing state without any specific attack pattern.",
+    "The 'proto' feature is consistent with benign connections (TCP), and the 'service' feature is consistent with benign HTTP traffic."
+  ],
+  "missing_context": [
+    "The traffic does not show any signs of attack mechanisms, such as SYN packets or midstream traffic without SYN packets, which are typical for connection attempts or attacks."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection is classified as benign based on the observed traffic and the model's confidence."
+  ]
+}

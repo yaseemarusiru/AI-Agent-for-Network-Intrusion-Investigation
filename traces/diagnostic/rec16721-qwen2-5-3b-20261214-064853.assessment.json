@@ -1,0 +1,90 @@
+{
+  "investigation_id": "rec16721-qwen2-5-3b-20261214-064853",
+  "case_id": 16721,
+  "record_id": 16721,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "diagnostic",
+  "disabled_tools": [
+    "run_detector",
+    "explain_prediction"
+  ],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": null,
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The detector is unable to make a decision due to tool unavailability. The traffic shows unusual patterns but lacks sufficient context to definitively classify it as an attack. The observed behavior includes below typical benign ranges for src_bytes, dst_bytes, and src_pkts, and above typical benign ranges for dst_pkts and dst_ip_bytes. The model evidence includes features like src_bytes, dst_bytes, and dst_pkts which are below typical benign ranges. No clear attack mechanism is identified from the provided evidence. Further investigation is needed.",
+  "observed_behaviour": [
+    {
+      "claim": "Below typical benign ranges for src_bytes, dst_bytes, and src_pkts.",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E10"
+      ]
+    },
+    {
+      "claim": "Above typical benign ranges for dst_pkts and dst_ip_bytes.",
+      "evidence_ids": [
+        "E12",
+        "E13"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "Below typical benign ranges for src_bytes, dst_bytes, and src_pkts.",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E10"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "Above typical benign ranges for dst_pkts and dst_ip_bytes.",
+      "evidence_ids": [
+        "E12",
+        "E13"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior does not align with known attack patterns.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E7",
+        "E8"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be part of a benign network operation.",
+    "The detector may not have the necessary features to classify this traffic accurately."
+  ],
+  "conflicting_evidence": [
+    "The traffic shows no clear indication of an attack mechanism.",
+    "The traffic is within typical ranges for some features."
+  ],
+  "missing_context": [
+    "More information about the network context and the specific application being used is needed.",
+    "required tools not completed: ['run_detector', 'explain_prediction', 'retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended, possibly involving human analysts to interpret the traffic patterns and context."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "investigation_id": "rec16721-qwen2-5-3b-20261214-075425",
+  "case_id": 16721,
+  "record_id": 16721,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0429,
+      "bruteforce": 0.0003,
+      "dos": 0.951,
+      "probe": 0.0058
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection 16721 is classified as a DOS attack due to its connection state being REJ and destination port 123, which is not typical for benign connections. The detector's prediction is not uncertain, and the feature contributions indicate that the connection state, duration, and destination port are contributing factors pushing the model towards the DOS class. The connection is a single refused SYN connection, which is usually benign but in this dataset, it is classified as DOS. The detector separates SYN flood and port scan attacks mainly by the destination port, and this connection has a destination port of 123, which is not typical for benign connections. The connection is a single refused SYN connection, which is usually benign but in this dataset, it is classified as DOS. The detector separates SYN flood and port scan attacks mainly by the destination port, and this connection has a destination port of 123, which is not typical for benign connections.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is REJ, which is a typical state for a refused SYN connection.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The destination port is 123, which is not typical for benign connections.",
+      "evidence_ids": [
+        "E24"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'conn_state' contributes to the model's prediction by pushing it away from the benign class.",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection is a single refused SYN connection, which is usually benign but in this dataset, it is classified as DOS. The detector separates SYN flood and port scan attacks mainly by the destination port, and this connection has a destination port of 123, which is not typical for benign connections.",
+      "evidence_ids": [
+        "E21",
+        "K-ZEEK-STATE-1",
+        "K-ZEEK-STATE-2"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The detector's prediction is not uncertain, and the feature contributions indicate that the connection state, duration, and destination port are contributing factors pushing the model towards the DOS class. The connection is a single refused SYN connection, which is usually benign but in this dataset, it is classified as DOS. The detector separates SYN flood and port scan attacks mainly by the destination port, and this connection has a destination port of 123, which is not typical for benign connections."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Implement SYN flood protection mechanisms to mitigate the risk of such attacks."
+  ]
+}

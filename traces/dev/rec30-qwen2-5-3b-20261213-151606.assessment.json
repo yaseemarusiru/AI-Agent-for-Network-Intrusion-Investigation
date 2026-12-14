@@ -1,0 +1,84 @@
+{
+  "investigation_id": "rec30-qwen2-5-3b-20261213-151606",
+  "case_id": 30,
+  "record_id": 30,
+  "model": "qwen2.5:3b",
+  "code_version": "ec9b635c4917",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9981,
+      "dos": 0.0,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "bruteforce",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection record 30 shows a normal FTP connection state (SF) and is associated with the MITRE ATT&CK T1110.001 technique, indicating a brute force attack against the FTP service.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is SF, which is consistent with a brute force attack against the FTP service.",
+      "evidence_ids": [
+        "E4",
+        "E26"
+      ]
+    },
+    {
+      "claim": "The service is ftp, which is a common target for brute force attacks.",
+      "evidence_ids": [
+        "E26"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model supports the prediction of a brute force attack, as indicated by the contributions towards the bruteforce class.",
+      "evidence_ids": [
+        "E24",
+        "E25",
+        "E26"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state SF and the service ftp are consistent with a brute force attack against the FTP service.",
+      "evidence_ids": [
+        "E33",
+        "E34"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be benign, but the state and service are suspicious.",
+    "The model could be misclassified, requiring further investigation."
+  ],
+  "conflicting_evidence": [
+    "The connection state and service are not unique to brute force attacks.",
+    "The model's prediction could be uncertain or incorrect."
+  ],
+  "missing_context": [
+    "More detailed traffic analysis is needed to confirm the attack mechanism."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Implement additional security measures to protect against brute force attacks on the FTP service.",
+    "Monitor the connection for further suspicious activity."
+  ]
+}

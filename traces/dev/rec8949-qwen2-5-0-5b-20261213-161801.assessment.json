@@ -1,0 +1,46 @@
+{
+  "investigation_id": "rec8949-qwen2-5-0-5b-20261213-161801",
+  "case_id": 8949,
+  "record_id": 8949,
+  "model": "qwen2.5:0.5b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E39",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.7998,
+      "bruteforce": 0.0137,
+      "dos": 0.0348,
+      "probe": 0.1517
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "none",
+  "assessment_confidence": "low",
+  "summary": "The model did not produce a valid assessment.",
+  "observed_behaviour": [],
+  "model_evidence": [],
+  "security_interpretation": [],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "no valid final answer",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "escalate to a human analyst"
+  ]
+}

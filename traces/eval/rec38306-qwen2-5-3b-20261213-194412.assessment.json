@@ -1,0 +1,103 @@
+{
+  "investigation_id": "rec38306-qwen2-5-3b-20261213-194412",
+  "case_id": 38306,
+  "record_id": 38306,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 38306 is classified as benign. The Random Forest intrusion detector predicted it to be benign with a high confidence score (0.9978), and the SHAP explanations confirmed this by showing that the connection's features are typical of benign traffic. The knowledge base did not provide any new insights about the service or connection state that would contradict the benign classification.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection uses the DNS service (E2, E3).",
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "claim": "The connection has a connection state of 'SF' (E7).",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The connection duration is within the typical benign range (E4).",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The connection has a low number of packets and bytes exchanged (E10, E11, E12, E13).",
+      "evidence_ids": [
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state 'SF' supports the benign classification (E21).",
+      "evidence_ids": [
+        "E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The DNS service supports the benign classification (E22).",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The low number of packets and bytes exchanged supports the benign classification (E10, E11, E12, E13).",
+      "evidence_ids": [
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection's low number of packets and bytes exchanged and its connection state 'SF' are consistent with benign DNS traffic (E27, E28).",
+      "evidence_ids": [
+        "E27",
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": []
+}

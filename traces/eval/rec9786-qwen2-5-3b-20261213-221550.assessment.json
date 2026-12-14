@@ -1,0 +1,104 @@
+{
+  "investigation_id": "rec9786-qwen2-5-3b-20261213-221550",
+  "case_id": 9786,
+  "record_id": 9786,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.1719,
+      "bruteforce": 0.0023,
+      "dos": 0.0208,
+      "probe": 0.805
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "probe",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 9786 is classified as a probe by the intrusion detector. The detector's prediction is not uncertain, and the traffic evidence does not contradict the prediction. The detector attributes the low score to the dst_port feature (6969), conn_state feature (S2), and dst_ip_bytes feature. These features are within typical benign ranges, and the detector's prediction is based on the overall score, not individual feature values. The connection state S2 in benign traffic refers to a connection established and a close attempt by the originator seen, but no reply from the responder. This aligns with the detector's classification of the connection record 9786 as a probe. The detector's prediction is based on the overall score, and the traffic evidence does not contradict the prediction.",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_port feature (6969) is within the typical benign range.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The conn_state feature (S2) is within the typical benign range.",
+      "evidence_ids": [
+        "E22"
+      ]
+    },
+    {
+      "claim": "The dst_ip_bytes feature is within the typical benign range.",
+      "evidence_ids": [
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The dst_port feature (6969) pushes the detector away from the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The conn_state feature (S2) pushes the detector away from the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E22"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The dst_ip_bytes feature pushes the detector away from the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state S2 in benign traffic refers to a connection established and a close attempt by the originator seen, but no reply from the responder.",
+      "evidence_ids": [
+        "E25",
+        "E24"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record could be a false positive, as the detector's prediction is based on the overall score and not individual feature values.",
+    "The connection record could be a benign connection with unusual traffic patterns, which the detector has not seen before and thus classifies as a probe."
+  ],
+  "conflicting_evidence": [
+    "The detector's prediction is not uncertain, and the traffic evidence does not contradict the prediction.",
+    "The connection state S2 in benign traffic refers to a connection established and a close attempt by the originator seen, but no reply from the responder, which aligns with the detector's classification of the connection record 9786 as a probe."
+  ],
+  "missing_context": [
+    "The detector's prediction is based on the overall score, and the traffic evidence does not contradict the prediction.",
+    "The connection state S2 in benign traffic refers to a connection established and a close attempt by the originator seen, but no reply from the responder, which aligns with the detector's classification of the connection record 9786 as a probe."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the classification of the connection record 9786 as a probe."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "investigation_id": "rec16721-qwen2-5-3b-20261214-062129",
+  "case_id": 16721,
+  "record_id": 16721,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "diagnostic",
+  "disabled_tools": [
+    "retrieve_knowledge"
+  ],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0429,
+      "bruteforce": 0.0003,
+      "dos": 0.951,
+      "probe": 0.0058
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 16721 shows a single refused SYN connection (tcp, REJ, history Sr) with features below the typical benign range. The detector predicted this as a DOS attack, which is supported by feature contributions indicating that the connection state (REJ), duration, and destination port (123) are contributing factors pushing the model towards the DOS class. The connection state REJ indicates a refused connection, which is consistent with the detector's classification of the traffic as a DOS attack. The traffic shows a single refused connection, which is below the typical benign range for benign connections in several aspects, such as the connection state, duration, and destination port. The connection is classified as a DOS attack based on the evidence.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection shows a single refused SYN connection (tcp, REJ, history Sr).",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The connection duration is 0.000216 seconds, which is below the typical benign range of 0.003 to 16.5173 seconds.",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The connection's destination port is 123, which is below the typical benign range of 1 to 17 for IP protocols.",
+      "evidence_ids": [
+        "E14"
+      ]
+    },
+    {
+      "claim": "The connection's connection state is REJ, which is below the typical benign range of SR for history.",
+      "evidence_ids": [
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state (REJ) pushes the model towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state REJ indicates a refused connection, which is consistent with the detector's classification of the traffic as a DOS attack.",
+      "evidence_ids": [
+        "E21"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The retrieval of knowledge about the connection state REJ is unavailable.",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "investigation_id": "rec30-qwen2-5-3b-20261213-185954",
+  "case_id": 30,
+  "record_id": 30,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9981,
+      "dos": 0.0,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "bruteforce",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 30 shows a connection state of 'SF' and a service of 'ftp', which are consistent with a typical FTP connection. The model evidence indicates that the 'dst_port' feature (value 21) supports the 'bruteforce' class, while the 'dst_ip_bytes' and 'service' features (value 'ftp') oppose the 'bruteforce' class. The security interpretation suggests that FTP connections are often targeted for password guessing attacks, which aligns with the Bruteforce classification. The connection record 30 is more likely a Bruteforce attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'SF', which is consistent with a normal FTP connection.",
+      "evidence_ids": [
+        "E4",
+        "E7",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The service is 'ftp', which is consistent with a typical FTP connection.",
+      "evidence_ids": [
+        "E3"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'dst_port' feature (value 21) supports the 'bruteforce' class.",
+      "evidence_ids": [
+        "E20",
+        "E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The 'dst_ip_bytes' and 'service' features (value 'ftp') oppose the 'bruteforce' class.",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "FTP connections are often targeted for password guessing attacks, which aligns with the Bruteforce classification.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The detector's uncertainty or contradiction with the prediction should be addressed. However, the provided evidence is sufficient to make a decision."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation or manual review may be necessary."
+  ]
+}

@@ -1,0 +1,5 @@
+# store these byte-for-byte: code_version is a hash of their exact bytes
+agent/harness.py -text
+agent/tools.py -text
+knowledge/passages.jsonl -text
+artifacts/detector_config.json -text

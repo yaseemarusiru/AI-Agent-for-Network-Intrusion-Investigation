@@ -1,0 +1,83 @@
+{
+  "investigation_id": "rec36621-qwen2-5-3b-20261213-231854",
+  "case_id": 36621,
+  "record_id": 36621,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.6768,
+      "bruteforce": 0.0001,
+      "dos": 0.1919,
+      "probe": 0.1312
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "Connection record 36621 is classified as benign. The ongoing connection state and above typical values for packet and IP level bytes suggest it is a benign connection.",
+  "observed_behaviour": [
+    {
+      "claim": "The duration of 651.842686 seconds is above the typical benign range, suggesting that the connection may be unusual.",
+      "evidence_ids": [
+        "E4",
+        "E10",
+        "E11"
+      ]
+    },
+    {
+      "claim": "The 'src_pkts' and 'src_ip_bytes' values being above the typical benign range also support this observation.",
+      "evidence_ids": [
+        "E10",
+        "E11"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'src_pkts' pushes the detector towards the benign class, while the feature 'duration' pushes it away from the benign class.",
+      "evidence_ids": [
+        "E21",
+        "E22"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The ongoing connection state and above typical values for packet and IP level bytes suggest it is a benign connection.",
+      "evidence_ids": [
+        "E27",
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign instance of a known benign pattern.",
+    "The detector might have a slight uncertainty, but the evidence supports the benign classification."
+  ],
+  "conflicting_evidence": [
+    "The detector's prediction is not uncertain, and the explanations provided support the benign classification."
+  ],
+  "missing_context": [
+    "More detailed traffic analysis might be needed to rule out very rare benign patterns."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No immediate action is recommended. The connection is classified as benign based on the available evidence."
+  ]
+}

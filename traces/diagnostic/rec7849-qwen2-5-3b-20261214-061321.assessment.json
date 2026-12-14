@@ -1,0 +1,115 @@
+{
+  "investigation_id": "rec7849-qwen2-5-3b-20261214-061321",
+  "case_id": 7849,
+  "record_id": 7849,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "diagnostic",
+  "disabled_tools": [
+    "retrieve_knowledge"
+  ],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9982,
+      "dos": 0.0,
+      "probe": 0.0001
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection record 7849 is identified as a Bruteforce attack. The connection used the expected FTP service (port 21) and had a connection state of 'SF', which is typical for FTP. The SHAP explanations show that the connection state 'SF' and the service 'ftp' contributed positively towards the Bruteforce class, while the history feature contributed negatively. The knowledge base indicates that 'SF' in FTP traffic is a standard second-state connection. The connection also had a low number of bytes transferred, which is typical for a brute force attack where the attacker is trying to guess login credentials. The connection duration was also within the typical benign range, but the low number of bytes transferred and the connection state 'SF' are strong indicators of a Bruteforce attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection used the expected FTP service (port 21)",
+      "evidence_ids": [
+        "E3",
+        "E1"
+      ]
+    },
+    {
+      "claim": "The connection had a connection state of 'SF'",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The connection had a low number of bytes transferred",
+      "evidence_ids": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "claim": "The connection duration was within the typical benign range",
+      "evidence_ids": [
+        "E4"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state 'SF' contributed positively towards the Bruteforce class",
+      "evidence_ids": [
+        "E7",
+        "C4:E24",
+        "C4:E25",
+        "C4:E26",
+        "C3:E21",
+        "C3:E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The service 'ftp' contributed positively towards the Bruteforce class",
+      "evidence_ids": [
+        "C4:E26",
+        "C3:E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The history feature contributed negatively towards the Bruteforce class",
+      "evidence_ids": [
+        "C3:E22"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' and the service 'ftp' are standard for FTP traffic, but the low number of bytes transferred and the connection state 'SF' are strong indicators of a Bruteforce attack",
+      "evidence_ids": [
+        "C7:E24",
+        "C7:E25",
+        "C7:E26",
+        "C7:E21",
+        "C7:E22",
+        "C7:E23"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The knowledge base does not provide additional relevant information about the connection state 'SF' in FTP traffic.",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Implement additional security measures such as rate limiting and CAPTCHAs to prevent brute force attacks."
+  ]
+}

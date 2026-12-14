@@ -1,0 +1,84 @@
+{
+  "investigation_id": "rec8965-qwen2-5-3b-20261214-080217",
+  "case_id": 8965,
+  "record_id": 8965,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.4412,
+      "bruteforce": 0.0018,
+      "dos": 0.0163,
+      "probe": 0.5406
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "probe",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 8965 shows a connection state 'S0' with a very short duration (1e-06 seconds), below the typical benign range. The 'history' feature is 'D', also below the typical benign range. These features, along with the connection state 'S0', support the detector's classification of the connection as a probe. The connection has a low probability of being benign (0.4412), which is below the threshold of 0.5. The explanation shows that the features 'history' and 'conn_state' contribute negatively to the benign class, pushing the model towards the probe class. The connection state 'S0' is described in the Zeek documentation as a connection attempt seen, no reply. This further confirms the connection record's classification as a probe. The connection record 8965 is classified as an attack, specifically a probe, with a confidence of high.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection has a very short duration (1e-06 seconds), which is below the typical benign range.",
+      "evidence_ids": [
+        "E4",
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "claim": "The 'history' feature is 'D', which is below the typical benign range.",
+      "evidence_ids": [
+        "E9"
+      ]
+    },
+    {
+      "claim": "The 'conn_state' feature is 'S0', which is below the typical benign range.",
+      "evidence_ids": [
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The features 'history' and 'conn_state' contribute negatively to the benign class, pushing the model towards the probe class.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'S0' is described in the Zeek documentation as a connection attempt seen, no reply. This further confirms the connection record's classification as a probe.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The connection record does not provide information about the service or protocol used, which could be important for a more detailed analysis."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation into the service or protocol used in this connection is recommended."
+  ]
+}

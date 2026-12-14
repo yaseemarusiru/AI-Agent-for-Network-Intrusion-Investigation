@@ -1,0 +1,73 @@
+{
+  "investigation_id": "rec9127-qwen2-5-3b-20261213-235328",
+  "case_id": 9127,
+  "record_id": 9127,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0178,
+      "bruteforce": 0.0002,
+      "dos": 0.605,
+      "probe": 0.3771
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection 9127 is classified as a DOS attack. The connection state RSTR indicates that the connection was established and then terminated by the responder, which is consistent with the model's prediction of a DOS attack. The traffic shows unusual values for features like 'dst_port' and 'conn_state', which pushed the model towards the DOS class. The connection state RSTR is consistent with the model's prediction and the traffic analysis. The Zeek documentation and knowledge base indicate that a connection state RSTR typically signifies a connection that was not properly closed, which could be indicative of a Denial of Service (DoS) attack. The observed behavior of the connection state RSTR supports the model's prediction of a DOS attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state RSTR indicates that the connection was established and then terminated by the responder, which is unusual for benign traffic. (E20)",
+      "evidence_ids": [
+        "E20"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' and 'conn_state' pushed the model towards the DOS class. (E2, E22)",
+      "evidence_ids": [
+        "E2",
+        "E22"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state RSTR is consistent with the model's prediction of a DOS attack. (E20)",
+      "evidence_ids": [
+        "E20"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could also be indicative of a Brute Force attack, but the connection state RSTR is more consistent with a DOS attack. (E2, E22)",
+    "The traffic could also be indicative of a Probe attack, but the connection state RSTR is more consistent with a DOS attack. (E2, E22)"
+  ],
+  "conflicting_evidence": [
+    "The traffic shows typical benign values for features like 'src_bytes' and 'dst_bytes', which supports the model's prediction of a DOS attack. (E4, E5)"
+  ],
+  "missing_context": [
+    "The traffic does not provide enough information to definitively rule out a Brute Force or Probe attack. (E2, E22)"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the attack type and to mitigate the potential impact."
+  ]
+}

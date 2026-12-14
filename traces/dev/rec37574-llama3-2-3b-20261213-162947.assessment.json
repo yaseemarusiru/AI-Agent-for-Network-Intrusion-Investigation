@@ -1,0 +1,157 @@
+{
+  "investigation_id": "rec37574-llama3-2-3b-20261213-162947",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "llama3.2:3b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "Connection record 37574 is a benign DNS query.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection is a UDP connection to a DNS service (E2)",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The source IP is 127.0.0.1, which is a common loopback IP address (E2)",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The destination IP is 127.0.0.53, which is also a common DNS IP address (E2)",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection duration is 0.016411 seconds, which is within the typical range for benign connections (E5)",
+      "evidence_ids": [
+        "E5"
+      ]
+    },
+    {
+      "claim": "The source and destination byte counts are within typical ranges for benign connections (E6, E7)",
+      "evidence_ids": [
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The connection state is 'SF', which indicates a successful connection (E8)",
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "claim": "The missed byte count is 0, which indicates no errors (E9)",
+      "evidence_ids": [
+        "E9"
+      ]
+    },
+    {
+      "claim": "The history of the connection is 'Dd', which indicates a DNS query (E10)",
+      "evidence_ids": [
+        "E10"
+      ]
+    },
+    {
+      "claim": "The source and destination packet counts are within typical ranges for benign connections (E11, E13)",
+      "evidence_ids": [
+        "E11",
+        "E13"
+      ]
+    },
+    {
+      "claim": "The source and destination IP byte counts are within typical ranges for benign connections (E12, E14)",
+      "evidence_ids": [
+        "E12",
+        "E14"
+      ]
+    },
+    {
+      "claim": "The IP protocol used is 17, which is the UDP protocol (E15)",
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "claim": "The HTTP transaction depth is 0, which indicates no HTTP transactions (E16)",
+      "evidence_ids": [
+        "E16"
+      ]
+    },
+    {
+      "claim": "The total bytes transferred are 0, which indicates no file transfers (E17)",
+      "evidence_ids": [
+        "E17"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state 'SF' supports the prediction that the record is benign (E21)",
+      "evidence_ids": [
+        "E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The service 'dns' supports the prediction that the record is benign (E22)",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The history 'Dd' supports the prediction that the record is benign (E23)",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "This behaviour is consistent with a benign DNS query (K-123)",
+      "evidence_ids": [
+        "K-123"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Monitor the connection for any suspicious activity.",
+    "Log the connection for further analysis."
+  ]
+}

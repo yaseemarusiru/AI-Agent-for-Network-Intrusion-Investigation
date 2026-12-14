@@ -1,0 +1,21 @@
+{
+  "investigation_id": "rec37574-qwen2-5-3b-20261213-140303",
+  "record_id": 37574,
+  "model": "qwen2.5:3b",
+  "status": "incomplete",
+  "stop_reason": "LLM error: output cut off at num_predict",
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The model did not produce a valid assessment.",
+  "findings": [],
+  "alternative_explanations": [],
+  "limitations": [
+    "no valid final answer",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "recommended_response": [
+    "escalate to a human analyst"
+  ]
+}

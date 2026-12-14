@@ -1,0 +1,94 @@
+{
+  "investigation_id": "rec11058-qwen2-5-3b-20261213-212831",
+  "case_id": 11058,
+  "record_id": 11058,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0654,
+      "bruteforce": 0.0003,
+      "dos": 0.9278,
+      "probe": 0.0064
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 11058 shows a single refused SYN connection (tcp, REJ, history Sr), which is a common indicator of a DOS attack. The connection state and the common use of port 123 suggest that this could be part of a port scan or service discovery attempt, potentially leading to a password guessing attack. The detector's prediction of a DOS attack is supported by the connection state and the common use of port 123.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is REJ, which is a common indicator of a DOS attack.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The destination port is 123, which is commonly used for services such as SSH, Telnet, FTP, and others.",
+      "evidence_ids": [
+        "E1",
+        "E29"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'conn_state' feature contributes negatively, indicating that the connection state (REJ) is a strong indicator of the connection being DOS.",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The 'dst_port' feature contributes negatively, suggesting that the destination port value is a factor in the model's decision.",
+      "evidence_ids": [
+        "E25",
+        "E26",
+        "E27"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state REJ and the common use of port 123 suggest that this could be part of a port scan or service discovery attempt, potentially leading to a password guessing attack.",
+      "evidence_ids": [
+        "E28",
+        "E30",
+        "E31"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could also be benign, such as a legitimate service discovery or a port scan initiated by a legitimate user.",
+    "The connection could be part of a legitimate service discovery or a port scan initiated by a legitimate user."
+  ],
+  "conflicting_evidence": [
+    "The connection could be benign, such as a legitimate service discovery or a port scan initiated by a legitimate user.",
+    "The connection could be part of a legitimate service discovery or a port scan initiated by a legitimate user."
+  ],
+  "missing_context": [
+    "More context is needed to determine if this connection is part of a legitimate service discovery or a port scan initiated by a legitimate user."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to determine if this connection is part of a legitimate service discovery or a port scan initiated by a legitimate user."
+  ]
+}

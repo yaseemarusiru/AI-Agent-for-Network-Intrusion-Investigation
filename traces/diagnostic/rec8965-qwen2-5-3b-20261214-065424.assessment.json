@@ -1,0 +1,118 @@
+{
+  "investigation_id": "rec8965-qwen2-5-3b-20261214-065424",
+  "case_id": 8965,
+  "record_id": 8965,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "diagnostic",
+  "disabled_tools": [
+    "run_detector",
+    "explain_prediction"
+  ],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": null,
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "assessment_confidence": "medium",
+  "summary": "The connection uses UDP protocol (E1), has a short duration (E4), and shows typical benign traffic patterns (E5, E6, E10, E11, E12, E13). The run_detector and explain_prediction tools are unavailable, preventing a definitive classification. The connection's behavior does not contradict typical benign patterns, but the lack of detector results means we cannot rule out malicious intent.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection uses UDP protocol (E1)",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The connection has a short duration (E4)",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The connection shows typical benign traffic patterns (E5, E6, E10, E11, E12, E13)",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection uses UDP protocol (E1)",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E14"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The connection has a short duration (E4)",
+      "evidence_ids": [
+        "E4"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The connection shows typical benign traffic patterns (E5, E6, E10, E11, E12, E13)",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection's behavior does not contradict typical benign patterns (E5, E6, E10, E11, E12, E13)",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "claim": "The connection's behavior does not support known attack mechanisms (e.g., brute force, DDoS, probe attacks) (E1, E2, E14)",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E14"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a legitimate network operation that uses UDP for short-duration communications.",
+    "The connection might be a result of a misconfigured system or application.",
+    "The connection could be part of a larger benign network activity that is not immediately apparent from the limited data."
+  ],
+  "conflicting_evidence": [
+    "The connection's behavior does not contradict typical benign patterns (E5, E6, E10, E11, E12, E13)",
+    "The connection's behavior does not support known attack mechanisms (E1, E2, E14)"
+  ],
+  "missing_context": [
+    "The lack of detailed logs or additional context about the connection's purpose and environment prevents a more definitive conclusion.",
+    "required tools not completed: ['run_detector', 'explain_prediction', 'retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended, including collecting more detailed logs and possibly manual analysis to understand the connection's purpose and environment."
+  ]
+}

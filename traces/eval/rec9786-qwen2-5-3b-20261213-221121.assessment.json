@@ -1,0 +1,85 @@
+{
+  "investigation_id": "rec9786-qwen2-5-3b-20261213-221121",
+  "case_id": 9786,
+  "record_id": 9786,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.1719,
+      "bruteforce": 0.0023,
+      "dos": 0.0208,
+      "probe": 0.805
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "probe",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 9786 shows a connection state of S2, indicating a probe attack. The detector's prediction was supported by the connection state and the absence of specific service information, which are consistent with probe behavior. The model evidence shows that the connection state pushed the detector towards the probe class, while the lack of specific service information pushed it away from the benign class. The security interpretation is that the connection state S2 is a known pattern for a probe attack, where the attacker establishes a connection and then attempts to close it, possibly to test the availability of a service or resource. The traffic shows a close attempt by the originator, but no reply was received from the responder, which is consistent with a probe attack. The lack of specific service information does not provide additional context for the classification.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is S2, which is a known pattern for a probe attack.",
+      "evidence_ids": [
+        "E4",
+        "E22"
+      ]
+    },
+    {
+      "claim": "The service field is empty, indicating no specific service information.",
+      "evidence_ids": [
+        "E3"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state S2 pushed the detector towards the probe class.",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E24",
+        "E25",
+        "E26",
+        "E27"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The lack of specific service information pushed the detector away from the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state S2 is a known pattern for a probe attack, where the attacker establishes a connection and then attempts to close it, possibly to test the availability of a service or resource.",
+      "evidence_ids": [
+        "E27"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the attack and to identify the attacker's intent and methods."
+  ]
+}

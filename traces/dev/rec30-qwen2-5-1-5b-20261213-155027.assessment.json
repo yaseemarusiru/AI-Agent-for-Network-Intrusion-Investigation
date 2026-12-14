@@ -1,0 +1,111 @@
+{
+  "investigation_id": "rec30-qwen2-5-1-5b-20261213-155027",
+  "case_id": 30,
+  "record_id": 30,
+  "model": "qwen2.5:1.5b",
+  "code_version": "f485fe613799",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9981,
+      "dos": 0.0,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 30 is a benign traffic. The traffic pattern is within the typical benign range for all features except for the destination port, which is 21, and the history feature, which is 'ShAdDafFTr'. The Random Forest model predicts it as a benign traffic with a low score. The connection record 30 is a benign traffic.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic pattern is within the typical benign range for all features except for the destination port, which is 21, and the history feature, which is 'ShAdDafFTr'.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The Random Forest model predicts it as a benign traffic with a low score.",
+      "evidence_ids": [
+        "E20"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record 30 is a benign traffic.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic pattern is within the typical benign range for all features except for the destination port, which is 21, and the history feature, which is 'ShAdDafFTr'. The Random Forest model predicts it as a benign traffic with a low score. The connection record 30 is a benign traffic."
+  ],
+  "conflicting_evidence": [
+    "The traffic pattern is within the typical benign range for all features except for the destination port, which is 21, and the history feature, which is 'ShAdDafFTr'. The Random Forest model predicts it as a benign traffic with a low score. The connection record 30 is a benign traffic."
+  ],
+  "missing_context": [
+    "The traffic pattern is within the typical benign range for all features except for the destination port, which is 21, and the history feature, which is 'ShAdDafFTr'. The Random Forest model predicts it as a benign traffic with a low score. The connection record 30 is a benign traffic."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection record 30 is a benign traffic. The traffic pattern is within the typical benign range for all features except for the destination port, which is 21, and the history feature, which is 'ShAdDafFTr'. The Random Forest model predicts it as a benign traffic with a low score. The connection record 30 is a benign traffic."
+  ]
+}

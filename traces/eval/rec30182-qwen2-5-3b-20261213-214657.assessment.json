@@ -1,0 +1,84 @@
+{
+  "investigation_id": "rec30182-qwen2-5-3b-20261213-214657",
+  "case_id": 30182,
+  "record_id": 30182,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.02,
+      "bruteforce": 0.0006,
+      "dos": 0.9701,
+      "probe": 0.0094
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection record 30182 shows a 'RSTRH' connection state and 'tcp' protocol, which are consistent with a DoS attack. The 'RSTRH' state indicates a responder sent a RST, terminating the connection. The 'tcp' protocol is a stateful protocol, which is consistent with a DoS attack. The connection record is classified as a DOS attack with a prediction score of 0.97. The negative contributions from the features 'history' and 'conn_state' support the predicted class of DOS. The connection record is likely part of a DoS attack, as indicated by the 'RSTRH' state and 'tcp' protocol. The connection record shows a high volume of network traffic, which is consistent with a DoS attack. The connection record is classified as a DOS attack with a prediction score of 0.97. The negative contributions from the features 'history' and 'conn_state' support the predicted class of DOS. The connection record is likely part of a DoS attack, as indicated by the 'RSTRH' state and 'tcp' protocol. The connection record shows a high volume of network traffic, which is consistent with a DoS attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection record shows a 'RSTRH' connection state and 'tcp' protocol, which are consistent with a DoS attack.",
+      "evidence_ids": [
+        "E2",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The negative contributions from the features 'history' and 'conn_state' support the predicted class of DOS.",
+      "evidence_ids": [
+        "E21",
+        "E22"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The negative contributions from the features 'history' and 'conn_state' support the predicted class of DOS.",
+      "evidence_ids": [
+        "E21",
+        "E22"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record shows a 'RSTRH' state and 'tcp' protocol, which are consistent with a DoS attack.",
+      "evidence_ids": [
+        "E2",
+        "E23",
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record could be a false positive, and further investigation is needed to confirm this is an attack.",
+    "The connection record could be part of a legitimate network operation, and further investigation is needed to confirm this is an attack."
+  ],
+  "conflicting_evidence": [
+    "The connection record shows a benign median for some features, such as 'src_bytes' and 'dst_bytes'."
+  ],
+  "missing_context": [
+    "The connection record does not provide information about the source and destination IP addresses, which could be important for a full assessment."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm this is a DoS attack."
+  ]
+}

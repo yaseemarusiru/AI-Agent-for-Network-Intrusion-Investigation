@@ -1,0 +1,74 @@
+{
+  "investigation_id": "rec37574-qwen2-5-3b-20261213-180407",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "qwen2.5:3b",
+  "code_version": "8f46b99ac018",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 37574 shows typical DNS query behavior with a conn_state of SF, which supports the benign classification. The model evidence from explain_prediction indicates that the conn_state (SF) and service (dns) features support the benign classification. The retrieve_knowledge passage confirms that conn_state SF represents a normal DNS query establishment and termination. There is no conflicting evidence or missing context that would suggest an attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection record 37574 shows a typical DNS query behavior with a conn_state of SF, which supports the benign classification.",
+      "evidence_ids": [
+        "E1",
+        "E20"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The conn_state (SF) and service (dns) features support the benign classification.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23",
+        "E20"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The conn_state (SF) and service (dns) features support the benign classification.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23",
+        "E20"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "insufficient_evidence"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "monitor"
+  ]
+}

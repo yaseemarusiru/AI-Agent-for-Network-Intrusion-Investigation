@@ -1,0 +1,85 @@
+{
+  "investigation_id": "rec10850-qwen2-5-3b-20261213-152129",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "qwen2.5:3b",
+  "code_version": "ec9b635c4917",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection record 10850 shows typical DOS attack behavior with RSTR connection state and HTTP service, supported by the model's feature contributions. The traffic pattern is consistent with a service exhaustion attack targeting HTTP services.",
+  "observed_behaviour": [
+    {
+      "claim": "RSTR connection state",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "HTTP service",
+      "evidence_ids": [
+        "E3"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "RSTR connection state",
+      "evidence_ids": [
+        "E22",
+        "E24"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "HTTP service",
+      "evidence_ids": [
+        "E26",
+        "E27"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "Service exhaustion attack targeting HTTP services",
+      "evidence_ids": [
+        "E26",
+        "E27",
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The traffic pattern is consistent with a service exhaustion attack targeting HTTP services. However, further investigation may be needed to confirm this. The model's feature contributions and the knowledge base's descriptions support this interpretation. The connection state and service type are typical of a DOS attack, but the specific service exhaustion attack mechanism is inferred from the knowledge base. The traffic does not contradict the model's prediction, but the interpretation relies on external knowledge. The connection record is classified as an attack with a high confidence level based on the evidence and knowledge base information. If the traffic pattern were to deviate significantly from typical DOS attack behavior, or if the model's feature contributions were to contradict the knowledge base, a re-evaluation would be necessary. The current evidence is sufficient to classify the connection record as an attack, but human review may be needed to confirm the specific attack mechanism."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Implement additional security measures to mitigate service exhaustion attacks targeting HTTP services. Monitor for unusual HTTP traffic patterns and consider rate limiting or blocking suspicious requests. Conduct further analysis to confirm the attack mechanism and refine the security measures accordingly."
+  ]
+}

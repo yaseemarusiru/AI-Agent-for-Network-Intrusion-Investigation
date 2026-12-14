@@ -1,0 +1,133 @@
+{
+  "investigation_id": "rec11811-qwen2-5-3b-20261214-002831",
+  "case_id": 11811,
+  "record_id": 11811,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9801,
+      "bruteforce": 0.0005,
+      "dos": 0.013,
+      "probe": 0.0064
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 11811 shows typical benign traffic characteristics. The connection state is 'OTH', indicating a half-open connection, which is not indicative of an attack. The model evidence supports the benign classification, with features like 'dst_port' and 'history' contributing positively. The security interpretation aligns with typical benign traffic patterns, as a half-open connection is not a red flag for an attack. There is no conflicting evidence or missing context that would suggest an attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'OTH', indicating a half-open connection.",
+      "evidence_ids": [
+        "E29",
+        "E30"
+      ]
+    },
+    {
+      "claim": "The service is 'tcp', which is typical for benign traffic.",
+      "evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' is 443, which is typical for benign HTTPS traffic.",
+      "evidence_ids": [
+        "E1"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'history' is 'R', which is typical for benign connections.",
+      "evidence_ids": [
+        "E9"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'src_bytes' is 0, which is typical for benign traffic.",
+      "evidence_ids": [
+        "E5"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'dst_bytes' is 0, which is typical for benign traffic.",
+      "evidence_ids": [
+        "E6"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'conn_state' is 'OTH', which is typical for benign half-open connections.",
+      "evidence_ids": [
+        "E29",
+        "E30"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'OTH' is typical for benign traffic, indicating a half-open connection.",
+      "evidence_ids": [
+        "E29",
+        "E30"
+      ]
+    },
+    {
+      "claim": "The service 'tcp' is typical for benign HTTPS traffic.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The feature 'history' being 'R' is typical for benign connections.",
+      "evidence_ids": [
+        "E9"
+      ]
+    },
+    {
+      "claim": "The feature 'src_bytes' being 0 is typical for benign traffic.",
+      "evidence_ids": [
+        "E5"
+      ]
+    },
+    {
+      "claim": "The feature 'dst_bytes' being 0 is typical for benign traffic.",
+      "evidence_ids": [
+        "E6"
+      ]
+    },
+    {
+      "claim": "The feature 'conn_state' being 'OTH' is typical for benign half-open connections.",
+      "evidence_ids": [
+        "E29",
+        "E30"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended based on the evidence. The connection is classified as benign."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "investigation_id": "rec5625-qwen2-5-3b-20261213-230939",
+  "case_id": 5625,
+  "record_id": 5625,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.4169,
+      "bruteforce": 0.3945,
+      "dos": 0.0604,
+      "probe": 0.1282
+    },
+    "uncertain": true
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 5625 shows typical benign traffic behavior, with a dst_port of 22 indicating a successful SSH connection. The connection state is 'SF', which is consistent with benign SSH connections. The detector's prediction was uncertain, but the SHAP explanations support the benign classification. The connection does not align with any known attack techniques, such as password guessing or denial of service attacks.",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_port is 22, which is typical for SSH connections.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The connection state is 'SF', indicating a successful forwarded connection.",
+      "evidence_ids": [
+        "E22"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' contributes negatively towards the benign class, but the feature 'conn_state' contributes positively towards the benign class.",
+      "evidence_ids": [
+        "E21",
+        "E22"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The dst_port 22 and the 'SF' connection state are consistent with a typical SSH connection, which is not indicative of an attack.",
+      "evidence_ids": [
+        "E1",
+        "E22",
+        "K-T1110-2",
+        "K-T1498-1"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No immediate action is recommended. The connection is classified as benign based on the available evidence."
+  ]
+}

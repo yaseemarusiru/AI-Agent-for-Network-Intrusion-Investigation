@@ -1,0 +1,105 @@
+{
+  "investigation_id": "rec16721-qwen2-5-3b-20261214-054937",
+  "case_id": 16721,
+  "record_id": 16721,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "diagnostic",
+  "disabled_tools": [
+    "run_detector"
+  ],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "benign"
+  },
+  "detector_output": null,
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 16721 shows typical benign behavior, but the detector could not provide a clear classification. The SHAP explanations indicate that the connection state (REJ), duration, and destination port (123) are contributing factors pushing the record towards the benign class. The traffic shows typical benign features such as TCP protocol, no data transfer (src_bytes and dst_bytes are 0), and typical benign ranges for other features. The detector's prediction was not uncertain, but the explanation limit prevented a definitive classification. More data or a different approach is needed to conclusively determine if this is an attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state (REJ) is typical for benign traffic.",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The duration is within the typical benign range.",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The destination port (123) is typical for benign traffic.",
+      "evidence_ids": [
+        "E22"
+      ]
+    },
+    {
+      "claim": "There is no data transfer (src_bytes and dst_bytes are 0).",
+      "evidence_ids": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "claim": "Other features are within typical benign ranges.",
+      "evidence_ids": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state (REJ) opposes the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state (REJ) and typical benign ranges for other features suggest this is benign traffic.",
+      "evidence_ids": [
+        "E7",
+        "E4",
+        "E22",
+        "E5",
+        "E6",
+        "E10"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record could be a benign but unusual case that does not fit typical patterns.",
+    "The detector's explanation limit prevents a definitive classification.",
+    "More data or a different approach is needed to conclusively determine if this is an attack."
+  ],
+  "conflicting_evidence": [
+    "The connection record shows typical benign behavior, but the detector could not provide a clear classification.",
+    "The SHAP explanations indicate that the connection state, duration, and destination port are contributing factors towards the benign class.",
+    "The detector's prediction was not uncertain, but the explanation limit prevented a definitive classification."
+  ],
+  "missing_context": [
+    "More data or a different approach is needed to conclusively determine if this is an attack.",
+    "required tools not completed: ['run_detector', 'retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Continue monitoring the connection record 16721 for any unusual activity.",
+    "Consider collecting more data or using a different approach to determine if this is an attack."
+  ]
+}

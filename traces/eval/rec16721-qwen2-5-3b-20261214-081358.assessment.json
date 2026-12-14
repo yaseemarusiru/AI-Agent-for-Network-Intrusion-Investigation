@@ -1,0 +1,116 @@
+{
+  "investigation_id": "rec16721-qwen2-5-3b-20261214-081358",
+  "case_id": 16721,
+  "record_id": 16721,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0429,
+      "bruteforce": 0.0003,
+      "dos": 0.951,
+      "probe": 0.0058
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 16721 shows a single refused SYN connection (tcp, REJ, history Sr), which is consistent with a DOS attack. The detector's prediction was not uncertain, and the traffic evidence supports this classification. The connection state (REJ), duration, and destination port are contributing factors pushing the model towards the DOS class. The knowledge base passages from MITRE ATT&CK provide context for this type of connection, suggesting it could be part of an Endpoint Denial of Service (DoS) attack or a Service Exhaustion Flood. The connection state 'REJ' and service field '-' are consistent with a DOS attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'REJ', which indicates a connection attempt that was rejected.",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "claim": "The service field is '-', which is consistent with the connection state 'REJ'.",
+      "evidence_ids": [
+        "E25",
+        "E26",
+        "E27"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'conn_state' (REJ) pushes the model towards the 'dos' class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The feature 'duration' (0.000216) pushes the model towards the 'dos' class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The feature 'dst_port' (123) pushes the model towards the 'dos' class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'REJ' and service field '-' are consistent with a DOS attack, as described in the MITRE ATT&CK knowledge base passages.",
+      "evidence_ids": [
+        "E28",
+        "E29",
+        "K-T1499-1",
+        "K-T1499-2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign SYN flood or port scan, but the detector's prediction and feature contributions support the DOS classification.",
+    "Further investigation is needed to confirm the connection is not a benign SYN flood or port scan."
+  ],
+  "conflicting_evidence": [
+    "The detector's prediction is not uncertain, and the traffic evidence supports the DOS classification.",
+    "The connection state 'REJ' and service field '-' are consistent with a DOS attack, as described in the MITRE ATT&CK knowledge base passages."
+  ],
+  "missing_context": [
+    "The connection could be part of a benign SYN flood or port scan, but the detector's prediction and feature contributions support the DOS classification."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Implement SYN Cookies to defend against SYN floods.",
+    "Monitor for unusual patterns of traffic, especially for the destination port 123, which is often associated with DOS attacks."
+  ]
+}

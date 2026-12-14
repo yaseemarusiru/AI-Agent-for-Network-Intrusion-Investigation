@@ -1,0 +1,87 @@
+{
+  "investigation_id": "rec30-qwen2-5-3b-20261213-144200",
+  "case_id": 30,
+  "record_id": 30,
+  "model": "qwen2.5:3b",
+  "code_version": "b0bb44e7ab2e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9981,
+      "dos": 0.0,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 30 shows typical benign traffic features but has atypical values for 'dst_port' (21) and 'history' ('ShAdDafFTr'). The detector's prediction was uncertain, and the SHAP explanation points to these features. The connection record does not provide clear evidence of an attack, and more investigation is needed.",
+  "observed_behaviour": [
+    {
+      "claim": "The 'dst_port' value of 21 is typical for a benign connection.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The 'history' value of 'ShAdDafFTr' is typical for a benign connection.",
+      "evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'dst_port' value of 21 and the 'history' value of 'ShAdDafFTr' push the model towards the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record does not provide clear evidence of an attack.",
+      "evidence_ids": [
+        "C3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign FTP connection with a typical 'dst_port' value of 21 and a benign 'history' value.",
+    "The connection could be a benign FTP connection with an atypical 'history' value of 'ShAdDafFTr'."
+  ],
+  "conflicting_evidence": [
+    "The connection record shows typical benign traffic features.",
+    "The connection record shows atypical features for a benign connection.",
+    "The connection record shows typical benign traffic features and atypical features for a benign connection."
+  ],
+  "missing_context": [
+    "More investigation is needed to confirm the benign classification.",
+    "The connection record does not provide clear evidence of an attack.",
+    "The connection record shows typical benign traffic features and atypical features for a benign connection.",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Continue monitoring the connection record 30 for further analysis.",
+    "Consider additional security measures to prevent potential attacks."
+  ]
+}

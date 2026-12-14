@@ -1,0 +1,85 @@
+{
+  "investigation_id": "rec10850-qwen2-5-3b-20261213-144846",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "qwen2.5:3b",
+  "code_version": "b0bb44e7ab2e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 10850 shows unusual traffic patterns that could indicate an attack, but the evidence is not conclusive. The detector predicted a DOS attack, but the SHAP explanation points towards benign traffic for several features. The retrieved knowledge does not provide a clear indication of whether this is an attack or not. More investigation is needed to confirm the nature of the connection.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection record 10850 shows unusual traffic patterns that could indicate an attack, but the evidence is not conclusive. The detector predicted a DOS attack, but the SHAP explanation points towards benign traffic for several features. The retrieved knowledge does not provide a clear indication of whether this is an attack or not. More investigation is needed to confirm the nature of the connection.",
+      "evidence_ids": [
+        "E1",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection record 10850 shows unusual traffic patterns that could indicate an attack, but the evidence is not conclusive. The detector predicted a DOS attack, but the SHAP explanation points towards benign traffic for several features. The retrieved knowledge does not provide a clear indication of whether this is an attack or not. More investigation is needed to confirm the nature of the connection.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record 10850 shows unusual traffic patterns that could indicate an attack, but the evidence is not conclusive. The detector predicted a DOS attack, but the SHAP explanation points towards benign traffic for several features. The retrieved knowledge does not provide a clear indication of whether this is an attack or not. More investigation is needed to confirm the nature of the connection.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record 10850 could be a false positive due to the detector's uncertainty and the benign nature of the traffic.",
+    "The connection record 10850 could be a benign connection that is using unusual traffic patterns, which could be due to a misconfiguration or a legitimate use case."
+  ],
+  "conflicting_evidence": [
+    "The connection record 10850 shows unusual traffic patterns that could indicate an attack, but the evidence is not conclusive. The detector predicted a DOS attack, but the SHAP explanation points towards benign traffic for several features. The retrieved knowledge does not provide a clear indication of whether this is an attack or not. More investigation is needed to confirm the nature of the connection.",
+    "The connection record 10850 could be a benign connection that is using unusual traffic patterns, which could be due to a misconfiguration or a legitimate use case."
+  ],
+  "missing_context": [
+    "The connection record 10850 could be a benign connection that is using unusual traffic patterns, which could be due to a misconfiguration or a legitimate use case. More investigation is needed to confirm the nature of the connection."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection. If the connection is confirmed to be benign, it should be logged as a false positive. If the connection is confirmed to be malicious, it should be investigated further to understand the cause of the unusual traffic patterns."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "investigation_id": "rec10850-qwen2-5-0-5b-20261213-161622",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "qwen2.5:0.5b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 10850 is classified as a benign connection. It has a high share of benign connections with the value 'tcp' (proto). The connection has a duration of 0.105616 seconds, which is within the typical benign range. The connection has a src_bytes of 188.0, which is within the typical benign range. The connection has a dst_bytes of 0.0, which is within the typical benign range. The connection has a conn_state of ",
+  "observed_behaviour": [
+    {
+      "claim": "conn_state",
+      "evidence_ids": [
+        "E21"
+      ]
+    },
+    {
+      "claim": "is_GET_mthd",
+      "evidence_ids": [
+        "E22"
+      ]
+    },
+    {
+      "claim": "http_trans_depth",
+      "evidence_ids": [
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "proto",
+      "evidence_ids": [
+        "E1"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "is_GET_mthd",
+      "evidence_ids": [
+        "E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "http_trans_depth",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "proto",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "is_GET_mthd",
+      "evidence_ids": [
+        "E21"
+      ]
+    },
+    {
+      "claim": "http_trans_depth",
+      "evidence_ids": [
+        "E23"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "The connection record 10850 is classified as a benign connection. It has a high share of benign connections with the value 'tcp' (proto). The connection has a duration of 0.105616 seconds, which is within the typical benign range. The connection has a src_bytes of 188.0, which is within the typical benign range. The connection has a dst_bytes of 0.0, which is within the typical benign range. The connection has a conn_state of ",
+    "observed_behaviour: [{",
+    "evidence_ids"
+  ]
+}

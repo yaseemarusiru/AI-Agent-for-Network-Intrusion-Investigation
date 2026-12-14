@@ -1,0 +1,82 @@
+{
+  "investigation_id": "rec46064-qwen2-5-3b-20261214-064222",
+  "case_id": 46064,
+  "record_id": 46064,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "diagnostic",
+  "disabled_tools": [
+    "run_detector",
+    "explain_prediction"
+  ],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": null,
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 46064 shows typical benign traffic characteristics, with features like protocol (TCP), service (SSL), and connection state (SF) aligning with common benign patterns. The detector's inability to make a prediction indicates insufficient or conflicting evidence. The traffic does not show any clear signs of attack, but the detector's failure to make a prediction suggests there may be a need for further investigation.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection shows typical benign traffic characteristics, with features like protocol (TCP), service (SSL), and connection state (SF) aligning with common benign patterns.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The detector's failure to make a prediction suggests there may be a need for further investigation.",
+      "evidence_ids": [
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection does not show any clear signs of attack, but the detector's failure to make a prediction suggests there may be a need for further investigation.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a legitimate but complex traffic pattern that the detector is not equipped to identify.",
+    "The connection might be part of a benign but unusual traffic pattern that requires further investigation."
+  ],
+  "conflicting_evidence": [
+    "The detector's failure to make a prediction suggests there may be a need for further investigation.",
+    "The connection shows typical benign traffic characteristics, with features like protocol (TCP), service (SSL), and connection state (SF) aligning with common benign patterns."
+  ],
+  "missing_context": [
+    "The detector's failure to make a prediction suggests there may be a need for further investigation.",
+    "The connection shows typical benign traffic characteristics, with features like protocol (TCP), service (SSL), and connection state (SF) aligning with common benign patterns.",
+    "required tools not completed: ['run_detector', 'explain_prediction', 'retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection."
+  ]
+}

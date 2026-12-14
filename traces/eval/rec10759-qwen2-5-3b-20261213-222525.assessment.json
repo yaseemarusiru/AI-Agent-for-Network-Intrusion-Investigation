@@ -1,0 +1,83 @@
+{
+  "investigation_id": "rec10759-qwen2-5-3b-20261213-222525",
+  "case_id": 10759,
+  "record_id": 10759,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.0269,
+      "bruteforce": 0.0001,
+      "dos": 0.006,
+      "probe": 0.967
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "probe",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 10759 shows typical benign traffic patterns. The connection state is 'SF' (S0: Connection attempt seen, no reply), and the service field is '-', which are consistent with benign traffic. The detector's prediction is supported by the traffic evidence, and the knowledge base confirms that this state is benign. The connection does not exhibit any characteristics of a known attack mechanism.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'SF' (S0: Connection attempt seen, no reply).",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The service field is '-' (indicating no specific service).",
+      "evidence_ids": [
+        "E3"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The detector attributes the low score to the presence of an HTTP status error (value 1) and a high number of bytes sent to the destination (dst_bytes value 47.0).",
+      "evidence_ids": [
+        "E15",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' (S0: Connection attempt seen, no reply) is consistent with benign traffic, as it indicates a typical benign state where the connection was initiated but no response was received from the destination.",
+      "evidence_ids": [
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a legitimate network operation or a benign service.",
+    "The detector's low score could be due to a misclassification or an anomaly in the traffic data."
+  ],
+  "conflicting_evidence": [
+    "The detector's prediction is not uncertain, and the traffic evidence does not contradict the prediction.",
+    "The connection state and service field are consistent with benign traffic patterns."
+  ],
+  "missing_context": [
+    "The exact nature of the service field '-' is not specified in the knowledge base, which could provide more context.",
+    "The detector's low score could be due to a misclassification or an anomaly in the traffic data, which is not fully explained by the provided evidence."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Monitor the connection for any unusual activity or changes in behavior.",
+    "Consider additional context or data to further validate the benign classification."
+  ]
+}

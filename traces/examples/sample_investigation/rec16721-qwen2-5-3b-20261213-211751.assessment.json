@@ -1,0 +1,85 @@
+{
+  "investigation_id": "rec16721-qwen2-5-3b-20261213-211751",
+  "case_id": 16721,
+  "record_id": 16721,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0429,
+      "bruteforce": 0.0003,
+      "dos": 0.951,
+      "probe": 0.0058
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 16721 shows a single refused SYN connection (tcp, REJ, history Sr), which is consistent with a DOS attack. The connection state 'REJ' indicates a connection attempt that was rejected by the server, which is a common pattern in SYN flood or port scan attacks. The connection is below the typical benign range for features such as duration, src_bytes, dst_bytes, and src_ip_bytes, and above the typical benign range for features such as conn_state and history. The detector's prediction is supported by the feature contributions, which indicate that the connection state (REJ), duration, and destination port (123) are contributing factors pushing the model towards the DOS class. The Zeek documentation explains that 'REJ' indicates a connection attempt that was rejected by the server, which aligns with the observed behavior. The connection is classified as a DOS attack based on the observed behavior and model evidence.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'REJ', which is below the typical benign range for benign connections.",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ]
+    },
+    {
+      "claim": "The connection is a single refused SYN connection (tcp, REJ, history Sr), which is consistent with a SYN flood or port scan attack.",
+      "evidence_ids": [
+        "E1",
+        "E21"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state (REJ), duration, and destination port (123) are contributing factors pushing the model towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'REJ' indicates a connection attempt that was rejected by the server, which is a common pattern in SYN flood or port scan attacks.",
+      "evidence_ids": [
+        "E28",
+        "E29"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The connection is a single refused SYN connection (tcp, REJ, history Sr), which is consistent with a SYN flood or port scan attack. The connection state 'REJ' indicates a connection attempt that was rejected by the server, which is a common pattern in SYN flood or port scan attacks. The connection is below the typical benign range for features such as duration, src_bytes, dst_bytes, and src_ip_bytes, and above the typical benign range for features such as conn_state and history. The Zeek documentation explains that 'REJ' indicates a connection attempt that was rejected by the server, which aligns with the observed behavior. The connection is classified as a DOS attack based on the observed behavior and model evidence."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection should be further investigated and potentially blocked or monitored."
+  ]
+}

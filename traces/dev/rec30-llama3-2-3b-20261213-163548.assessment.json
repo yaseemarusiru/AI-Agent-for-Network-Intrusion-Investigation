@@ -1,0 +1,86 @@
+{
+  "investigation_id": "rec30-llama3-2-3b-20261213-163548",
+  "case_id": 30,
+  "record_id": 30,
+  "model": "llama3.2:3b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9981,
+      "dos": 0.0,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "low",
+  "summary": "Insufficient evidence to determine the nature of the connection record 30.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic pattern is within the typical benign range.",
+      "evidence_ids": [
+        "E2",
+        "E5",
+        "E7",
+        "E9",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model's confidence in the 'bruteforce' class is primarily driven by the destination port (21), the history of the connection ('ShAdDafFTr'), and the service being used (ftp).",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record 30 does not exhibit clear characteristics of a known attack mechanism.",
+      "evidence_ids": [
+        "K-123"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record 30 may be a legitimate FTP connection.",
+    "The model's prediction may be incorrect due to overfitting or other biases."
+  ],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "Additional context about the connection record 30, such as the user or system it is connected to, may be necessary to make a more informed assessment.",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is required to determine the nature of the connection record 30."
+  ]
+}

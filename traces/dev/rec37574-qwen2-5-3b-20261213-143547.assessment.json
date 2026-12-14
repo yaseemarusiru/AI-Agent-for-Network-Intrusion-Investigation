@@ -1,0 +1,102 @@
+{
+  "investigation_id": "rec37574-qwen2-5-3b-20261213-143547",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "qwen2.5:3b",
+  "code_version": "b0bb44e7ab2e",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 37574 shows typical benign behavior with no clear indication of an attack. The detector's prediction is very high for the benign class, but the SHAP analysis points to a few features that could be indicative of benign behavior. However, without more specific knowledge about the expected behavior of this connection, the evidence is inconclusive.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state (SF) is observed, which is a common benign state.",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The service (DNS) is observed, which is a common benign service.",
+      "evidence_ids": [
+        "E22"
+      ]
+    },
+    {
+      "claim": "The history (Dd) is observed, which is a common benign history.",
+      "evidence_ids": [
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state (SF) contributes positively to the benign prediction.",
+      "evidence_ids": [
+        "E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The service (DNS) contributes positively to the benign prediction.",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The history (Dd) contributes positively to the benign prediction.",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state (SF), service (DNS), and history (Dd) are common benign features.",
+      "evidence_ids": [
+        "E7",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign DNS query or other benign network activity.",
+    "The detector's high confidence could be due to a misclassification or anomaly in the training data."
+  ],
+  "conflicting_evidence": [
+    "The connection shows typical benign behavior with no clear indication of an attack.",
+    "The detector's prediction is very high for the benign class, but the SHAP analysis points to a few features that could be indicative of benign behavior."
+  ],
+  "missing_context": [
+    "More context about the expected behavior of this connection is needed to make a more definitive conclusion.",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended to gather more context about the expected behavior of this connection."
+  ]
+}

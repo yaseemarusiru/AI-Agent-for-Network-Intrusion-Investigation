@@ -1,0 +1,102 @@
+{
+  "investigation_id": "rec10487-qwen2-5-3b-20261213-234837",
+  "case_id": 10487,
+  "record_id": 10487,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.8335,
+      "bruteforce": 0.004,
+      "dos": 0.0885,
+      "probe": 0.074
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 10487 is classified as benign. The connection state (conn_state) value of 'OTH' indicates a connection in a state of 'No SYN seen, just midstream traffic', which is consistent with typical benign traffic. The detector's prediction is supported by the features 'conn_state' and 'history', which both push the prediction towards the benign class. The connection state 'OTH' is explained by the Zeek documentation as midstream traffic, which is typical for benign connections. The connection duration, src_bytes, dst_bytes, src_pkts, dst_pkts, and ip_proto are all within the typical benign range. The connection is not observed to be in a state of attack, such as connection attempts, close attempts, or midstream traffic that is not part of a typical benign connection. The connection is not observed to be in a state of attack, such as connection attempts, close attempts, or midstream traffic that is not part of a typical benign connection. The connection is not observed to be in a state of attack, such as connection attempts, close attempts, or midstream traffic that is not part of a typical benign connection.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state (conn_state) value of 'OTH' indicates a connection in a state of 'No SYN seen, just midstream traffic', which is consistent with typical benign traffic.",
+      "evidence_ids": [
+        "E4",
+        "E22",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The connection duration (duration) is within the typical benign range (position: within the typical benign range).",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The connection is not observed to be in a state of attack, such as connection attempts, close attempts, or midstream traffic that is not part of a typical benign connection.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The features 'conn_state' and 'history' push the detector towards the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'OTH' is explained by the Zeek documentation as midstream traffic, which is typical for benign connections.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign connection that is in a state of midstream traffic.",
+    "The connection could be a benign connection that is in a state of midstream traffic.",
+    "The connection could be a benign connection that is in a state of midstream traffic."
+  ],
+  "conflicting_evidence": [
+    "The connection state 'OTH' is consistent with typical benign traffic.",
+    "The connection state 'OTH' is consistent with typical benign traffic.",
+    "The connection state 'OTH' is consistent with typical benign traffic."
+  ],
+  "missing_context": [
+    "The connection could be a benign connection that is in a state of midstream traffic.",
+    "The connection could be a benign connection that is in a state of midstream traffic.",
+    "The connection could be a benign connection that is in a state of midstream traffic."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection is classified as benign based on the evidence.",
+    "No action is recommended at this time. The connection is classified as benign based on the evidence.",
+    "No action is recommended at this time. The connection is classified as benign based on the evidence."
+  ]
+}

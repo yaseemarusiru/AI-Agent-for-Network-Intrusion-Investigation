@@ -1,0 +1,93 @@
+{
+  "investigation_id": "rec10864-qwen2-5-1-5b-20261213-160355",
+  "case_id": 10864,
+  "record_id": 10864,
+  "model": "qwen2.5:1.5b",
+  "code_version": "f485fe613799",
+  "status": "complete",
+  "stop_reason": "tool call budget used up",
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0584,
+      "bruteforce": 0.0002,
+      "dos": 0.9218,
+      "probe": 0.0195
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The traffic record 10864 shows a single refused SYN connection (tcp, REJ, history Sr) with a high probability of being a SYN flood or a port scan. The detector is uncertain and the traffic does not match the typical benign traffic patterns. The model evidence suggests that the connection is more likely to be a SYN flood or a port scan, but the security interpretation is that it is a single refused SYN connection. The observed behaviour is consistent with a network attack mechanism, but the evidence is not sufficient to definitively classify it as an attack. The alternative explanations include a SYN flood or a port scan, but the conflicting evidence is not strong enough to rule out the possibility of a benign connection. The context is not provided, but the traffic pattern is unusual and the connection is refused, which is a common sign of an attack. The security interpretation is that the connection is a single refused SYN connection, but the model evidence suggests that it is more likely to be a SYN flood or a port scan. The human review is recommended to further investigate the traffic pattern and confirm the classification.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic record 10864 shows a single refused SYN connection (tcp, REJ, history Sr) with a high probability of being a SYN flood or a port scan.",
+      "evidence_ids": [
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34",
+        "E35",
+        "E36",
+        "E37",
+        "E38",
+        "E39",
+        "E40",
+        "E41",
+        "E42",
+        "E43",
+        "E44",
+        "E45",
+        "E46",
+        "E47"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model evidence suggests that the connection is more likely to be a SYN flood or a port scan.",
+      "evidence_ids": [
+        "E20",
+        "E21"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The security interpretation is that the connection is a single refused SYN connection.",
+      "evidence_ids": [
+        "E48",
+        "E49"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "A SYN flood or a port scan is possible, but the evidence is not strong enough to rule it out.",
+    "The traffic pattern is unusual and the connection is refused, which is a common sign of an attack."
+  ],
+  "conflicting_evidence": [
+    "The traffic pattern is unusual and the connection is refused, which is a common sign of an attack.",
+    "The model evidence suggests that the connection is more likely to be a SYN flood or a port scan, but the security interpretation is that it is a single refused SYN connection."
+  ],
+  "missing_context": [
+    "The context is not provided, but the traffic pattern is unusual and the connection is refused, which is a common sign of an attack."
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "The traffic record 10864 shows a single refused SYN connection (tcp, REJ, history Sr) with a high probability of being a SYN flood or a port scan. The detector is uncertain and the traffic does not match the typical benign traffic patterns. The model evidence suggests that the connection is more likely to be a SYN flood or a port scan, but the security interpretation is that it is a single refused SYN connection. The observed behaviour is consistent with a network attack mechanism, but the evidence is not sufficient to definitively classify it as an attack. The alternative explanations include a SYN flood or a port scan, but the conflicting evidence is not strong enough to rule out the possibility of a benign connection. The context is not provided, but the traffic pattern is unusual and the connection is refused, which is a common sign of an attack. The security interpretation is that the connection is a single refused SYN connection, but the model evidence suggests that it is more likely to be a SYN flood or a port scan. The human review is recommended to further investigate the traffic pattern and confirm the classification."
+  ]
+}

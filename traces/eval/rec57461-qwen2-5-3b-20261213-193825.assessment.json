@@ -1,0 +1,46 @@
+{
+  "investigation_id": "rec57461-qwen2-5-3b-20261213-193825",
+  "case_id": 57461,
+  "record_id": 57461,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "incomplete",
+  "stop_reason": "LLM error: HTTP Error 500: Internal Server Error",
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 1.0,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "probe": 0.0
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "none",
+  "assessment_confidence": "low",
+  "summary": "The model did not produce a valid assessment.",
+  "observed_behaviour": [],
+  "model_evidence": [],
+  "security_interpretation": [],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "no valid final answer",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "escalate to a human analyst"
+  ]
+}

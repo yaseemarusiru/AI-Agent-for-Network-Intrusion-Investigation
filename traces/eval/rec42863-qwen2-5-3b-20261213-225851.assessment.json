@@ -1,0 +1,120 @@
+{
+  "investigation_id": "rec42863-qwen2-5-3b-20261213-225851",
+  "case_id": 42863,
+  "record_id": 42863,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.3843,
+      "bruteforce": 0.0008,
+      "dos": 0.442,
+      "probe": 0.1729
+    },
+    "uncertain": true
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 42863 shows typical benign traffic patterns but has a high 'dst_port' value and negative contributions from 'dst_port' and 'is_GET_mthd', which supports the detector's DOS classification. The connection state S1 is not typical for DOS attacks, but the high frequency and repetitive nature of the HTTP requests suggest a DOS-like behavior. The connection's history being 'ShADT' also supports this conclusion.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state S1 is typical for benign traffic.",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ]
+    },
+    {
+      "claim": "The 'dst_port' value is typical for benign traffic.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The 'is_GET_mthd' value is typical for benign traffic.",
+      "evidence_ids": [
+        "E17"
+      ]
+    },
+    {
+      "claim": "The 'dst_bytes' value is typical for benign traffic.",
+      "evidence_ids": [
+        "E6"
+      ]
+    },
+    {
+      "claim": "The 'history' value is not typical for benign traffic.",
+      "evidence_ids": [
+        "E9"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'dst_port' feature pushes the model towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The 'is_GET_mthd' feature pushes the model towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection's behavior is consistent with a DOS attack.",
+      "evidence_ids": [
+        "E27",
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign HTTP flood, but the high frequency and repetitive nature of the requests suggest a DOS-like behavior.",
+    "The connection could be a benign service exhaustion attack, but the connection state S1 is not typical for DOS attacks."
+  ],
+  "conflicting_evidence": [
+    "The connection state S1 is not typical for DOS attacks, but the high frequency and repetitive nature of the HTTP requests suggest a DOS-like behavior.",
+    "The 'history' value is not typical for benign traffic, but the connection state S1 is not typical for DOS attacks."
+  ],
+  "missing_context": [
+    "The connection's history is not typical for benign traffic, but the connection state S1 is not typical for DOS attacks."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the connection's behavior and to determine if it is a benign HTTP flood or a DOS attack."
+  ]
+}

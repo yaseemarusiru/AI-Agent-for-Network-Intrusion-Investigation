@@ -1,0 +1,76 @@
+{
+  "investigation_id": "rec34-qwen2-5-1-5b-20261213-154249",
+  "case_id": 34,
+  "record_id": 34,
+  "model": "qwen2.5:1.5b",
+  "code_version": "f485fe613799",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9599,
+      "bruteforce": 0.0,
+      "dos": 0.01,
+      "probe": 0.0301
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "bruteforce",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 34 is an attack classified as a bruteforce attack. The model used features such as the destination port (443), the history (with the value '^dDaATTtTtTfFr'), and the destination bytes (233245.0) to make this prediction. The SHAP explanation shows that these features pushed the model towards the bruteforce class. The connection record 34 is part of the NetsLab-5GORAN-IDD dataset, which pairs CU Zeek flow records with DU radio telemetry across 42 experiment runs covering Benign and five attack families.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection record 34 shows a connection established and close attempt by originator seen (but no reply from responder).",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model used features such as the destination port (443), the history (with the value '^dDaATTtTtTfFr'), and the destination bytes (233245.0) to make this prediction.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record 34 is part of the NetsLab-5GORAN-IDD dataset, which pairs CU Zeek flow records with DU radio telemetry across 42 experiment runs covering Benign and five attack families.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic pattern is consistent with a benign connection, but the model used features that are more indicative of a bruteforce attack."
+  ],
+  "conflicting_evidence": [
+    "The traffic pattern is consistent with a benign connection, but the model used features that are more indicative of a bruteforce attack."
+  ],
+  "missing_context": [
+    "The traffic pattern is consistent with a benign connection, but the model used features that are more indicative of a bruteforce attack."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection record 34 is an attack classified as a bruteforce attack. The model used features such as the destination port (443), the history (with the value '^dDaATTtTtTfFr'), and the destination bytes (233245.0) to make this prediction. The SHAP explanation shows that these features pushed the model towards the bruteforce class. The connection record 34 is part of the NetsLab-5GORAN-IDD dataset, which pairs CU Zeek flow records with DU radio telemetry across 42 experiment runs covering Benign and five attack families."
+  ]
+}

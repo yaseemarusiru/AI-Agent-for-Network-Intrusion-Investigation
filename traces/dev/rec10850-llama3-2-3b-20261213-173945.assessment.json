@@ -1,0 +1,95 @@
+{
+  "investigation_id": "rec10850-llama3-2-3b-20261213-173945",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "llama3.2:3b",
+  "code_version": "6eac83cebfd9",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "Connection record 10850 is likely a benign connection based on the inspection of the traffic and the explanation of the prediction.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is RSTR.",
+      "evidence_ids": [
+        "E24"
+      ]
+    },
+    {
+      "claim": "The traffic is consistent with typical benign connections.",
+      "evidence_ids": [
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state RSTR opposes the predicted class of dos.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state RSTR is consistent with a normal connection termination.",
+      "evidence_ids": [
+        "K-ZEEK-STATE-2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection state RSTR could be a false positive.",
+    "The traffic could be a legitimate connection attempt."
+  ],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "Monitor the connection for any suspicious activity.",
+    "Verify the connection's legitimacy and ensure it is not a false positive."
+  ]
+}

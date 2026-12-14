@@ -1,0 +1,79 @@
+{
+  "investigation_id": "rec11058-qwen2-5-3b-20261213-213434",
+  "case_id": 11058,
+  "record_id": 11058,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0654,
+      "bruteforce": 0.0003,
+      "dos": 0.9278,
+      "probe": 0.0064
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection 11058 is classified as a DOS attack. The connection is a single refused SYN connection (tcp, REJ, history Sr), which is typically benign but pushed towards the DOS class by the model. The features conn_state (REJ), duration (0.000263), and dst_port (123) contribute negatively to the benign class, indicating the connection is more likely to be DOS.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection is a single refused SYN connection (tcp, REJ, history Sr).",
+      "evidence_ids": [
+        "E1",
+        "E21"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The features conn_state (REJ), duration (0.000263), and dst_port (123) contribute negatively to the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "This connection is a REJ response to a TCP SYN packet, indicating a potential SYN flood attack or port scan.",
+      "evidence_ids": [
+        "E21",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a larger attack pattern, but the current evidence is not sufficient to confirm this.",
+    "The dst_port (123) could be a legitimate service, but the REJ response is unusual and may indicate an attack."
+  ],
+  "conflicting_evidence": [
+    "The connection is a single refused SYN connection, which is typically benign but pushed towards the DOS class by the model.",
+    "The features conn_state (REJ), duration (0.000263), and dst_port (123) contribute negatively to the benign class."
+  ],
+  "missing_context": [
+    "The exact service on the dst_port (123) is not known, which could affect the interpretation of the connection state (REJ)."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Implement SYN flood protection and monitor for unusual traffic patterns on the dst_port (123).",
+    "Review the dst_port (123) service to ensure it is not being used for an attack."
+  ]
+}

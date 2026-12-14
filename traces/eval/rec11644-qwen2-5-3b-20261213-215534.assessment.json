@@ -1,0 +1,94 @@
+{
+  "investigation_id": "rec11644-qwen2-5-3b-20261213-215534",
+  "case_id": 11644,
+  "record_id": 11644,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0053,
+      "bruteforce": 0.0,
+      "dos": 0.9942,
+      "probe": 0.0005
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 11644 is classified as a DOS attack with a prediction score of 0.9942, which is significantly higher than the threshold of 0.5. The detector is certain about this classification. The traffic analysis shows that the connection has some unusual features compared to typical benign traffic, including the number of source packets (src_pkts) and source IP bytes (src_ip_bytes) being above the typical benign range. The SHAP explanation indicates that these features, particularly the number of source packets and source IP bytes, are contributing to the model's decision to classify this connection as a DOS attack. The connection's behavior, especially in terms of the number of packets and bytes, is more consistent with a DOS attack than with benign traffic. The security interpretation relates the connection's behavior to a Network Denial of Service (DoS) attack, where the bandwidth capacity of the network connection is exhausted due to the volume of malicious traffic directed at the resource. The connection's destination port (dst_port) is 22, which is within the typical range for benign connections, and the connection state (conn_state) is ",
+  "observed_behaviour": [
+    {
+      "claim": "The number of source packets (src_pkts) is 128.0, which is above the typical range.",
+      "evidence_ids": [
+        "E10"
+      ]
+    },
+    {
+      "claim": "The number of source IP bytes (src_ip_bytes) is 84584.0, which is above the typical range.",
+      "evidence_ids": [
+        "E11"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The number of source packets (src_pkts) is 128.0, which is above the typical range. This pushes the detector towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E24",
+        "E25"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The number of source IP bytes (src_ip_bytes) is 84584.0, which is above the typical range. This pushes the detector towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E24",
+        "E25"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection's behavior is more consistent with a Network Denial of Service (DoS) attack, where the bandwidth capacity of the network connection is exhausted due to the volume of malicious traffic directed at the resource.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign case with unusual traffic patterns, but the model's prediction is very high.",
+    "The detector might be uncertain or the traffic evidence might contradict the prediction."
+  ],
+  "conflicting_evidence": [
+    "The destination port (dst_port) is 22, which is within the typical range for benign connections.",
+    "The connection state (conn_state) is ",
+    "o",
+    "missing_context_explanation"
+  ],
+  "missing_context": [
+    "The traffic evidence does not provide enough context to definitively rule out benign behavior.",
+    "The detector's prediction score is very high, but the traffic analysis shows some unusual features."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the attack or rule out benign behavior."
+  ]
+}

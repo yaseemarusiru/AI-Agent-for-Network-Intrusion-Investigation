@@ -1,0 +1,100 @@
+{
+  "investigation_id": "rec10850-qwen2-5-3b-20261213-190846",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 10850 is classified as a DOS attack due to the feature 'dst_port' with a value of 8080 and the feature 'conn_state' with a value of 'RSTR'. The feature 'http_trans_depth' with a value of 1 is also above the typical benign range, further supporting the DOS classification.",
+  "observed_behaviour": [
+    {
+      "claim": "The feature 'dst_port' with a value of 8080 is significantly above the typical benign range.",
+      "evidence_ids": [
+        "E14"
+      ]
+    },
+    {
+      "claim": "The feature 'conn_state' with a value of 'RSTR' is above the typical benign range.",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The feature 'http_trans_depth' with a value of 1 is above the typical benign range.",
+      "evidence_ids": [
+        "E15"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' with a value of 8080 pushes the detector towards the 'dos' class.",
+      "evidence_ids": [
+        "E20"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'conn_state' with a value of 'RSTR' pushes the detector towards the 'dos' class.",
+      "evidence_ids": [
+        "E20"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'http_trans_depth' with a value of 1 pushes the detector towards the 'dos' class.",
+      "evidence_ids": [
+        "E20"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'RSTR' is a benign state in most cases, but in the context of a DOS attack, it could be part of a larger pattern of malicious activity.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a legitimate network operation or a benign service.",
+    "The detector's classification might be influenced by a single feature, which could be an anomaly in a benign context."
+  ],
+  "conflicting_evidence": [
+    "The detector's classification as a DOS attack is based on a single feature, which could be an anomaly in a benign context.",
+    "The benign comparison results show that the features are within typical benign ranges."
+  ],
+  "missing_context": [
+    "The knowledge retrieved from the MITRE ATT&CK and Zeek documentation does not directly contradict the detector's classification, but it does provide context. The connection state 'RSTR' is a benign state in most cases, but in the context of a DOS attack, it could be part of a larger pattern of malicious activity."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection and to ensure the network is not under attack."
+  ]
+}

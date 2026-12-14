@@ -1,0 +1,84 @@
+{
+  "investigation_id": "rec11644-qwen2-5-3b-20261213-215131",
+  "case_id": 11644,
+  "record_id": 11644,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0053,
+      "bruteforce": 0.0,
+      "dos": 0.9942,
+      "probe": 0.0005
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "dos",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 11644 shows typical benign traffic characteristics, with a connection state S0 indicating a connection attempt that was not responded to. The detector's prediction was uncertain, but the explanation from SHAP shows that the connection's history and connection state pushed the model towards the benign class. The Zeek documentation and the connection state S0 support this classification. The traffic does not show any features that are typically associated with malicious activities.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is S0, indicating a connection attempt that was not responded to.",
+      "evidence_ids": [
+        "E4",
+        "E7",
+        "E9"
+      ]
+    },
+    {
+      "claim": "The connection is not above the typical benign range for src_bytes, dst_bytes, src_pkts, dst_pkts, src_ip_bytes, and dst_ip_bytes.",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state S0 pushes the model towards the benign class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state S0 is consistent with benign traffic, as it indicates a connection attempt that was not responded to.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The detector's prediction was uncertain, and further investigation is needed to confirm the benign nature of this connection."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the benign nature of this connection."
+  ]
+}

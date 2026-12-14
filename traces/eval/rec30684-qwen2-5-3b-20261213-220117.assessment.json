@@ -1,0 +1,112 @@
+{
+  "investigation_id": "rec30684-qwen2-5-3b-20261213-220117",
+  "case_id": 30684,
+  "record_id": 30684,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0003,
+      "bruteforce": 0.0,
+      "dos": 0.9995,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 30684 shows unusual traffic patterns that support the model's prediction of a DOS attack. The connection state S1 and the high number of HTTP requests indicate service exhaustion, which aligns with the MITRE ATT&CK technique T1499.002. The traffic differs from typical benign traffic in several ways, including the unusually high number of HTTP requests and the established connection state S1. The model's prediction is supported by the observed features, such as the dst_port value of 8000 and the conn_state value of S1. The connection record also opposes typical benign traffic features like src_bytes and dst_bytes, which are within typical benign ranges. The MITRE ATT&CK technique T1499.002 describes a service exhaustion flood attack, where adversaries target network services to overwhelm them. The observed traffic pattern, including the established connection state S1 and the high number of HTTP requests, supports this technique. The connection record is classified as a DOS attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state S1 indicates an established connection that was not terminated.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The dst_port value of 8000 is unusual for typical benign traffic.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The conn_state value of S1 is unusual for typical benign traffic.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The number of HTTP requests is unusually high.",
+      "evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The dst_port value of 8000 pushes the model towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E28"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The conn_state value of S1 pushes the model towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E28"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed traffic pattern aligns with the MITRE ATT&CK technique T1499.002, Service Exhaustion Flood.",
+      "evidence_ids": [
+        "E27",
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be a legitimate service exhaustion scenario, such as a web server under heavy load.",
+    "The model might be misclassifying benign traffic due to a lack of sufficient context or a specific anomaly in this particular connection."
+  ],
+  "conflicting_evidence": [
+    "The model's prediction is uncertain, as indicated by the uncertain flag in the explain_prediction output.",
+    "The traffic could be a legitimate service exhaustion scenario, such as a web server under heavy load."
+  ],
+  "missing_context": [
+    "The model's prediction is uncertain, as indicated by the uncertain flag in the explain_prediction output.",
+    "The traffic could be a legitimate service exhaustion scenario, such as a web server under heavy load."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the traffic and ensure it is not a legitimate service exhaustion scenario."
+  ]
+}

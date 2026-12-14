@@ -1,0 +1,92 @@
+{
+  "investigation_id": "rec29-qwen2-5-3b-20261213-151039",
+  "case_id": 29,
+  "record_id": 29,
+  "model": "qwen2.5:3b",
+  "code_version": "ec9b635c4917",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9995,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "probe": 0.0004
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 29 is classified as benign with high confidence. The connection state (conn_state) is 'SF', indicating a normal establishment and termination. The traffic shows typical benign features such as a TCP connection to port 443, which is common for HTTPS traffic. The intrusion detection system's predictions are not uncertain and are based on a combination of features like the duration, which is above the typical benign range, and the dst_bytes, which is above the typical benign range. There are no significant contributions from features that would push the connection towards a non-benign class. The connection state (conn_state) is 'SF', which aligns with typical benign traffic behavior. The connection shows no signs of being part of an attack mechanism.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state (conn_state) is 'SF', indicating a normal establishment and termination.",
+      "evidence_ids": [
+        "E4",
+        "E7",
+        "E23"
+      ]
+    },
+    {
+      "claim": "The traffic shows typical benign features such as a TCP connection to port 443, which is common for HTTPS traffic.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E5",
+        "E6",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state (conn_state) is 'SF', which supports the benign class.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state (conn_state) is 'SF', which aligns with typical benign traffic behavior.",
+      "evidence_ids": [
+        "E33",
+        "E34"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection record 29 is classified as benign with high confidence."
+  ]
+}

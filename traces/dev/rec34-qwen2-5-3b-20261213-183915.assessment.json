@@ -1,0 +1,100 @@
+{
+  "investigation_id": "rec34-qwen2-5-3b-20261213-183915",
+  "case_id": 34,
+  "record_id": 34,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9599,
+      "bruteforce": 0.0,
+      "dos": 0.01,
+      "probe": 0.0301
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 34 shows typical benign traffic with a dst_port of 443 and a connection state of 'SF'. The detector predicted it to be benign with a score of 0.9599, and SHAP explanations confirmed this. The connection is associated with password guessing (T1110.001) and does not align with Network Denial of Service (T1498). The traffic is typical for HTTP/HTTPS services and does not show any signs of unusual behavior. The connection state 'SF' is also typical for such services. The connection record does not show any signs of password guessing or other attack mechanisms.",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_port is 443, which is typical for HTTP/HTTPS services.",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection state is 'SF', which is typical for HTTP/HTTPS services.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'dst_port' is above the typical benign range, which supports the benign class.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'history' is typical for benign connections, which supports the benign class.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E9"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'conn_state' is 'SF', which supports the benign class.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E7"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record 34 is associated with password guessing (T1110.001) and does not show any signs of password guessing or other attack mechanisms.",
+      "evidence_ids": [
+        "E1",
+        "E27"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The connection record does not show any signs of password guessing or other attack mechanisms."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No further action is recommended."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "investigation_id": "rec38306-qwen2-5-3b-20261213-195119",
+  "case_id": 38306,
+  "record_id": 38306,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 38306 shows typical benign behavior with a connection state of SF, which is common in benign traffic. However, the detector is uncertain, and the connection state SF could be indicative of an attack. More investigation is needed to confirm if this is indeed an attack.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is SF, which is typical for benign traffic.",
+      "evidence_ids": [
+        "E7"
+      ]
+    },
+    {
+      "claim": "The dst_port is 53, which is the common port for DNS services.",
+      "evidence_ids": [
+        "E3"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state SF contributes positively to the prediction, indicating it aligns with benign patterns.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state SF could be indicative of an attack, as it is not uncommon for benign traffic but could be used by adversaries to discover services running on remote hosts.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection state SF could be a benign anomaly that requires further investigation.",
+    "The detector's uncertainty could be due to a lack of data or complexity in the traffic pattern."
+  ],
+  "conflicting_evidence": [
+    "The connection state SF is common in benign traffic.",
+    "The detector's uncertainty suggests that more data is needed to confirm the attack."
+  ],
+  "missing_context": [
+    "More knowledge about the connection state SF in both benign and attack scenarios is needed to make a definitive decision."
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Continue monitoring the connection record 38306 and gather more data to confirm if it is an attack."
+  ]
+}

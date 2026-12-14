@@ -1,0 +1,102 @@
+{
+  "investigation_id": "rec37574-qwen2-5-0-5b-20261213-161134",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "qwen2.5:0.5b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "medium",
+  "assessment_confidence": "high",
+  "summary": "The connection record 37574 is benign. It has a share of benign connections with the value 'udp' of 26.85%. The Random Forest intrusion detector predicted the connection record as benign with a score of 0.9978. The model used each input, not the real-world cause.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection record 37574 is benign.",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection record 37574 is benign.",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection record 37574 is benign.",
+      "evidence_ids": [
+        "E2"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection record 37574 is benign.",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The connection record 37574 is benign.",
+      "evidence_ids": [
+        "E2"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record 37574 is benign.",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection record 37574 is benign.",
+      "evidence_ids": [
+        "E2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record 37574 is benign.",
+    "The connection record 37574 is benign."
+  ],
+  "conflicting_evidence": [
+    "The connection record 37574 is benign.",
+    "The connection record 37574 is benign."
+  ],
+  "missing_context": [
+    "The connection record 37574 is benign.",
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "The connection record 37574 is benign. It has a share of benign connections with the value 'udp' of 26.85%. The Random Forest intrusion detector predicted the connection record as benign with a score of 0.9978. The model used each input, not the real-world cause."
+  ]
+}

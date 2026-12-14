@@ -1,0 +1,59 @@
+{
+  "investigation_id": "rec8949-qwen2-5-3b-20261213-105630",
+  "record_id": 8949,
+  "model": "qwen2.5:3b",
+  "status": "complete",
+  "stop_reason": null,
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "confidence": "high",
+  "summary": "Connection record 8949 is classified as benign based on the following evidence and analysis: E1, E26, E32, E33, E35, E39. The detector's prediction and the SHAP analysis both support the benign classification, and there is no contradictory evidence.",
+  "findings": [
+    {
+      "claim": "The dst_port is 781, which is consistent with known benign patterns (E26, E32, E33).",
+      "evidence_ids": [
+        "E26",
+        "E32",
+        "E33"
+      ]
+    },
+    {
+      "claim": "The connection duration is 1e-06 seconds, which is within the typical range for benign traffic (E27, E35).",
+      "evidence_ids": [
+        "E27",
+        "E35"
+      ]
+    },
+    {
+      "claim": "The conn_state is S0, which is consistent with benign traffic patterns (E26, E33).",
+      "evidence_ids": [
+        "E26",
+        "E33"
+      ]
+    },
+    {
+      "claim": "The src_bytes is 0, which is within the typical range for benign traffic (E27, E35).",
+      "evidence_ids": [
+        "E27",
+        "E35"
+      ]
+    },
+    {
+      "claim": "The history is S, which is consistent with benign traffic patterns (E26, E33).",
+      "evidence_ids": [
+        "E26",
+        "E33"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be part of a SYN flood or port scan, but the detector separates them mainly by destination port, and the connection is consistent with benign patterns (E26, E32, E33)."
+  ],
+  "limitations": [
+    "The connection is a single connection, and a low detector score or a prediction that conflicts with the traffic pattern should be treated as uncertain rather than trusted (E26, E34)."
+  ],
+  "recommended_response": [
+    "No action is recommended as the connection is classified as benign based on the available evidence."
+  ]
+}

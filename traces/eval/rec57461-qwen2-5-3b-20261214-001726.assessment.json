@@ -1,0 +1,80 @@
+{
+  "investigation_id": "rec57461-qwen2-5-3b-20261214-001726",
+  "case_id": 57461,
+  "record_id": 57461,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 1.0,
+      "bruteforce": 0.0,
+      "dos": 0.0,
+      "probe": 0.0
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 57461 is classified as benign. The traffic shows typical benign behavior with no significant deviations. The detector's prediction is supported by the feature contributions towards the benign class, such as 'dst_bytes', 'dst_ip_bytes', and 'conn_state'. The connection state 'SF' (S1: Connection established, not terminated; SF: Normal establishment and termination) is consistent with the traffic observed. The traffic does not show any signs of attack mechanisms, such as connection attempts, rejections, or midstream traffic, which are typical for attacks. The connection state 'SF' is consistent with the traffic observed, and there is no significant deviation from typical benign traffic. The traffic does not show any signs of attack mechanisms, such as connection attempts, rejections, or midstream traffic, which are typical for attacks. The connection state 'SF' is consistent with the traffic observed, and there is no significant deviation from typical benign traffic.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic shows typical benign behavior with no significant deviations.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature contributions towards the benign class are significant.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' is consistent with the traffic observed and does not show any signs of attack mechanisms.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection record could still be benign, but further investigation is needed to confirm this."
+  ],
+  "conflicting_evidence": [
+    "The connection record shows typical benign behavior with no significant deviations."
+  ],
+  "missing_context": [
+    "The connection record does not show any signs of attack mechanisms, such as connection attempts, rejections, or midstream traffic."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "No action is recommended at this time. The connection record is classified as benign based on the evidence collected."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "investigation_id": "rec37574-qwen2-5-3b-20261213-175835",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "qwen2.5:3b",
+  "code_version": "8f46b99ac018",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 37574 is classified as benign based on the evidence provided. The connection state 'SF' and the service 'dns' are typical for benign DNS queries. The detector's prediction and the SHAP explanations both support this classification. The connection shows no signs of malicious activity such as service exhaustion or SYN flood attacks. The connection is within typical benign ranges for features like duration, bytes, and state.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'SF', which is typical for a normal DNS query.",
+      "evidence_ids": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "claim": "The service is 'dns', which is a common and benign service.",
+      "evidence_ids": [
+        "E3"
+      ]
+    },
+    {
+      "claim": "The connection duration is within the typical benign range (0.016411 seconds).",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The number of bytes transferred is within the typical benign range (116.0 src_bytes and 980.0 dst_bytes).",
+      "evidence_ids": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "claim": "The connection is within the typical benign range for the number of packets (2.0 src_pkts and 2.0 dst_pkts).",
+      "evidence_ids": [
+        "E10",
+        "E12"
+      ]
+    },
+    {
+      "claim": "The IP protocol is 'udp', which is common for DNS queries.",
+      "evidence_ids": [
+        "E14"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state 'SF' supports the benign classification.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The service 'dns' supports the benign classification.",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'SF' and service 'dns' are consistent with benign DNS queries.",
+      "evidence_ids": [
+        "E29",
+        "E30",
+        "E22"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "No further action is recommended as the connection is classified as benign based on the evidence provided."
+  ]
+}

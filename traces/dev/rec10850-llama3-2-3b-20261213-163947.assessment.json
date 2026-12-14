@@ -1,0 +1,96 @@
+{
+  "investigation_id": "rec10850-llama3-2-3b-20261213-163947",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "llama3.2:3b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "Connection record 10850 is likely a benign connection based on the inspection of the traffic and the explanation of the prediction.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic shows a TCP protocol and an HTTP service, which are typical of benign connections.",
+      "evidence_ids": [
+        "E2",
+        "E4",
+        "E6",
+        "E8",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ]
+    },
+    {
+      "claim": "The duration of the connection is short, which is also typical of benign connections.",
+      "evidence_ids": [
+        "E5"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state (RSTR) and the is_GET_mthd feature both support the predicted class of Dos.",
+      "evidence_ids": [
+        "E21",
+        "E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The HTTP transaction depth and the is_GET_mthd feature oppose the predicted class of Dos.",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "This behaviour does not match any known attack mechanism.",
+      "evidence_ids": [
+        "K-123"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Monitor the connection for any suspicious activity.",
+    "Log the connection for further analysis."
+  ]
+}

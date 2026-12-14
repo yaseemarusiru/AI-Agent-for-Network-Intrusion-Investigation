@@ -1,0 +1,92 @@
+{
+  "investigation_id": "rec30684-qwen2-5-3b-20261213-220705",
+  "case_id": 30684,
+  "record_id": 30684,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0003,
+      "bruteforce": 0.0,
+      "dos": 0.9995,
+      "probe": 0.0002
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 30684 is classified as a DOS attack. The destination port (8000) and connection state (S1) are contributing factors towards this classification. The retrieved knowledge about typical DOS attack patterns further supports this conclusion.",
+  "observed_behaviour": [
+    {
+      "claim": "The destination port (8000) is not typical for benign traffic, as it is a high port number often associated with services that are not commonly open to the internet.",
+      "evidence_ids": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ]
+    },
+    {
+      "claim": "The connection state (S1) is not typical for benign traffic, as it indicates a new connection being established.",
+      "evidence_ids": [
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature contributions from the explain_prediction indicate that the destination port (8000) and connection state (S1) are contributing factors towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The feature contributions from the explain_prediction indicate that the destination port (8000) and connection state (S1) are contributing factors towards the DOS class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection record 30684 is likely an attack, specifically a DOS attack. The feature contributions and the knowledge about typical DOS attack patterns support this conclusion.",
+      "evidence_ids": [
+        "E24",
+        "E25"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The traffic does not provide enough information to definitively rule out other attack mechanisms, such as a simple HTTP flood attack. Further investigation is recommended."
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the attack and to identify the source of the attack."
+  ]
+}

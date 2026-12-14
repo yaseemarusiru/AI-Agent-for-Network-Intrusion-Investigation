@@ -1,0 +1,99 @@
+{
+  "investigation_id": "rec10850-qwen2-5-1-5b-20261213-155405",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "qwen2.5:1.5b",
+  "code_version": "f485fe613799",
+  "status": "complete",
+  "stop_reason": "tool call budget used up",
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "insufficient_evidence",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "high",
+  "assessment_confidence": "medium",
+  "summary": "The connection record 10850 shows a combination of benign and potentially malicious traffic patterns. The traffic is within the typical range for benign connections, but also exhibits some characteristics that could be indicative of a DOS attack. The model predicted the class as 'dos', but the uncertainty threshold is not met. The features that pushed the model towards the 'dos' class include 'conn_state' with value 'RSTR' and 'dst_bytes' with value 0.0. The traffic is also within the typical range for benign connections, but the model's prediction is uncertain. The observed behaviour is consistent with a DOS attack, as it involves a high number of packets and a high duration, which are typical characteristics of DOS attacks. The model evidence supports the 'dos' class, but the uncertainty threshold is not met, leading to an insufficient evidence conclusion.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection record 10850 shows a combination of benign and potentially malicious traffic patterns.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The model predicted the class as 'dos', but the uncertainty threshold is not met.",
+      "evidence_ids": [
+        "E20"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed behaviour is consistent with a DOS attack, as it involves a high number of packets and a high duration, which are typical characteristics of DOS attacks.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic is within the typical range for benign connections, but the model's prediction is uncertain.",
+    "The observed behaviour is consistent with a DOS attack, as it involves a high number of packets and a high duration, which are typical characteristics of DOS attacks."
+  ],
+  "conflicting_evidence": [
+    "The traffic is within the typical range for benign connections, but the model's prediction is uncertain.",
+    "The observed behaviour is consistent with a DOS attack, as it involves a high number of packets and a high duration, which are typical characteristics of DOS attacks."
+  ],
+  "missing_context": [
+    "The traffic is within the typical range for benign connections, but the model's prediction is uncertain.",
+    "The observed behaviour is consistent with a DOS attack, as it involves a high number of packets and a high duration, which are typical characteristics of DOS attacks."
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "The connection record 10850 is an attack. The traffic is consistent with a DOS attack, as it involves a high number of packets and a high duration, which are typical characteristics of DOS attacks. The model predicted the class as 'dos', but the uncertainty threshold is not met. The features that pushed the model towards the 'dos' class include 'conn_state' with value 'RSTR' and 'dst_bytes' with value 0.0. The observed behaviour is consistent with a DOS attack, as it involves a high number of packets and a high duration, which are typical characteristics of DOS attacks. The model evidence supports the 'dos' class, but the uncertainty threshold is not met, leading to an insufficient evidence conclusion."
+  ]
+}

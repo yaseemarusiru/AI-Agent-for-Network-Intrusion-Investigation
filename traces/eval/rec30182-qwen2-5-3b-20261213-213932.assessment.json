@@ -1,0 +1,74 @@
+{
+  "investigation_id": "rec30182-qwen2-5-3b-20261213-213932",
+  "case_id": 30182,
+  "record_id": 30182,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.02,
+      "bruteforce": 0.0006,
+      "dos": 0.9701,
+      "probe": 0.0094
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 30182 shows a connection state of RSTRH, indicating a connection was established but terminated by the responder with a RST. The service field is '-', suggesting a generic attack. The connection state and service field are inconsistent with typical benign traffic, as seen in E1 and E2. The detector predicted this as a DOS attack with a score of 0.9701, and SHAP explanations show that the connection state and service field contributed negatively towards the benign classification. The connection state RSTRH is associated with MITRE ATT&CK technique T1499, which involves Endpoint Denial of Service. The connection record is identified as a DOS attack based on the observed behavior and security interpretation.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is RSTRH, which is inconsistent with typical benign traffic (E1).",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "claim": "The service field is '-', which is inconsistent with typical benign traffic (E2).",
+      "evidence_ids": [
+        "E2"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state and service field contributed negatively towards the benign classification (E20).",
+      "evidence_ids": [
+        "E20"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state RSTRH is associated with MITRE ATT&CK technique T1499, which involves Endpoint Denial of Service (K-T1499-1, K-T1499-2).",
+      "evidence_ids": [
+        "K-T1499-1",
+        "K-T1499-2"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The exact nature of the service field '-' is not fully explained by the knowledge base (K-T1499-1, K-T1499-2)."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the service field '-' and to ensure the connection state RSTRH is not a false positive."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "investigation_id": "rec7849-qwen2-5-3b-20261213-210511",
+  "case_id": 7849,
+  "record_id": 7849,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "bruteforce"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "bruteforce",
+    "scores": {
+      "benign": 0.0016,
+      "bruteforce": 0.9982,
+      "dos": 0.0,
+      "probe": 0.0001
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "bruteforce",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 7849 is classified as a Bruteforce attack with a prediction score of 0.9982. The traffic pattern is somewhat atypical, with features like dst_port (21) and history (ShAdtDTaFf) contributing to the prediction being away from the benign class. The record also has a low share of benign connections for the feature conn_state (SF), which is within the typical range but still points towards the prediction. The knowledge search for the service ShAdtDTaFf did not provide additional relevant information. The connection record 7849 is classified as a Bruteforce attack based on the traffic pattern and prediction scores. More investigation is recommended to confirm the classification.",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_port (21) is 21, which is a typical port for FTP (File Transfer Protocol). However, the share of benign connections for this feature is 0.0, which is low.",
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "claim": "The history feature is 'ShAdtDTaFf', which is a unique value not commonly found in benign traffic. The share of benign connections for this feature is 0.0.",
+      "evidence_ids": [
+        "E2",
+        "E9"
+      ]
+    },
+    {
+      "claim": "The conn_state feature is 'SF', which is a typical state for FTP connections. However, the share of benign connections for this feature is 0.5352, which is within the typical range but still points towards the prediction.",
+      "evidence_ids": [
+        "E2",
+        "E7"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature dst_port (21) supports the prediction of the connection being a Bruteforce attack.",
+      "evidence_ids": [
+        "E20",
+        "E2",
+        "E3",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The service ShAdtDTaFf is a known service used in Service Exhaustion Flood attacks, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it.",
+      "evidence_ids": [
+        "E25",
+        "K-T1499-2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a false positive due to the low share of benign connections for the feature conn_state (SF).",
+    "The traffic pattern could be influenced by a legitimate service that is not FTP, leading to the low share of benign connections for the feature dst_port (21)."
+  ],
+  "conflicting_evidence": [
+    "The share of benign connections for the feature conn_state (SF) is 0.5352, which is within the typical range but still points towards the prediction.",
+    "The traffic pattern is not definitively malicious, and more investigation is recommended to confirm the classification."
+  ],
+  "missing_context": [
+    "The knowledge search for the service ShAdtDTaFf did not provide additional relevant information.",
+    "The traffic pattern is not definitively malicious, and more investigation is recommended to confirm the classification."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the classification.",
+    "Consider additional traffic analysis or logs to verify the connection's behavior."
+  ]
+}

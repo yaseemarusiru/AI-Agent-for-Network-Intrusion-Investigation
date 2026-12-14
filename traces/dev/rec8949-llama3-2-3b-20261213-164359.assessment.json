@@ -1,0 +1,87 @@
+{
+  "investigation_id": "rec8949-llama3-2-3b-20261213-164359",
+  "case_id": 8949,
+  "record_id": 8949,
+  "model": "llama3.2:3b",
+  "code_version": "f485fe613799",
+  "status": "incomplete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.7998,
+      "bruteforce": 0.0137,
+      "dos": 0.0348,
+      "probe": 0.1517
+    },
+    "uncertain": false
+  },
+  "decision": "insufficient_evidence",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 8949 is likely a benign connection based on the traffic patterns and model predictions.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection was a TCP connection.",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection was a connection to a destination IP that is commonly used for benign traffic.",
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "claim": "The connection duration was very short (1e-06).",
+      "evidence_ids": [
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The destination port (781) contributed 0.1057 to the prediction.",
+      "evidence_ids": [
+        "E21"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The connection state (S0) contributed -0.0703 to the prediction.",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "This behaviour is consistent with a benign connection.",
+      "evidence_ids": [
+        "K-123"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "required tools not completed: ['retrieve_knowledge']"
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Monitor the connection for any suspicious activity.",
+    "Verify the connection's legitimacy and ensure it is not a false positive."
+  ]
+}

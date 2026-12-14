@@ -1,0 +1,85 @@
+{
+  "investigation_id": "rec8965-qwen2-5-3b-20261214-082216",
+  "case_id": 8965,
+  "record_id": 8965,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.4412,
+      "bruteforce": 0.0018,
+      "dos": 0.0163,
+      "probe": 0.5406
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "probe",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 8965 shows a connection state S0, indicating a connection attempt with no reply. This behavior is consistent with a probe attack, as described in the Zeek documentation. The Random Forest intrusion detector predicted this connection as a probe with a score of 0.5406, which is higher than the uncertain threshold of 0.5. The SHAP explanations provided further support this classification, showing that the connection's features are more aligned with the probe class than the benign class. The Zeek documentation explains that S0 represents a connection attempt where the responder does not reply, which is consistent with the behavior of a probe attack. The connection also shows typical benign traffic features such as UDP protocol, no service, and within typical benign ranges for src_bytes, dst_bytes, and src_pkts. However, the connection state S0 and the low history value (D) push the model towards the probe class. The Zeek documentation also describes S0 as a connection attempt seen, with no reply, which is consistent with the observed behavior. The connection also shows typical benign traffic features such as UDP protocol, no service, and within typical benign ranges for src_bytes, dst_bytes, and src_pkts. The connection state S0 and the low history value (D) push the model towards the probe class. The Zeek documentation explains that S0 represents a connection attempt seen, with no reply, which is consistent with the observed behavior.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is S0, indicating a connection attempt with no reply.",
+      "evidence_ids": [
+        "E1",
+        "E27"
+      ]
+    },
+    {
+      "claim": "The connection shows typical benign traffic features such as UDP protocol, no service, and within typical benign ranges for src_bytes, dst_bytes, and src_pkts.",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state S0 and the low history value (D) push the model towards the probe class.",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state S0 and the low history value (D) push the model towards the probe class, which is consistent with the Zeek documentation that describes S0 as a connection attempt seen, with no reply.",
+      "evidence_ids": [
+        "E27",
+        "E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The connection shows typical benign traffic features such as UDP protocol, no service, and within typical benign ranges for src_bytes, dst_bytes, and src_pkts. However, the connection state S0 and the low history value (D) push the model towards the probe class. The Zeek documentation explains that S0 represents a connection attempt seen, with no reply, which is consistent with the observed behavior."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection record 8965 should be further investigated as a potential probe attack."
+  ]
+}

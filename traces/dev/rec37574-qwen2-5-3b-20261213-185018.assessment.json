@@ -1,0 +1,75 @@
+{
+  "investigation_id": "rec37574-qwen2-5-3b-20261213-185018",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 37574 is classified as benign with a confidence score of 0.9978. The conn_state feature has a significant positive contribution (0.0544) towards the benign prediction. The traffic shows typical DNS query behavior, with a conn_state value of SF, which is consistent with the expected behavior of DNS requests and responses. The Zeek documentation confirms that SF indicates a normal establishment and termination of a connection, which is typical for DNS queries. The model evidence supports the benign classification, as the conn_state feature is the only feature with a significant positive contribution. The security interpretation is that this connection is a normal DNS query, which is a benign traffic pattern. There is no evidence of attack behavior.",
+  "observed_behaviour": [
+    {
+      "claim": "The conn_state feature has a value of SF, which is typical for DNS queries.",
+      "evidence_ids": [
+        "E1",
+        "E21"
+      ]
+    },
+    {
+      "claim": "The traffic shows typical DNS query behavior, with a conn_state value of SF.",
+      "evidence_ids": [
+        "E1",
+        "E21"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The conn_state feature has a significant positive contribution (0.0544) towards the benign prediction.",
+      "evidence_ids": [
+        "E20",
+        "E21"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The conn_state value of SF indicates a normal DNS query.",
+      "evidence_ids": [
+        "E24",
+        "E25",
+        "E20",
+        "E21"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": []
+}

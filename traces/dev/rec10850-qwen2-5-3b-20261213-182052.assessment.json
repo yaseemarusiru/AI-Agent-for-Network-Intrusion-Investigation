@@ -1,0 +1,104 @@
+{
+  "investigation_id": "rec10850-qwen2-5-3b-20261213-182052",
+  "case_id": 10850,
+  "record_id": 10850,
+  "model": "qwen2.5:3b",
+  "code_version": "8f46b99ac018",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0087,
+      "bruteforce": 0.0,
+      "dos": 0.9859,
+      "probe": 0.0054
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "Connection record 10850 shows typical DOS attack behavior with a Responder sent a RST connection state and HTTP service traffic. The model evidence supports the DOS prediction with features like dst_port and http_trans_depth contributing to the prediction. The security interpretation indicates this is a service exhaustion attack targeting HTTP services.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is RSTR, which is inconsistent with typical benign traffic (E20).",
+      "evidence_ids": [
+        "E20"
+      ]
+    },
+    {
+      "claim": "The service is http, which is common for DOS attacks (E26).",
+      "evidence_ids": [
+        "E26"
+      ]
+    },
+    {
+      "claim": "The dst_port is 8080, which is outside typical benign ranges (E15).",
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "claim": "The http_trans_depth is 1, which is above typical benign ranges (E15).",
+      "evidence_ids": [
+        "E15"
+      ]
+    },
+    {
+      "claim": "The is_GET_mthd is 1, which is above typical benign ranges (E17).",
+      "evidence_ids": [
+        "E17"
+      ]
+    },
+    {
+      "claim": "The is_file_transfered is 0, which is within typical benign ranges (E19).",
+      "evidence_ids": [
+        "E19"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature dst_port contributes to the prediction (E24).",
+      "evidence_ids": [
+        "E24"
+      ],
+      "effect": "opposes"
+    },
+    {
+      "claim": "The feature http_trans_depth contributes to the prediction (E23).",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state RSTR and service http are consistent with a service exhaustion attack (E26).",
+      "evidence_ids": [
+        "E26"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The exact nature of the RSTR connection state and the specific service exhaustion attack mechanism are not fully explained by the available evidence. Further investigation may be needed to confirm this as a DOS attack."
+  ],
+  "human_review": true,
+  "recommended_response": [
+    "Further investigation is recommended to confirm this as a DOS attack."
+  ]
+}

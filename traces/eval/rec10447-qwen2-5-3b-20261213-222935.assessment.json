@@ -1,0 +1,68 @@
+{
+  "investigation_id": "rec10447-qwen2-5-3b-20261213-222935",
+  "case_id": 10447,
+  "record_id": 10447,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.1326,
+      "bruteforce": 0.0032,
+      "dos": 0.04,
+      "probe": 0.8242
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "probe",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The connection record 10447 shows typical benign traffic features such as the protocol, service, and duration. The connection state is 'REJ', indicating a reset by the responder, which supports the benign classification. The detector's prediction was not uncertain, and the traffic evidence does not contradict the prediction. The connection has typical benign features such as the protocol, service, and duration. The SHAP explanations for both benign and bruteforce classes do not suggest any significant deviations from benign behavior. The connection state feature has a negative contribution, suggesting it deviates from benign behavior. The connection state 'REJ' aligns with the SHAP explanation, further supporting the benign classification.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is 'REJ', which is a reset by the responder.",
+      "evidence_ids": [
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state feature has a negative contribution, suggesting it deviates from benign behavior.",
+      "evidence_ids": [
+        "E20",
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state 'REJ' aligns with the SHAP explanation, further supporting the benign classification.",
+      "evidence_ids": [
+        "K-ZEEK-STATE-2:E28"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [
+    "The detector's prediction was not uncertain, and the traffic evidence does not contradict the prediction. The connection has typical benign features such as the protocol, service, and duration. The SHAP explanations for both benign and bruteforce classes do not suggest any significant deviations from benign behavior. The connection state feature has a negative contribution, suggesting it deviates from benign behavior. The connection state 'REJ' aligns with the SHAP explanation, further supporting the benign classification."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "The connection record 10447 is classified as benign. No further action is recommended at this time."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "investigation_id": "rec10864-qwen2-5-3b-20261213-153351",
+  "case_id": 10864,
+  "record_id": 10864,
+  "model": "qwen2.5:3b",
+  "code_version": "ec9b635c4917",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "dos"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "dos",
+    "scores": {
+      "benign": 0.0584,
+      "bruteforce": 0.0002,
+      "dos": 0.9218,
+      "probe": 0.0195
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "dos",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 10864 is classified as a DOS attack. The connection state 'REJ' indicates a connection attempt that was rejected by the responder, which is a strong indicator of a DOS attack. The connection shows a low 'duration' and 'src_bytes' compared to typical benign connections, which supports the detector's prediction. The connection state 'REJ' is consistent with the Zeek documentation, which describes it as a connection attempt by the originator that was rejected by the responder. The connection also shows a low 'dst_bytes' and 'dst_pkts', which are typical for a DOS attack. The connection is not a typical benign connection, as it shows a low 'src_bytes' and 'dst_bytes', and a low 'duration'. The connection state 'REJ' is consistent with the Zeek documentation, which describes it as a connection attempt by the originator that was rejected by the responder. The connection is consistent with a DOS attack, as it shows a low 'src_bytes' and 'dst_bytes', and a low 'duration'.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection shows a low 'duration' and 'src_bytes' compared to typical benign connections, which supports the detector's prediction.",
+      "evidence_ids": [
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "claim": "The connection state 'REJ' is consistent with the Zeek documentation, which describes it as a connection attempt by the originator that was rejected by the responder.",
+      "evidence_ids": [
+        "E21"
+      ]
+    },
+    {
+      "claim": "The connection is not a typical benign connection, as it shows a low 'src_bytes' and 'dst_bytes', and a low 'duration'.",
+      "evidence_ids": [
+        "E5",
+        "E6",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The 'conn_state' feature pushes the connection towards the DOS class, which supports the detector's prediction.",
+      "evidence_ids": [
+        "E28",
+        "E29",
+        "E30"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection is consistent with a DOS attack, as it shows a low 'src_bytes' and 'dst_bytes', and a low 'duration'.",
+      "evidence_ids": [
+        "E21",
+        "E28",
+        "E29",
+        "E30",
+        "E22",
+        "E23",
+        "E24"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign connection that is part of a larger attack, such as a SYN flood attack. However, the connection state 'REJ' and the low 'src_bytes' and 'dst_bytes' are not typical of a benign connection.",
+    "The connection could be a port scan or a probe, but the connection state 'REJ' and the low 'src_bytes' and 'dst_bytes' are not typical of these types of attacks."
+  ],
+  "conflicting_evidence": [
+    "The connection shows a low 'src_bytes' and 'dst_bytes', which are not typical of a benign connection, but the connection state 'REJ' is not typical of a benign connection either.",
+    "The connection shows a low 'duration', which is not typical of a benign connection, but the connection state 'REJ' is not typical of a benign connection either."
+  ],
+  "missing_context": [
+    "The connection does not show any typical signs of a port scan or a probe, such as a high 'src_bytes' or 'dst_bytes'.",
+    "The connection does not show any typical signs of a SYN flood attack, such as a high 'src_bytes' or 'dst_bytes'."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the nature of the connection and to determine if it is part of a larger attack."
+  ]
+}

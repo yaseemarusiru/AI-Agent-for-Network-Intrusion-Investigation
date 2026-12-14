@@ -1,0 +1,93 @@
+{
+  "investigation_id": "rec8965-qwen2-5-3b-20261214-075819",
+  "case_id": 8965,
+  "record_id": 8965,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "attack",
+    "attack_class": "probe"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "probe",
+    "scores": {
+      "benign": 0.4412,
+      "bruteforce": 0.0018,
+      "dos": 0.0163,
+      "probe": 0.5406
+    },
+    "uncertain": false
+  },
+  "decision": "attack",
+  "attack_class": "probe",
+  "severity": "high",
+  "assessment_confidence": "high",
+  "summary": "The connection record 8965 shows a probe attack. The dst_ip_bytes being below the typical range and the connection state S0 align with a probe attack. The model evidence supports the probe class, as the connection state and dst_ip_bytes values push it towards the probe class. The security interpretation indicates that this connection is likely attempting to establish itself without any significant data transfer, which is characteristic of a probe attack. The connection is classified as an attack due to the observed behavior and the security interpretation.",
+  "observed_behaviour": [
+    {
+      "claim": "The dst_ip_bytes value is below the typical range, which is below the typical benign range.",
+      "evidence_ids": [
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "claim": "The connection state is S0, which is not established and not terminated.",
+      "evidence_ids": [
+        "E28"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection state S0 pushes the model towards the probe class.",
+      "evidence_ids": [
+        "E22",
+        "E23",
+        "E28"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The dst_ip_bytes below the typical range pushes the model towards the probe class.",
+      "evidence_ids": [
+        "E12",
+        "E13"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state S0 and the dst_ip_bytes below the typical range align with a probe attack.",
+      "evidence_ids": [
+        "E28",
+        "E12",
+        "E13"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be benign, but the observed behavior and security interpretation suggest it is an attack.",
+    "The detector might be uncertain, but the observed behavior and security interpretation provide strong evidence for the probe class."
+  ],
+  "conflicting_evidence": [
+    "The connection is not a known benign traffic pattern, but the detector's prediction is not certain.",
+    "The connection's traffic does not contradict the benign traffic pattern, but the observed behavior aligns with a probe attack."
+  ],
+  "missing_context": [
+    "The connection's history and duration are not provided, which could affect the classification.",
+    "The connection's payload data (http_trans_depth, files_total_bytes, is_GET_mthd, http_status_error, is_file_transfered) are not provided, which could affect the classification."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Further investigation is recommended to confirm the attack or rule out the benign possibility."
+  ]
+}

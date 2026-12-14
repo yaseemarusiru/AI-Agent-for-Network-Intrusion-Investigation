@@ -1,0 +1,81 @@
+{
+  "investigation_id": "rec12394-qwen2-5-3b-20261213-202225",
+  "case_id": 12394,
+  "record_id": 12394,
+  "model": "qwen2.5:3b",
+  "code_version": "1945c3cfd41e",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.992,
+      "bruteforce": 0.0008,
+      "dos": 0.0039,
+      "probe": 0.0033
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "Connection 12394 is classified as benign. The traffic is an established HTTP connection (conn_state S1) with a destination IP bytes value of 208.0 and a destination port value of 443. The connection state is consistent with benign traffic.",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic is an established HTTP connection (conn_state S1) with a destination IP bytes value of 208.0 and a destination port value of 443.",
+      "evidence_ids": [
+        "E4",
+        "E25",
+        "E24"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The feature 'history' contributes positively towards the benign classification.",
+      "evidence_ids": [
+        "E22"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The feature 'src_bytes' is notably low, which is within the typical range for benign connections.",
+      "evidence_ids": [
+        "E23"
+      ],
+      "effect": "opposes"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The established HTTP connection (conn_state S1) with a destination IP bytes value of 208.0 and a destination port value of 443 is consistent with typical benign traffic.",
+      "evidence_ids": [
+        "E25",
+        "E24"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The connection could be a benign HTTP request, but further investigation is needed to confirm this."
+  ],
+  "conflicting_evidence": [
+    "The detector's prediction is not uncertain, and there is no contradiction between the traffic evidence and the prediction."
+  ],
+  "missing_context": [
+    "More detailed traffic analysis is needed to confirm the benign classification."
+  ],
+  "human_review": false,
+  "recommended_response": [
+    "Continue monitoring the connection for any unusual activity."
+  ]
+}

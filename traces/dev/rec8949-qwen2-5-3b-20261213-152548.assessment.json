@@ -1,0 +1,75 @@
+{
+  "investigation_id": "rec8949-qwen2-5-3b-20261213-152548",
+  "case_id": 8949,
+  "record_id": 8949,
+  "model": "qwen2.5:3b",
+  "code_version": "ec9b635c4917",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "benign"
+  },
+  "detector_output": {
+    "evidence_id": "E20",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.7998,
+      "bruteforce": 0.0137,
+      "dos": 0.0348,
+      "probe": 0.1517
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "benign",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "Connection record 8949 shows a connection state S0, indicating a client-initiated connection where the server did not reply. This is a common benign traffic pattern, often seen in legitimate network communications. The connection is supported by the detector and the SHAP explanations, which show that the connection is pushed towards the benign class by features such as the dst_port (781), src_bytes (0), and src_ip_bytes (88). The connection state S0 is a typical benign state, and the connection does not oppose the benign class. The connection does not support any attack mechanism as described in the Zeek conn.log documentation.",
+  "observed_behaviour": [
+    {
+      "claim": "The connection state is S0, indicating a client-initiated connection where the server did not reply.",
+      "evidence_ids": [
+        "E1",
+        "E21",
+        "E22",
+        "E23"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The connection is pushed towards the benign class by features such as the dst_port (781), src_bytes (0), and src_ip_bytes (88).",
+      "evidence_ids": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The connection state S0 is a typical benign state, and the connection does not support any attack mechanism as described in the Zeek conn.log documentation.",
+      "evidence_ids": [
+        "E33",
+        "E34"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": []
+}

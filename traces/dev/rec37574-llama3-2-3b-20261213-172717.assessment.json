@@ -1,0 +1,87 @@
+{
+  "investigation_id": "rec37574-llama3-2-3b-20261213-172717",
+  "case_id": 37574,
+  "record_id": 37574,
+  "model": "llama3.2:3b",
+  "code_version": "6eac83cebfd9",
+  "status": "complete",
+  "stop_reason": null,
+  "caching": "none",
+  "run_type": "standard",
+  "disabled_tools": [],
+  "agent_decision_before_harness_rules": {
+    "decision": "benign",
+    "attack_class": "unknown"
+  },
+  "detector_output": {
+    "evidence_id": "E1",
+    "model_id": "rf-n100-depth10-cwNone-port-v2",
+    "predicted_class": "benign",
+    "scores": {
+      "benign": 0.9978,
+      "bruteforce": 0.0005,
+      "dos": 0.0007,
+      "probe": 0.0009
+    },
+    "uncertain": false
+  },
+  "decision": "benign",
+  "attack_class": "unknown",
+  "severity": "low",
+  "assessment_confidence": "high",
+  "summary": "The traffic is a DNS query with a normal establishment and termination (SF connection state, E24). The detector predicts benign traffic (E1), and the explain_prediction tool supports this prediction (E21, E22, E23).",
+  "observed_behaviour": [
+    {
+      "claim": "The traffic is a DNS query.",
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "claim": "The connection state is SF, indicating a normal establishment and termination.",
+      "evidence_ids": [
+        "E24"
+      ]
+    },
+    {
+      "claim": "The traffic differs from typical benign traffic in its connection state.",
+      "evidence_ids": [
+        "E2",
+        "E24"
+      ]
+    }
+  ],
+  "model_evidence": [
+    {
+      "claim": "The detector predicts benign traffic.",
+      "evidence_ids": [
+        "E1"
+      ],
+      "effect": "supports"
+    },
+    {
+      "claim": "The explain_prediction tool supports the prediction.",
+      "evidence_ids": [
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "effect": "supports"
+    }
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The behaviour relates to a DNS query, which is not typically malicious.",
+      "evidence_ids": [
+        "E24"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "conflicting_evidence": [],
+  "missing_context": [],
+  "human_review": false,
+  "recommended_response": [
+    "Monitor the DNS query traffic for suspicious activity."
+  ]
+}
