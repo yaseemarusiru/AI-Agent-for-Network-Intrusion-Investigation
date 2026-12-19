@@ -5,8 +5,6 @@ A local, open-model AI agent that investigates one network connection at a time.
 knowledge base), records every call in a JSONL trace, and writes an evidence-cited assessment that a
 validator checks. No proprietary model is part of the system: the language models run locally with Ollama.
 
-> TODO before submission: add the video link.
-
 ## Results in short
 
 Model: Qwen2.5 3B (chosen on validation cases over Qwen2.5 1.5B/0.5B and Llama 3.2 3B). Two setups of the same model:
