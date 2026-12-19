@@ -46,8 +46,7 @@ Passing the validator means the answer is well-formed and cites existing evidenc
 | `traces/eval/` | Traces, assessments and incident reports of the evaluation runs |
 | `traces/diagnostic/` | Tool-failure diagnostic runs (one tool made unavailable) |
 | `traces/dev/` | Development traces: model choice and harness tuning on validation records (8949, 37574, 29, 30, 10850, 10864, 34).  |
-| `traces/examples/sample_investigation/` | sample investigation (test case 16721, a SYN flood, normal setup): incident report, final assessment and trace with the same ID |
-| `traces/examples/failure_handling_invented_argument.jsonl` | A development trace (case 29) where the model invented a tool argument and the harness handled the error |
+| `sample_investigation/` | sample investigation (test case 16721, a SYN flood, normal setup): incident report, final assessment and trace with the same ID |
 | `tests/test_validator.py` | Test of the validator's claim check |
 | `report/report.tex` | The report |
 
