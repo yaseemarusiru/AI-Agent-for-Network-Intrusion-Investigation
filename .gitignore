@@ -1,6 +1,5 @@
 data/
 assignment_brief.pdf
-CLAUDE.md
 .venv/
 .ipynb_checkpoints/
 __pycache__/
