@@ -140,7 +140,3 @@ This is a university project, which fits the Qwen research licence's non-commerc
   T1498.001, T1499, T1499.002, T1110 and T1110.001 (reproduced with attribution), the Zeek `conn.log` documentation
   (BSD licence), and one sentence from Fard, Komarov and Wunder, arXiv:2606.22450. Each passage stores its URL,
   page version and access date.
-
-## AI assistance
-
-TODO: state how coding assistants were used during development, as the brief requires (if it does).
