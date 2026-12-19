@@ -42,7 +42,8 @@ Passing the validator means the answer is well-formed and cites existing evidenc
 | `docs/manual_audit_worksheet.md` | Every audited claim beside the evidence it cites with its mark |
 | `knowledge/passages.jsonl` | The knowledge base (verbatim excerpts with sources) |
 | `artifacts/dev/` | Development batches on validation records: model choice, harness tuning, setup comparison |
-| `artifacts/` | Trained detector, its config, benign reference statistics, investigation records (no labels), predictions, labels for evaluation |
+| `artifacts/detector_rf.joblib`, `artifacts/detector_config.json` | **The trained detector model** (Random Forest) and its settings (input features, uncertainty threshold) |
+| `artifacts/` (other files) | Benign reference statistics, investigation records (no labels), predictions, labels for evaluation, evaluation results and energy logs |
 | `traces/eval/` | Traces, assessments and incident reports of the evaluation runs |
 | `traces/diagnostic/` | Tool-failure diagnostic runs (one tool made unavailable) |
 | `traces/dev/` | Development traces: model choice and harness tuning on validation records (8949, 37574, 29, 30, 10850, 10864, 34).  |
