@@ -104,17 +104,17 @@ one record: `agent\run_batch.py --records 17361 --models qwen2.5:3b --variants e
 ```
 
 Energy is measured with CodeCarbon for the whole machine (CPU from Windows energy counters, RAM modelled), so
-close other programs while a batch runs. With temperature 0 and a fixed seed, reruns gave the same decisions;
+close other programs while a batch runs. With temperature 0 and a fixed seed, reruns gave the same decisions but
 time and energy varied by a few percent.
 
-## Reproducing the detector (optional)
+## Reproducing the detector
 
 1. Download `Network_Dataset.csv` from the dataset (link below, Kaggle version 4) into `data/`.
 2. Run notebooks 01, 02 and 03 in order. Notebook 03 writes the detector and the files in `artifacts/`.
 
 ## Models
 
-| Model | Download | Licence (checked 2026-12-14) | Size (Q4) |
+| Model | Download | Licence as at 2026.12.14 | Size |
 |---|---|---|---|
 | Qwen2.5 3B Instruct | [Ollama `qwen2.5:3b`](https://ollama.com/library/qwen2.5) | [Qwen Research License Agreement](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE): research and evaluation (non-commercial) use only | 1.9 GB |
 | Qwen2.5 1.5B Instruct | [Ollama `qwen2.5:1.5b`](https://ollama.com/library/qwen2.5) | [Apache 2.0](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE) | 1.0 GB |
@@ -122,8 +122,7 @@ time and energy varied by a few percent.
 | Llama 3.2 3B Instruct | [Ollama `llama3.2:3b`](https://ollama.com/library/llama3.2) | [Llama 3.2 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE) and its [Acceptable Use Policy](https://www.llama.com/llama3_2/use-policy) | 2.0 GB |
 
 Generation settings: temperature 0, seed 42, context 8192 tokens, max 1024 output tokens per call.
-The model weights are not in this repo: Ollama downloads them, and none of the models were fine-tuned.
-This is a university project, which fits the Qwen research licence's non-commercial use.
+The model weights are not in this repo. Ollama downloads them and none of the models were fine-tuned.
 
 ## Data and knowledge sources
 
@@ -134,5 +133,5 @@ This is a university project, which fits the Qwen research licence's non-commerc
   `artifacts/investigation_records.csv` is derived from it (validation and test rows, labels removed).
 - **Knowledge base** (accessed 2026-12-13): short verbatim excerpts from MITRE ATT&CK techniques T1046, T1498,
   T1498.001, T1499, T1499.002, T1110 and T1110.001 (reproduced with attribution), the Zeek `conn.log` documentation
-  (BSD licence), and one sentence from Fard, Komarov and Wunder, arXiv:2606.22450. Each passage stores its URL,
+  (BSD licence) and one sentence from Fard, Komarov and Wunder, arXiv:2606.22450. Each passage stores its URL,
   page version and access date.
