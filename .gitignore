@@ -1,8 +1,4 @@
 data/
-assignment_brief.pdf
 .venv/
 .ipynb_checkpoints/
 __pycache__/
-report/report_long_draft.tex
-traces/demo/
-report/
