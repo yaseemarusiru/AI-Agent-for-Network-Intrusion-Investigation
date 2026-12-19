@@ -48,7 +48,6 @@ Passing the validator means the answer is well-formed and cites existing evidenc
 | `traces/dev/` | Development traces: model choice and harness tuning on validation records (8949, 37574, 29, 30, 10850, 10864, 34).  |
 | `sample_investigation/` | sample investigation (test case 16721, a SYN flood, normal setup): incident report, final assessment and trace with the same ID |
 | `tests/test_validator.py` | Test of the validator's claim check |
-| `report/report.tex` | The report |
 
 ## Setup (Windows, tested on Intel Core Ultra 7 255U, 32 GB RAM, CPU only)
 
