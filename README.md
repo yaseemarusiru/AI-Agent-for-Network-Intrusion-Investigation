@@ -5,12 +5,12 @@ A local, open-model AI agent that investigates one network connection at a time.
 knowledge base), records every call in a JSONL trace, and writes an evidence-cited assessment that a
 validator checks. No proprietary model is part of the system: the language models run locally with Ollama.
 
-## Results in short
+## Results
 
 Model: Qwen2.5 3B (chosen on validation cases over Qwen2.5 1.5B/0.5B and Llama 3.2 3B). Two setups of the same model:
 **normal** (the agent may call explain_prediction and retrieve_knowledge up to the default budgets) and
-**efficient** (at most one call each, and the prompt says so). 27 held-out test cases (21 random, 6 where the
-detector is wrong), each run once per setup, code version `1945c3cfd41e`. Full tables: `artifacts/results_tables.md`.
+**efficient** (at most one call each and the prompt says so). 27 held-out test cases (21 random, 6 where the
+detector is wrong), each run once per setup.
 
 | | Normal | Efficient |
 |---|---|---|
@@ -21,12 +21,12 @@ detector is wrong), each run once per setup, code version `1945c3cfd41e`. Full t
 | CPU energy per run (total, machine-wide) | 0.96 Wh | 0.81 Wh |
 | Model memory (Ollama) | 2.4 GB | 2.4 GB |
 
-The detector alone was right on all 21 random cases; the agent overruled it on some probe cases.
+The detector alone was right on all 21 random cases. The agent overruled it on some probe cases.
 Passing the validator means the answer is well-formed and cites existing evidence, not that it is correct.
 
 ## Contents
 
-| Path | What it is |
+| Path | Content |
 |---|---|
 | `notebooks/01_data_exploration.ipynb` | Exploring the dataset and choosing the classes |
 | `notebooks/02_prepare_data.ipynb` | Cleaning: 4 classes, duplicates, relabelling background traffic |
@@ -34,23 +34,21 @@ Passing the validator means the answer is well-formed and cites existing evidenc
 | `agent/tools.py` | The four tools |
 | `agent/harness.py` | Agent loop, budgets, JSONL trace, evidence IDs, final assessment, validator, rerun |
 | `agent/report_md.py` | Readable incident report from an assessment |
-| `agent/run_batch.py` | Runs many investigations, with energy measurement (CodeCarbon) and idle-power baselines; keeps Windows awake while it runs |
+| `agent/run_batch.py` | Runs many investigations, with energy measurement (CodeCarbon) and idle-power baselines |
 | `agent/select_cases.py` | Picks the fixed set of held-out evaluation cases |
 | `agent/results.py` | Turns batch CSVs into the result tables (`artifacts/results_tables.md`) |
 | `agent/dev/smoke_test_tools.py` | Early single-step tool-calling test used to compare models (development only) |
-| `docs/tuning_log.md` | Every change made while developing on validation cases, and why |
+| `docs/tuning_log.md` | Every change made while developing on validation cases and why |
 | `docs/manual_audit.md` | Manual audit of four investigations (benign, attack, two difficult) |
-| `docs/manual_audit_worksheet.md` | Every audited claim beside the evidence it cites, with its mark |
-| `knowledge/passages.jsonl` | The knowledge base (verbatim excerpts, with sources) |
+| `docs/manual_audit_worksheet.md` | Every audited claim beside the evidence it cites with its mark |
+| `knowledge/passages.jsonl` | The knowledge base (verbatim excerpts with sources) |
 | `artifacts/dev/` | Development batches on validation records: smoke test, model choice, harness tuning, setup comparison |
 | `artifacts/` | Trained detector, its config, benign reference statistics, investigation records (no labels), predictions, labels for evaluation |
 | `traces/eval/` | Traces, assessments and incident reports of the evaluation runs |
 | `traces/diagnostic/` | Tool-failure diagnostic runs (one tool made unavailable) |
-| `traces/dev/` | Development traces: model choice and harness tuning on validation records (8949, 37574, 29, 30, 10850, 10864, 34). The three `rec57461-*` files are a later diagnostic replay of a test case, run after the code was frozen, to read Ollama's error message |
-| `traces/examples/sample_investigation/` | **The sample investigation** (test case 16721, a SYN flood, normal setup): incident report, final assessment and trace with the same ID (copies of the files in `traces/eval/`) |
+| `traces/dev/` | Development traces: model choice and harness tuning on validation records (8949, 37574, 29, 30, 10850, 10864, 34).  |
+| `traces/examples/sample_investigation/` | sample investigation (test case 16721, a SYN flood, normal setup): incident report, final assessment and trace with the same ID |
 | `traces/examples/failure_handling_invented_argument.jsonl` | A development trace (case 29) where the model invented a tool argument and the harness handled the error |
-| `docs/how_the_code_works.md` | How the files connect, and a walkthrough of the harness and tools |
-| `docs/video_script.md` | Script for the demo video |
 | `tests/test_validator.py` | Test of the validator's claim check |
 | `report/report.tex` | The report |
 
