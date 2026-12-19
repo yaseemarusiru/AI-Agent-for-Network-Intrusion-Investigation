@@ -73,32 +73,43 @@ The repo already contains everything the tools need (`artifacts/`), so no datase
 # one investigation (trace, assessment and incident report go to traces/demo/)
 .venv\Scripts\python.exe agent\harness.py --record 17361 --model qwen2.5:3b --trace-subdir demo
 
-# rerun a selected investigation with the settings stored in its trace
-.venv\Scripts\python.exe agent\harness.py --rerun traces\eval\<investigation_id>.jsonl
+# rerun the sample investigation with the settings stored in its trace
+# (the new trace gets a new timestamp and goes to the original run's folder, traces/eval/)
+.venv\Scripts\python.exe agent\harness.py --rerun sample_investigation\rec16721-qwen2-5-3b-20261213-211751.jsonl
 
-# validate a trace again
-.venv\Scripts\python.exe agent\harness.py --validate traces\eval\<investigation_id>.jsonl
+# validate a trace again (this appends a validation line to the trace, so check a copy)
+mkdir traces\demo
+copy sample_investigation\rec16721-qwen2-5-3b-20261213-211751.jsonl traces\demo\
+.venv\Scripts\python.exe agent\harness.py --validate traces\demo\rec16721-qwen2-5-3b-20261213-211751.jsonl
 
+# the efficient setup on one case (harness.py --record runs the normal setup)
+.venv\Scripts\python.exe -I agent\run_batch.py --records 17361 --models qwen2.5:3b --variants efficient --trace-subdir demo --out artifacts\my_run.csv
 ```
 
-`harness.py --record` runs the normal setup. To run the efficient setup on one case, use the batch runner with
-one record: `agent\run_batch.py --records 17361 --models qwen2.5:3b --variants efficient --out artifacts\my_run.csv`.
-
 ### Reproducing the evaluation
+
+The result tables come from the committed batch files:
+
+```
+.venv\Scripts\python.exe -I agent\results.py --runs artifacts\eval_test_v1.csv --idle artifacts\idle_after_eval_test_v1.csv --reruns artifacts\eval_test_v1_reruns.csv --diag artifacts\diag_tool_failure_v1.csv --repeats artifacts\eval_repeats_v1.csv
+```
+
+To run the batches again, use the commands below. They are the commands that made the committed files, with new
+output names, because `run_batch.py` appends to an existing CSV.
 
 ```
 # the test batch: 27 cases, both setups interleaved, one warm-up run on a validation record (not counted),
 # then idle power with the model unloaded (the energy baseline)
-.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 57461 38306 73498 83068 12394 14620 11811 484 7849 6073 16721 11058 30182 11644 30684 9786 10759 10447 9738 8965 42863 5625 36621 9668 10487 9127 --models qwen2.5:3b --variants normal efficient --trace-subdir eval --out artifacts\eval_test_v1.csv --idle-seconds 60 --warmup-record 34 --idle-after-out artifacts\idle_after_eval_test_v1.csv
+.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 57461 38306 73498 83068 12394 14620 11811 484 7849 6073 16721 11058 30182 11644 30684 9786 10759 10447 9738 8965 42863 5625 36621 9668 10487 9127 --models qwen2.5:3b --variants normal efficient --trace-subdir repro --out artifacts\repro_eval_test.csv --idle-seconds 60 --warmup-record 34 --idle-after-out artifacts\repro_idle_after_eval_test.csv
 
 # tool-failure diagnostic: the named tool(s) fail as "unavailable" (also run with retrieve_knowledge, and with run_detector explain_prediction)
-.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 7849 16721 8965 --models qwen2.5:3b --variants normal --disable-tools run_detector --trace-subdir diagnostic --out artifacts\diag_tool_failure_v1.csv --warmup-record 34
+.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 7849 16721 8965 --models qwen2.5:3b --variants normal --disable-tools run_detector --trace-subdir repro --out artifacts\repro_diag_tool_failure.csv --warmup-record 34
 
 # repeats: 3 cases x 3 runs x both setups
-.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 16721 8965 --models qwen2.5:3b --variants normal efficient --repeats 3 --trace-subdir eval --out artifacts\eval_repeats_v1.csv --idle-seconds 60 --warmup-record 34 --idle-after-out artifacts\idle_after_eval_repeats_v1.csv
+.venv\Scripts\python.exe -I agent\run_batch.py --records 46064 16721 8965 --models qwen2.5:3b --variants normal efficient --repeats 3 --trace-subdir repro --out artifacts\repro_eval_repeats.csv --idle-seconds 60 --warmup-record 34 --idle-after-out artifacts\repro_idle_after_eval_repeats.csv
 
-# result tables
-.venv\Scripts\python.exe -I agent\results.py --runs artifacts\eval_test_v1.csv --idle artifacts\idle_after_eval_test_v1.csv --reruns artifacts\eval_test_v1_reruns.csv --diag artifacts\diag_tool_failure_v1.csv --repeats artifacts\eval_repeats_v1.csv
+# result tables for the new test batch
+.venv\Scripts\python.exe -I agent\results.py --runs artifacts\repro_eval_test.csv --idle artifacts\repro_idle_after_eval_test.csv --out artifacts\repro_results_tables.md
 ```
 
 Energy is measured with CodeCarbon for the whole machine (CPU from Windows energy counters, RAM modelled), so
@@ -127,7 +138,8 @@ The model weights are not in this repo. Ollama downloads them and none of the mo
 - **Dataset:** NetsLab-5GORAN-IDD, Kaggle version 4 (updated 2025-08-13), CC BY 4.0:
   https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd.
   Described in F. A. Zadeh, A. Civciss, V. Ravihansa, C. Sandeepa, M. Liyanage, "Descriptor: 5G Open Radio Access
-  Network multi-modal intrusion detection dataset (NetsLab-5GORAN-IDD)", IEEE Data Descriptions, 2025.
+  Network Multi-Modal Intrusion Detection Dataset (NetsLab-5GORAN-IDD)", IEEE Data Descriptions, vol. 2, pp. 348-357, 2025,
+  doi:10.1109/IEEEDATA.2025.3614167. Kaggle DOI: 10.34740/kaggle/ds/7416931.
   `artifacts/investigation_records.csv` is derived from it (validation and test rows, labels removed).
 - **Knowledge base** (accessed 2026-12-13): short verbatim excerpts from MITRE ATT&CK techniques T1046, T1498,
   T1498.001, T1499, T1499.002, T1110 and T1110.001 (reproduced with attribution), the Zeek `conn.log` documentation
